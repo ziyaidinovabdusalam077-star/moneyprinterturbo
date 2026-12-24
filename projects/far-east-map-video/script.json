@@ -1,0 +1,47 @@
+{"title":"Why Nobody Lives Here: The Russian Far East",
+"voice":"en-US-AndrewMultilingualNeural",
+"segments":[
+{"id":"a1","text":"China. Korea. Japan. More than one and a half billion people, packed along the edge of the Pacific.","gap":0.5},
+{"id":"a2","text":"Now look just north.","gap":0.7},
+{"id":"a3","text":"This is the Russian Far East. It covers almost seven million square kilometres. If it were a country, it would be the seventh largest on Earth.","gap":0.4},
+{"id":"a4","text":"And fewer than eight million people live here. That's less than the population of New York City, spread across an area more than twice the size of India.","gap":0.4},
+{"id":"a5","text":"So why is this land, right next door to one of the most crowded places in the world, so empty?","gap":3.6},
+
+{"id":"b0","text":"Let's start with the obvious answer: the cold. Because it's stranger than it looks.","gap":0.4},
+{"id":"b1","text":"This is Vladivostok, a port on the Pacific, at forty-three degrees north. Follow that line west, across all of Asia, and into Europe, and you arrive just south of Nice, on the French Riviera.","gap":0.5},
+{"id":"b2","text":"In January, Nice averages about nine degrees above zero. Vladivostok averages about twelve below.","gap":0.5},
+{"id":"b3","text":"Almost the same latitude. Both on the sea. So what went wrong? The wind did.","gap":0.4},
+{"id":"b4","text":"Every winter, a huge dome of cold, heavy air settles over the middle of the continent. It's called the Siberian High. And the air pours out of it, towards the ocean. So the Far East has a sea, but it gets its weather from the land.","gap":0.4},
+{"id":"b5","text":"Even the salt water of the Sea of Okhotsk freezes.","gap":0.5},
+{"id":"b6","text":"And inland, it gets much worse. In Yakutsk, a city of more than three hundred thousand people, an average January day is close to minus forty. In the village of Oymyakon, in nineteen thirty-three, the thermometer fell to minus sixty-seven point seven.","gap":2.6},
+
+{"id":"c0","text":"But people do live in cold places. The second problem is under their feet.","gap":0.4},
+{"id":"c1","text":"Most of this region sits on permafrost: ground that stays frozen all year, in places for hundreds of metres down.","gap":0.4},
+{"id":"c2","text":"Every summer, the top layer thaws. The water can't drain through the ice below, so the surface turns to swamp. And if you put a warm building straight on the ground, it slowly melts its own foundations.","gap":0.4},
+{"id":"c3","text":"That's why buildings in Yakutsk stand on piles, driven deep into the frozen soil, with cold air blowing underneath. It works. But every house, every pipe, and every road costs more.","gap":0.4},
+{"id":"c4","text":"Now add mountains, range after range of them. What's left for farming is mostly a thin strip in the far south, along the Amur and Ussuri rivers. And that is where you find the people.","gap":2.6},
+
+{"id":"d0","text":"The third problem is distance.","gap":0.4},
+{"id":"d1","text":"From Moscow to Vladivostok is about six thousand four hundred kilometres. That's further than London to New York. By train, it's more than nine thousand, and it takes about a week.","gap":0.5},
+{"id":"d2","text":"And Vladivostok is the easy one. Magadan has no railway at all. Its one road out runs two thousand kilometres, to Yakutsk. And there, it stops at a river.","gap":0.4},
+{"id":"d3","text":"The Lena has no bridge here yet. In summer, you take a ferry. In winter, you drive across the ice. And in between, when the ice is forming or breaking up, the road is simply cut.","gap":0.4},
+{"id":"d4","text":"Kamchatka doesn't even have that. No road and no railway connects it to the rest of Russia. You fly, or you sail.","gap":2.6},
+
+{"id":"e0","text":"So how did anyone end up here in the first place?","gap":0.4},
+{"id":"e1","text":"First, for fur. Russian Cossacks reached the Pacific in sixteen thirty-nine. But Vladivostok wasn't founded until eighteen sixty.","gap":0.4},
+{"id":"e2","text":"Then, in the twentieth century, the Soviet state filled the map by force. Hundreds of thousands of prisoners were shipped to the gold fields of Kolyma. Later, it used money: higher wages, longer holidays, and earlier pensions for anyone willing to go north.","gap":0.5},
+{"id":"e3","text":"And then, in nineteen ninety-one, the Soviet Union collapsed. The subsidies dried up. And people left.","gap":0.4},
+{"id":"e4","text":"Since nineteen eighty-nine, the Far East has lost about a quarter of its population. Magadan region has lost around two thirds. Chukotka, in the far north-east, around seventy percent.","gap":2.6},
+
+{"id":"f0","text":"But there's a problem with this whole story. And it's on the other side of this river.","gap":0.5},
+{"id":"f1","text":"This is the Amur. To the north, Russia. To the south, China. The winters are almost as brutal on both sides.","gap":0.4},
+{"id":"f2","text":"Every dot here is twenty thousand people. This is the entire Russian Far East.","gap":0.7},
+{"id":"f3","text":"And this is Northeast China. Three provinces, about a ninth of the area, and around ninety-five million people. Twelve times as many.","gap":0.7},
+{"id":"f4","text":"Part of that is soil. China got the great Manchurian plain, one of the richest farming regions in Asia. But part of it is who lived next door.","gap":0.4},
+{"id":"f5","text":"For a long time, China's Qing dynasty kept most settlers out of Manchuria. When it finally opened the door, there was a crowd waiting. In about fifty years, some twenty-five million people made the journey north. Many went home again, but millions stayed.","gap":0.4},
+{"id":"f6","text":"Russia never had a crowd next door. Its people were on the other side of a continent.","gap":2.6},
+
+{"id":"g1","text":"Moscow is still trying. Since twenty sixteen, it has given away free land here, one hectare per person. More than a hundred and sixty thousand people have taken it. There are mortgages at two percent. And still, the population keeps falling.","gap":0.5},
+{"id":"g2","text":"So, could people live here? Yes. Millions already do. Cold can be solved. Frozen ground can be solved. Even distance can be solved. But here, you have to solve all three at once, and pay for it every single year.","gap":0.4},
+{"id":"g3","text":"For a while, a government was willing to pay. When it stopped, the map began to empty again.","gap":4.5}
+]}
