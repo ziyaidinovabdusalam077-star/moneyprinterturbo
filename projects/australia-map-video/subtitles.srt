@@ -1,0 +1,447 @@
+1
+00:00:01,179 --> 00:00:02,452
+This is Java.
+
+2
+00:00:02,452 --> 00:00:04,618
+More than a hundred and fifty million people,
+
+3
+00:00:04,618 --> 00:00:06,602
+packed onto a single island.
+
+4
+00:00:06,988 --> 00:00:08,056
+Now look just south.
+
+5
+00:00:08,736 --> 00:00:10,115
+This is Australia.
+
+6
+00:00:10,115 --> 00:00:13,428
+It's almost as big as the United States without Alaska.
+
+7
+00:00:13,428 --> 00:00:15,900
+And fewer people live here than in Texas.
+
+8
+00:00:16,385 --> 00:00:18,020
+But that's not the strange part.
+
+9
+00:00:18,020 --> 00:00:19,365
+Look at where they live.
+
+10
+00:00:19,365 --> 00:00:22,558
+Just five cities, all of them by the sea,
+
+11
+00:00:22,558 --> 00:00:25,295
+hold almost two thirds of the population.
+
+12
+00:00:25,295 --> 00:00:27,307
+And behind them, there's this.
+
+13
+00:00:28,190 --> 00:00:31,544
+So why is the middle of Australia so empty?
+
+14
+00:00:31,544 --> 00:00:34,605
+And why did a man once drag a boat into the heart of it?
+
+15
+00:00:38,191 --> 00:00:39,470
+Let's start with the boat.
+
+16
+00:00:39,470 --> 00:00:41,385
+Because it explains everything.
+
+17
+00:00:41,761 --> 00:00:46,528
+In eighteen forty-four, the explorer Charles Sturt left Adelaide,
+
+18
+00:00:46,528 --> 00:00:48,444
+heading for the centre of the continent.
+
+19
+00:00:48,444 --> 00:00:51,053
+He took fifteen men, two hundred sheep,
+
+20
+00:00:51,053 --> 00:00:51,856
+and a boat.
+
+21
+00:00:52,345 --> 00:00:53,895
+The boat was for the sea.
+
+22
+00:00:53,895 --> 00:00:56,865
+Many of the rivers here flow inland,
+
+23
+00:00:56,865 --> 00:00:58,458
+away from the coast.
+
+24
+00:00:58,458 --> 00:01:02,168
+So Sturt was sure they had to end in a great body of water.
+
+25
+00:01:02,542 --> 00:01:05,244
+What he found was a desert of stones.
+
+26
+00:01:05,244 --> 00:01:07,820
+And after that, a desert of sand.
+
+27
+00:01:07,820 --> 00:01:10,658
+He left the boat behind, turned around,
+
+28
+00:01:10,658 --> 00:01:12,691
+and came home almost blind.
+
+29
+00:01:13,179 --> 00:01:14,746
+But here's the cruel part.
+
+30
+00:01:14,746 --> 00:01:15,855
+Sturt was right.
+
+31
+00:01:15,855 --> 00:01:18,267
+There was a sea in the middle of Australia,
+
+32
+00:01:18,267 --> 00:01:20,841
+full of giant marine reptiles.
+
+33
+00:01:20,841 --> 00:01:23,259
+He was just a hundred million years too late.
+
+34
+00:01:25,842 --> 00:01:27,405
+So where did all the water go?
+
+35
+00:01:27,680 --> 00:01:30,257
+This is how much rain really falls,
+
+36
+00:01:30,257 --> 00:01:33,318
+measured at more than eight hundred weather stations.
+
+37
+00:01:33,318 --> 00:01:34,713
+The edges are green.
+
+38
+00:01:34,713 --> 00:01:36,485
+The middle is mostly desert.
+
+39
+00:01:36,862 --> 00:01:38,820
+And the reason is in the sky.
+
+40
+00:01:38,820 --> 00:01:42,506
+Near the equator, hot, wet air rises,
+
+41
+00:01:42,506 --> 00:01:45,008
+and drops its rain on places like Java.
+
+42
+00:01:45,008 --> 00:01:47,160
+Then that same air drifts south,
+
+43
+00:01:47,160 --> 00:01:49,490
+and sinks back down over Australia.
+
+44
+00:01:49,490 --> 00:01:51,105
+By now, it's bone dry.
+
+45
+00:01:51,105 --> 00:01:53,486
+And sinking air doesn't make clouds.
+
+46
+00:01:53,870 --> 00:01:58,023
+That leaves about seventy percent of the continent arid or semi-arid.
+
+47
+00:01:58,023 --> 00:01:59,406
+And brutally hot.
+
+48
+00:01:59,406 --> 00:02:03,919
+In nineteen sixty, the town of Oodnadatta reached fifty point seven
+
+49
+00:02:03,919 --> 00:02:05,778
+degrees, in the shade.
+
+50
+00:02:06,160 --> 00:02:08,190
+So in the town of Coober Pedy,
+
+51
+00:02:08,190 --> 00:02:10,891
+around half the people live underground.
+
+52
+00:02:10,891 --> 00:02:13,018
+Outside, it can be close to fifty.
+
+53
+00:02:13,018 --> 00:02:15,984
+Inside these dugouts, it's about twenty-three,
+
+54
+00:02:15,984 --> 00:02:17,063
+all year round.
+
+55
+00:02:17,432 --> 00:02:19,511
+And they came here for opals.
+
+56
+00:02:19,511 --> 00:02:21,775
+Which formed because of that ancient sea.
+
+57
+00:02:24,365 --> 00:02:26,731
+The second problem is the ground itself.
+
+58
+00:02:27,115 --> 00:02:31,358
+Australia is the lowest and flattest of all the continents.
+
+59
+00:02:31,358 --> 00:02:34,297
+Much of its soil is incredibly old,
+
+60
+00:02:34,297 --> 00:02:37,228
+and most of the nutrients were washed out of it long ago.
+
+61
+00:02:37,603 --> 00:02:40,572
+So out here, everything has to be enormous.
+
+62
+00:02:40,572 --> 00:02:44,519
+The biggest cattle station is about ten times the size of London.
+
+63
+00:02:44,904 --> 00:02:48,812
+On the Nullarbor Plain, the railway runs for four hundred and seventy-eight
+
+64
+00:02:48,812 --> 00:02:51,347
+kilometres without a single bend.
+
+65
+00:02:51,347 --> 00:02:53,842
+It's the longest straight track in the world.
+
+66
+00:02:54,217 --> 00:02:57,980
+And this fence was built to keep dingoes away from sheep.
+
+67
+00:02:57,980 --> 00:03:01,083
+It's more than five and a half thousand kilometres long.
+
+68
+00:03:01,083 --> 00:03:03,250
+You could stretch it from London to New York.
+
+69
+00:03:05,824 --> 00:03:07,502
+But empty is the wrong word.
+
+70
+00:03:07,888 --> 00:03:11,754
+Aboriginal people have lived on this continent for at least fifty
+
+71
+00:03:11,754 --> 00:03:15,561
+thousand years, and maybe sixty-five thousand.
+
+72
+00:03:15,561 --> 00:03:17,869
+Including here, in the desert.
+
+73
+00:03:17,869 --> 00:03:20,489
+They spoke around two hundred and fifty languages.
+
+74
+00:03:20,978 --> 00:03:23,518
+The British came in seventeen eighty-eight.
+
+75
+00:03:23,518 --> 00:03:26,978
+They came by ship, and they stayed close to the ships.
+
+76
+00:03:26,978 --> 00:03:29,504
+Each colony grew around one port,
+
+77
+00:03:29,504 --> 00:03:31,733
+and those ports are the big cities of today.
+
+78
+00:03:32,114 --> 00:03:33,616
+Then somebody found gold.
+
+79
+00:03:33,616 --> 00:03:37,163
+In just twenty years, the colonies went from four hundred and thirty
+
+80
+00:03:37,163 --> 00:03:40,103
+thousand people to one point seven million.
+
+81
+00:03:40,490 --> 00:03:42,227
+And people never stopped coming.
+
+82
+00:03:42,227 --> 00:03:45,839
+Today, almost one in three Australians was born overseas.
+
+83
+00:03:45,839 --> 00:03:50,195
+In twenty twenty-five, India passed England as the most common birthplace
+
+84
+00:03:50,195 --> 00:03:52,306
+among them. By seventy people.
+
+85
+00:03:54,889 --> 00:03:56,975
+Now, let's go back to where we started.
+
+86
+00:03:57,349 --> 00:04:00,202
+Every dot here is fifty thousand people.
+
+87
+00:04:00,202 --> 00:04:01,589
+This is all of Australia.
+
+88
+00:04:02,373 --> 00:04:03,670
+And this is Java.
+
+89
+00:04:03,670 --> 00:04:05,759
+It's about sixty times smaller,
+
+90
+00:04:05,759 --> 00:04:08,428
+and it has almost six times as many people.
+
+91
+00:04:09,111 --> 00:04:10,535
+They share the same ocean,
+
+92
+00:04:10,535 --> 00:04:12,301
+and the same sky.
+
+93
+00:04:12,301 --> 00:04:15,293
+But Java gets the wet half of that sky,
+
+94
+00:04:15,293 --> 00:04:19,266
+and a chain of volcanoes that keeps making fresh soil.
+
+95
+00:04:19,266 --> 00:04:21,271
+Australia gets the dry half,
+
+96
+00:04:21,271 --> 00:04:23,703
+and some of the oldest ground on Earth.
+
+97
+00:04:26,283 --> 00:04:28,209
+So will the middle ever fill up?
+
+98
+00:04:28,209 --> 00:04:29,338
+Probably not.
+
+99
+00:04:29,338 --> 00:04:31,804
+Australia is growing fast,
+
+100
+00:04:31,804 --> 00:04:34,624
+by around four hundred thousand people in a year.
+
+101
+00:04:34,624 --> 00:04:38,085
+But about eighty percent of that growth went to the capital cities.
+
+102
+00:04:38,571 --> 00:04:42,678
+And yet, every so often, something strange happens.
+
+103
+00:04:42,678 --> 00:04:45,217
+Heavy rain falls in Queensland,
+
+104
+00:04:45,217 --> 00:04:47,650
+and the rivers carry it inland for weeks,
+
+105
+00:04:47,650 --> 00:04:50,100
+down to the lowest point on the continent.
+
+106
+00:04:50,100 --> 00:04:52,419
+Kati Thanda, Lake Eyre.
+
+107
+00:04:52,797 --> 00:04:55,468
+In twenty twenty-five, it happened again.
+
+108
+00:04:55,468 --> 00:04:57,231
+The salt turned to water,
+
+109
+00:04:57,231 --> 00:04:58,447
+and the birds came back.
+
+110
+00:04:58,939 --> 00:05:03,464
+So for a few months, there really was a sea in the middle of Australia.
+
+111
+00:05:03,464 --> 00:05:05,067
+Maybe Sturt wasn't wrong.
+
+112
+00:05:05,067 --> 00:05:06,254
+He just came in the wrong year.

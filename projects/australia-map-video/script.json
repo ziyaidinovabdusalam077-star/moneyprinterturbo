@@ -1,0 +1,44 @@
+{"title":"Why Nobody Lives in the Middle of Australia",
+"voice":"en-US-AndrewMultilingualNeural",
+"segments":[
+{"id":"a1","text":"This is Java. More than a hundred and fifty million people, packed onto a single island.","gap":0.4},
+{"id":"a2","text":"Now look just south.","gap":0.7},
+{"id":"a3","text":"This is Australia. It's almost as big as the United States without Alaska. And fewer people live here than in Texas.","gap":0.5},
+{"id":"a4","text":"But that's not the strange part. Look at where they live. Just five cities, all of them by the sea, hold almost two thirds of the population. And behind them, there's this.","gap":0.9},
+{"id":"a5","text":"So why is the middle of Australia so empty? And why did a man once drag a boat into the heart of it?","gap":3.6},
+
+{"id":"b0","text":"Let's start with the boat. Because it explains everything.","gap":0.4},
+{"id":"b1","text":"In eighteen forty-four, the explorer Charles Sturt left Adelaide, heading for the centre of the continent. He took fifteen men, two hundred sheep, and a boat.","gap":0.5},
+{"id":"b2","text":"The boat was for the sea. Many of the rivers here flow inland, away from the coast. So Sturt was sure they had to end in a great body of water.","gap":0.4},
+{"id":"b3","text":"What he found was a desert of stones. And after that, a desert of sand. He left the boat behind, turned around, and came home almost blind.","gap":0.5},
+{"id":"b4","text":"But here's the cruel part. Sturt was right. There was a sea in the middle of Australia, full of giant marine reptiles. He was just a hundred million years too late.","gap":2.6},
+
+{"id":"c0","text":"So where did all the water go?","gap":0.3},
+{"id":"c1","text":"This is how much rain really falls, measured at more than eight hundred weather stations. The edges are green. The middle is mostly desert.","gap":0.4},
+{"id":"c2","text":"And the reason is in the sky. Near the equator, hot, wet air rises, and drops its rain on places like Java. Then that same air drifts south, and sinks back down over Australia. By now, it's bone dry. And sinking air doesn't make clouds.","gap":0.4},
+{"id":"c3","text":"That leaves about seventy percent of the continent arid or semi-arid. And brutally hot. In nineteen sixty, the town of Oodnadatta reached fifty point seven degrees, in the shade.","gap":0.4},
+{"id":"c4","text":"So in the town of Coober Pedy, around half the people live underground. Outside, it can be close to fifty. Inside these dugouts, it's about twenty-three, all year round.","gap":0.4},
+{"id":"c5","text":"And they came here for opals. Which formed because of that ancient sea.","gap":2.6},
+
+{"id":"d0","text":"The second problem is the ground itself.","gap":0.4},
+{"id":"d1","text":"Australia is the lowest and flattest of all the continents. Much of its soil is incredibly old, and most of the nutrients were washed out of it long ago.","gap":0.4},
+{"id":"d2","text":"So out here, everything has to be enormous. The biggest cattle station is about ten times the size of London.","gap":0.4},
+{"id":"d3","text":"On the Nullarbor Plain, the railway runs for four hundred and seventy-eight kilometres without a single bend. It's the longest straight track in the world.","gap":0.4},
+{"id":"d4","text":"And this fence was built to keep dingoes away from sheep. It's more than five and a half thousand kilometres long. You could stretch it from London to New York.","gap":2.6},
+
+{"id":"e0","text":"But empty is the wrong word.","gap":0.4},
+{"id":"e1","text":"Aboriginal people have lived on this continent for at least fifty thousand years, and maybe sixty-five thousand. Including here, in the desert. They spoke around two hundred and fifty languages.","gap":0.5},
+{"id":"e2","text":"The British came in seventeen eighty-eight. They came by ship, and they stayed close to the ships. Each colony grew around one port, and those ports are the big cities of today.","gap":0.4},
+{"id":"e3","text":"Then somebody found gold. In just twenty years, the colonies went from four hundred and thirty thousand people to one point seven million.","gap":0.4},
+{"id":"e4","text":"And people never stopped coming. Today, almost one in three Australians was born overseas. In twenty twenty-five, India passed England as the most common birthplace among them. By seventy people.","gap":2.6},
+
+{"id":"f0","text":"Now, let's go back to where we started.","gap":0.4},
+{"id":"f1","text":"Every dot here is fifty thousand people. This is all of Australia.","gap":0.8},
+{"id":"f2","text":"And this is Java. It's about sixty times smaller, and it has almost six times as many people.","gap":0.7},
+{"id":"f3","text":"They share the same ocean, and the same sky. But Java gets the wet half of that sky, and a chain of volcanoes that keeps making fresh soil. Australia gets the dry half, and some of the oldest ground on Earth.","gap":2.6},
+
+{"id":"g1","text":"So will the middle ever fill up? Probably not. Australia is growing fast, by around four hundred thousand people in a year. But about eighty percent of that growth went to the capital cities.","gap":0.5},
+{"id":"g2","text":"And yet, every so often, something strange happens. Heavy rain falls in Queensland, and the rivers carry it inland for weeks, down to the lowest point on the continent. Kati Thanda, Lake Eyre.","gap":0.4},
+{"id":"g3","text":"In twenty twenty-five, it happened again. The salt turned to water, and the birds came back.","gap":0.5},
+{"id":"g4","text":"So for a few months, there really was a sea in the middle of Australia. Maybe Sturt wasn't wrong. He just came in the wrong year.","gap":5.0}
+]}
