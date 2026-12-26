@@ -86,7 +86,7 @@ def click():
 def train(a,b,g):
     noise(a,b,g*.6,60,260);t=a
     while t<b:
-        for o in(0,.12,.42,.54):put(bus,clank()*.3+click(),t+o,g*.9,rng.uniform(-.4,.4))
+        for o in(0,.12,.42,.54):p=rng.uniform(-.4,.4);put(bus,clank(),t+o,g*.27,p);put(bus,click(),t+o,g*.9,p)
         t+=1.15
 def crack():
     t=np.arange(int(1.2*SR))/SR;return bp(rng.standard_normal(len(t)),300,2600)*np.exp(-t*13)*1.6+np.sin(2*np.pi*(70*t+40*(1-np.exp(-t*20))/20))*np.exp(-t*5)
