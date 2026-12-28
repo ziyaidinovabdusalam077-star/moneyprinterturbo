@@ -10,6 +10,7 @@ Keep the style, change the content: a new object, new scenes, a new palette acce
 - 40-50 s, about 110 words, 8 short parts. Plain English, sentences of 3-12 words, some of only one word ("Skis. Felt boots.").
 - First line: an everyday truth, then a fact that breaks it ("You never pack skis for Cuba. But in 1962, Soviet soldiers did."). Score several with `hookscore.py`.
 - Order: odd fact, evidence, false trail, turn, one shocking number, the danger, the peak, a last line with a wink.
+- Always end on a joke (the owner singled it out as a strength): dry, short, advice to the viewer built on the object from the first line ("So if somebody ever gives you skis, ask where you're going."). The joke is about the absurd situation, never about victims. Write 3-5 and keep the best.
 - The last line leads back into the first one, and the last picture matches the first (loop).
 - Check every fact against sources.
 
