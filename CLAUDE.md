@@ -8,10 +8,10 @@ The films live in `projects/`. The channel owner writes in Russian: answer in Ru
 
 1. **Research**: check every fact against sources and keep the links. Never invent a number.
 2. **`yt-script`**: several hooks, scored with `hookscore.py`, then the full script. Use curiosity loops: ask a question, move towards the answer, and open the next question before giving it.
-3. **Production**: map engine in `projects/mapkit` (read its README, "Editorial rules" first). The animated map and globe carry the film; add openly licensed photos and clips with credits. HyperFrames (example: `projects/cuba-skis-short/`) suits Shorts, number scenes and headlines. Voice: `en-US-AndrewMultilingualNeural`.
+3. **Production**: map engine in `projects/mapkit` (read its README, "Editorial rules" first). The animated map and globe carry the film; add openly licensed photos and clips with credits. HyperFrames is the tool for Shorts (reference: `projects/cuba-skis-short/`) and also suits number scenes and headlines. Voice: `en-US-AndrewMultilingualNeural`.
 4. **`yt-package`**: title and thumbnail text as a pair, checked with `title.py`. The thumbnail text must not repeat the title.
 5. **`yt-seo`** and **`yt-chapters`**: description, tags, chapters.
-6. **`yt-shorts`**: suggest moments for Shorts from the finished film. Make them only when asked.
+6. **`yt-shorts`**: suggest moments for Shorts from the finished film. Make them only when asked. Every Short follows `projects/SHORTS_STYLE.md`: read it first.
 
 Only when asked, or when the owner sends the data: `yt-viral`, `yt-plan`, `yt-audit` (channel link), `yt-retention` (retention chart), `yt-comment` (comments), `yt-edit` (raw transcript).
 
