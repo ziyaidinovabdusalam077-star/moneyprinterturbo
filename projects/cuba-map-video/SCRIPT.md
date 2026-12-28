@@ -1,6 +1,6 @@
 # Why Cuba Was Bombed (It Started in 1960)
 
-1920x1080, 30 fps, 12:21. Voice: en-US-AndrewMultilingualNeural (synthetic).
+1920x1080, 30 fps, 12:24. Voice: en-US-AndrewMultilingualNeural (synthetic).
 
 ## Hook
 
@@ -108,7 +108,7 @@ And do you remember the promise? No invasion of Cuba. Well, it was never a signe
 
 In nineteen sixty-two, Moscow sent more than forty thousand soldiers, and nuclear weapons. This week, on the first day, it sent a statement. It condemned the attack. That's the difference between the Soviet Union and Russia, in one picture.
 
-So what happens now? We don't know. Washington says it's not planning more strikes, but it will hit much harder, if Cuba answers. Cuba says it doesn't want a war, but it will defend itself. And this video was made on December twenty-eighth, so some things may already be different.
+So what happens now? We don't know. American officials say that no more strikes are planned. But the president called this phase one, and said that it's not the end. Cuba says it doesn't want a war, but it will defend itself. And this video was made on December twenty-eighth, so some things may already be different.
 
 But now you can see the pattern. Sugar for Soviet oil, and then the missiles. The Soviet oil stops, and then the rafts. The Venezuelan oil stops, and then the dark, and the bombs.
 

@@ -27,7 +27,7 @@ CHAPTERS
 
 SOURCES
 The strike, CBS News: https://www.cbsnews.com/news/cuba-us-military-strikes/
-The strike, NBC News: https://www.nbcnews.com/world/latin-america/us-launches-military-strike-cuba-rcna616710
+The strike and "Phase 1", NBC News: https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709
 Cuba's answer, Al Jazeera: https://www.aljazeera.com/news/2026/12/28/cuba-warns-it-will-respond-forcefully-to-any-further-us-attacks
 Diplomatic ties cut, Havana Times: https://havanatimes.org/news/cuba-breaks-diplomatic-relations-with-the-united-states
 The oil blockade, Oilprice: https://oilprice.com/Latest-Energy-News/World-News/Trump-Attacks-Cuba-After-Nearly-a-Year-of-Oil-Blockade.html
