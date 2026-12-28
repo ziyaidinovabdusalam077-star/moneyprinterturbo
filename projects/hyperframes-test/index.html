@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<script src="assets/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#07131c}
+#root{position:relative;width:1920px;height:1080px;font-family:"Archivo Black",sans-serif;color:#fff6e6;overflow:hidden}
+#back{position:absolute;inset:0;background:radial-gradient(circle at 70% 45%,#17405a,#07131c 70%)}
+#space{position:absolute;inset:0;perspective:1700px}
+#plate{position:absolute;inset:0;border-radius:0;overflow:hidden;box-shadow:0 60px 120px rgba(0,0,0,.6)}
+#map{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,14,22,.72),rgba(4,14,22,0) 52%)}
+.clip{position:absolute}
+#title{left:110px;top:180px;width:760px;font-size:98px;line-height:.98;letter-spacing:-.02em}
+#title span,.w,.lab span{display:inline-block}
+#title .hot{color:#ff6a3d}
+#ruler{left:770px;top:0;width:60px;height:1080px} #ruler line{stroke:#fff6e6;stroke-width:5}
+#long{left:110px;top:330px;width:660px} #long b{display:block;white-space:nowrap;font-size:158px;line-height:1;font-weight:400;color:#ffc24a} #long i{font-style:normal;font-size:58px;display:block;margin-top:14px}
+#chart{left:110px;top:150px;width:900px;height:660px}
+.row{position:absolute;left:0} .row p{font-size:44px;margin-bottom:16px} .bar{height:92px;background:#ff6a3d;border-radius:10px;transform-origin:0 50%}
+#r2{top:250px} #r2 .bar{background:#ffc24a;width:41px} #r1 .bar{width:820px}
+#x20{position:absolute;top:480px;left:0;font-size:84px;line-height:1.08;white-space:nowrap} #x20 em{font-style:normal;color:#ffc24a}
+#route{left:0;top:0;width:1920px;height:1080px} #route path{fill:none;stroke:#ffc24a;stroke-width:9;stroke-linecap:round;stroke-dasharray:100 120;stroke-dashoffset:110}
+.lab{font-size:56px;background:#07131cd9;padding:12px 26px;border-radius:12px} #nor{left:1190px;top:120px} #afr{left:1190px;top:900px}
+.cap{left:90px;top:900px;width:auto;white-space:nowrap;font-size:42px;line-height:1.2;background:#07131cd9;padding:14px 24px;border-radius:14px}
+
+  .hf-number-wheel {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--hf-wheel-gap, 0.02em);
+    color: var(--hf-wheel-color, inherit);
+    font-variant-numeric: tabular-nums;
+  }
+  .hf-number-wheel-digit {
+    display: inline-block;
+    height: 1em;
+    overflow: hidden;
+  }
+  .hf-number-wheel-strip {
+    display: grid;
+    
+    will-change: transform;
+  }
+  .hf-number-wheel-strip span {
+    height: 1em;
+    line-height: 1em;
+  }
+
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="15.6" data-width="1920" data-height="1080">
+<div id="back"></div>
+<div id="space"><div id="plate"><video id="map" src="assets/map.mp4" data-start="0" data-duration="15.6" data-track-index="0" muted playsinline></video><div id="shade"></div></div></div>
+<audio id="snd" src="assets/sound.wav" data-start="0" data-duration="15.6" data-track-index="9" data-volume="1"></audio>
+<h1 id="title" class="clip" data-start="1.2" data-duration="2.6" data-track-index="1"><span>THE</span> <span class="hot">STRANGEST</span> <span>SHAPE</span> <span>ON THE</span> <span>MAP</span></h1>
+<svg id="ruler" class="clip" data-start="3.8" data-duration="2.6" data-track-index="2" viewBox="0 0 60 1080" data-layout-ignore><line x1="0" x2="34" y1="20" y2="20"/><line x1="0" x2="18" y1="72" y2="72"/><line x1="0" x2="18" y1="124" y2="124"/><line x1="0" x2="18" y1="176" y2="176"/><line x1="0" x2="18" y1="228" y2="228"/><line x1="0" x2="34" y1="280" y2="280"/><line x1="0" x2="18" y1="332" y2="332"/><line x1="0" x2="18" y1="384" y2="384"/><line x1="0" x2="18" y1="436" y2="436"/><line x1="0" x2="18" y1="488" y2="488"/><line x1="0" x2="34" y1="540" y2="540"/><line x1="0" x2="18" y1="592" y2="592"/><line x1="0" x2="18" y1="644" y2="644"/><line x1="0" x2="18" y1="696" y2="696"/><line x1="0" x2="18" y1="748" y2="748"/><line x1="0" x2="34" y1="800" y2="800"/><line x1="0" x2="18" y1="852" y2="852"/><line x1="0" x2="18" y1="904" y2="904"/><line x1="0" x2="18" y1="956" y2="956"/><line x1="0" x2="18" y1="1008" y2="1008"/><line x1="0" x2="34" y1="1060" y2="1060"/></svg>
+<div id="long" class="clip" data-start="4.0" data-duration="2.35" data-track-index="1"><b><span class="hf-number-wheel" data-value="4,000"></span>+</b><i>kilometres long</i></div>
+<div id="chart" class="clip" data-start="6.4" data-duration="4.1" data-track-index="1">
+<div id="r1" class="row"><p>LENGTH: 4,000+ km</p><div class="bar"></div></div>
+<div id="r2" class="row"><p>AVERAGE WIDTH: under 200 km</p><div class="bar"></div></div>
+<div id="x20"><em>Over 20×</em><br>longer than wide</div></div>
+<svg id="route" class="clip" data-start="12" data-duration="3.6" data-track-index="2" viewBox="0 0 1920 1080" data-layout-ignore><path pathLength="100" d="M1130 60 C1090 330 1010 520 1090 1000"/></svg>
+<div id="nor" class="clip lab" data-start="12.2" data-duration="3.4" data-track-index="1"><span>TOP OF NORWAY</span></div>
+<div id="afr" class="clip lab" data-start="14.1" data-duration="1.5" data-track-index="3"><span>AFRICA</span></div>
+<div id="cap0" class="clip cap" data-track-kind="captions" data-start="1.13" data-duration="2.57" data-track-index="4"><span id="w0" class="w ">This</span> <span id="w1" class="w ">is</span> <span id="w2" class="w ">the</span> <span id="w3" class="w key">strangest</span> <span id="w4" class="w ">shape</span> <span id="w5" class="w ">on</span> <span id="w6" class="w ">the</span> <span id="w7" class="w ">map.</span></div>
+<div id="cap1" class="clip cap" data-track-kind="captions" data-start="3.71" data-duration="1.29" data-track-index="4"><span id="w8" class="w ">It's</span> <span id="w9" class="w ">more</span> <span id="w10" class="w ">than</span> <span id="w11" class="w key">four</span> <span id="w12" class="w key">thousand</span></div>
+<div id="cap2" class="clip cap" data-track-kind="captions" data-start="5.01" data-duration="1.32" data-track-index="4"><span id="w13" class="w ">kilometres</span> <span id="w14" class="w ">long,</span></div>
+<div id="cap3" class="clip cap" data-track-kind="captions" data-start="6.34" data-duration="1.56" data-track-index="4"><span id="w15" class="w ">and</span> <span id="w16" class="w ">on</span> <span id="w17" class="w ">average,</span></div>
+<div id="cap4" class="clip cap" data-track-kind="captions" data-start="7.91" data-duration="1.07" data-track-index="4"><span id="w18" class="w ">less</span> <span id="w19" class="w ">than</span> <span id="w20" class="w key">two</span> <span id="w21" class="w key">hundred</span></div>
+<div id="cap5" class="clip cap" data-track-kind="captions" data-start="8.99" data-duration="1.43" data-track-index="4"><span id="w22" class="w ">kilometres</span> <span id="w23" class="w ">wide.</span></div>
+<div id="cap6" class="clip cap" data-track-kind="captions" data-start="10.43" data-duration="1.18" data-track-index="4"><span id="w24" class="w ">Put</span> <span id="w25" class="w ">it</span> <span id="w26" class="w ">on</span> <span id="w27" class="w key">Europe,</span></div>
+<div id="cap7" class="clip cap" data-track-kind="captions" data-start="11.62" data-duration="2.00" data-track-index="4"><span id="w28" class="w ">and</span> <span id="w29" class="w ">it</span> <span id="w30" class="w ">goes</span> <span id="w31" class="w ">from</span> <span id="w32" class="w ">the</span> <span id="w33" class="w ">top</span> <span id="w34" class="w ">of</span> <span id="w35" class="w key">Norway,</span></div>
+<div id="cap8" class="clip cap" data-track-kind="captions" data-start="13.63" data-duration="1.92" data-track-index="4"><span id="w36" class="w ">all</span> <span id="w37" class="w ">the</span> <span id="w38" class="w ">way</span> <span id="w39" class="w ">to</span> <span id="w40" class="w key">Africa.</span></div>
+</div>
+<script>
+  (function () {
+    const vars =
+      window.__hyperframes && window.__hyperframes.getVariables
+        ? window.__hyperframes.getVariables()
+        : {};
+
+    // Unrecognised overrides return to their declared defaults.
+    const spins = { single: 0, double: 1, triple: 2 };
+    const gaps = { tight: "0em", standard: "0.02em", wide: "0.14em" };
+    const tones = {
+      inherit: "inherit",
+      ink: "#18181b",
+      paper: "#fafafa",
+      accent: "var(--brand, #34d399)",
+    };
+    const pick = (table, value, fallback) =>
+      Object.prototype.hasOwnProperty.call(table, value) ? table[value] : table[fallback];
+
+    const cycles = pick(spins, vars.spin, "single");
+    const gap = pick(gaps, vars.spacing, "standard");
+    const tone = pick(tones, vars.tone, "inherit");
+
+    document.querySelectorAll(".hf-number-wheel").forEach((el) => {
+      if (el.dataset.hfNumberWheelReady === "1") return;
+      el.style.setProperty("--hf-wheel-gap", gap);
+      el.style.setProperty("--hf-wheel-color", tone);
+      const value = el.dataset.value || "0";
+      el.textContent = "";
+      for (const char of value) {
+        if (!/\d/.test(char)) {
+          el.append(document.createTextNode(char));
+          continue;
+        }
+        const stops = cycles * 10 + Number(char);
+        const frame = document.createElement("span");
+        frame.className = "hf-number-wheel-digit";
+        const strip = document.createElement("span");
+        strip.className = "hf-number-wheel-strip";
+        strip.style.setProperty("--hf-number-target-y", `${-stops}em`);
+        for (let i = 0; i <= stops; i++) {
+          const step = document.createElement("span");
+          step.textContent = String(i % 10);
+          strip.appendChild(step);
+        }
+        frame.appendChild(strip);
+        el.appendChild(frame);
+      }
+      el.dataset.hfNumberWheelReady = "1";
+    });
+  })();
+</script>
+<script>
+const tl=gsap.timeline({paused:true}),J=[[0, 1.18], [1, 1.35], [2, 1.44], [3, 1.54], [4, 2.16], [5, 2.76], [6, 2.88], [7, 2.93], [8, 3.76], [9, 3.86], [10, 4.04], [11, 4.2], [12, 4.59], [13, 5.06], [14, 5.64], [15, 6.39], [16, 6.71], [17, 6.89], [18, 7.96], [19, 8.2], [20, 8.53], [21, 8.76], [22, 9.04], [23, 9.57], [24, 10.48], [25, 10.59], [26, 10.66], [27, 10.83], [28, 11.67], [29, 11.72], [30, 11.84], [31, 12.08], [32, 12.19], [33, 12.26], [34, 12.51], [35, 12.6], [36, 13.68], [37, 13.9], [38, 13.96], [39, 14.09], [40, 14.16]];
+const T=[1.2,1.55,2.18,2.76,2.93];document.querySelectorAll('#title span').forEach((e,i)=>tl.fromTo(e,{opacity:0,scale:1.7,filter:'blur(14px)'},{opacity:1,scale:1,filter:'blur(0px)',duration:.3,ease:'expo.out'},T[i]));
+tl.to('#title span',{opacity:0,x:-120,filter:'blur(12px)',duration:.2,stagger:.02,ease:'power3.in'},3.5);
+tl.fromTo('#ruler line',{scaleX:0,opacity:0},{scaleX:1,opacity:1,duration:.3,stagger:.05,ease:'back.out(2)'},3.82).to('#ruler line',{opacity:0,duration:.2},6.15);
+tl.fromTo('#long',{opacity:0,y:50},{opacity:1,y:0,duration:.4,ease:'expo.out'},4.0).to('.hf-number-wheel-strip',{y:(_,s)=>s.style.getPropertyValue('--hf-number-target-y'),duration:1,ease:'power3.out',stagger:.09},4.05).to('#long',{opacity:0,x:-120,duration:.2,ease:'power3.in'},6.13);
+tl.to('#plate',{rotateY:-34,rotateX:7,scale:.66,x:470,y:-20,borderRadius:36,duration:.9,ease:'power2.inOut'},6.1).to('#shade',{opacity:0,duration:.5},6.1);
+tl.to('#plate',{rotateY:-25,duration:3.2,ease:'none'},7.0).to('#plate',{rotateY:0,rotateX:0,scale:1,x:0,y:0,borderRadius:0,duration:.75,ease:'power2.inOut'},10.15);
+tl.fromTo('#r1 p',{opacity:0},{opacity:1,duration:.25},6.6).fromTo('#r1 .bar',{scaleX:0},{scaleX:1,duration:.9,ease:'expo.out'},6.7);
+tl.fromTo('#r2 p',{opacity:0},{opacity:1,duration:.25},8.0).fromTo('#r2 .bar',{scaleX:0},{scaleX:1,duration:.5,ease:'back.out(3)'},8.5);
+tl.fromTo('#x20',{opacity:0,scale:1.4,filter:'blur(12px)',transformOrigin:'0 50%'},{opacity:1,scale:1,filter:'blur(0px)',duration:.35,ease:'expo.out'},9.05);
+tl.to('#r1,#r2,#x20',{opacity:0,x:-160,duration:.25,stagger:.04,ease:'power3.in'},10.1);
+tl.to('#route path',{strokeDashoffset:0,autoRound:false,duration:2.1,ease:'power1.inOut'},12.2);
+[['#nor span',12.25],['#afr span',14.15]].forEach(([e,t])=>tl.fromTo(e,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.45,ease:'power3.out'},t));
+J.forEach(([i,t])=>{const e=document.getElementById('w'+i);tl.fromTo(e,{opacity:.35,color:'#fff6e6'},{opacity:1,color:e.classList.contains('key')?'#ffc24a':'#ffffff',duration:.1},t)});
+window.__timelines=window.__timelines||{};window.__timelines['main']=tl;
+</script></body></html>
