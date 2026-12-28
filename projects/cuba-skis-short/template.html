@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<title>Skis for Cuba</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--paper:#efe4cc;--ink:#1b2730;--red:#d3321d;--sun:#eaa92b;--sea:#2f7f86;--olive:#5d6843}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#c9b88f}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#c9b88f;color:var(--ink);font-family:"League Gothic",sans-serif}
+.clip{position:absolute}
+.full{left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+svg{overflow:visible;display:block}
+#mapbox{z-index:1;perspective:1500px} #tilt{position:absolute;left:-200px;top:-300px;width:1480px;height:2520px;transform-origin:50% 55%}
+#tilt svg{position:absolute;left:0;top:0;width:1480px;height:2520px;background:#e6d9b8}
+.scene{z-index:5}
+.cut{position:absolute;filter:url(#cut)}
+.head{z-index:12;left:122px;width:800px;line-height:.86;text-transform:uppercase}
+.head span{display:inline-block}
+.slab{display:inline-block;padding:10px 26px 4px;background:var(--ink);color:var(--paper)}
+.slab.r{background:var(--red)} .slab.y{background:var(--sun);color:var(--ink)} .slab.p{background:#fbf5e6;color:var(--ink)}
+.type{font-family:"Space Mono",monospace;font-weight:700}
+.cap{z-index:20;left:60px;top:1130px;width:900px;height:118px;text-align:center}
+.tape{display:inline-block;background:#fbf5e6;padding:14px 30px 8px;font-size:84px;line-height:1;white-space:nowrap;letter-spacing:.012em;box-shadow:0 8px 0 rgba(27,39,48,.22),0 18px 30px rgba(0,0,0,.28)}
+.w{display:inline-block;color:#8b8879}
+#grain{z-index:30;pointer-events:none;mix-blend-mode:multiply;opacity:.5} #vig{z-index:29;background:radial-gradient(ellipse at 50% 44%,rgba(0,0,0,0) 55%,rgba(30,16,6,.42) 100%)}
+.stamp{position:absolute;border:12px solid var(--red);color:var(--red);padding:12px 30px 0;font-size:150px;line-height:1;white-space:nowrap;letter-spacing:.03em}
+#sheet2{position:absolute;inset:0;background:#cbb98d}
+#red{z-index:6;background:var(--red)}
+.pin{position:absolute;left:0;top:0;white-space:nowrap}
+.pin b{font-weight:400;display:inline-block;background:var(--ink);color:var(--paper);padding:8px 20px 2px;font-size:70px;line-height:1}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{DUR}}" data-width="1080" data-height="1920">
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="cut" x="-12%" y="-12%" width="124%" height="130%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="8" result="d"/><feFlood flood-color="#fbf5e6"/><feComposite in2="d" operator="in" result="b"/><feGaussianBlur in="d" stdDeviation="9" result="g"/><feOffset in="g" dx="10" dy="18" result="o"/><feFlood flood-color="#140c04" flood-opacity=".45"/><feComposite in2="o" operator="in" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#d3321d"/><rect width="3" height="9" fill="#e4614a"/></pattern>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="11" cy="11" r="6.5" fill="#d98e12"/></pattern>
+<symbol id="skis" viewBox="0 0 120 680"><g fill="#b8752e" stroke="#6d3f12" stroke-width="4"><path d="M18 670V70C18 30 30 10 48 4 52 20 50 40 50 70V670Z"/><path d="M68 670V70C68 40 66 20 70 4 88 10 100 30 100 70V670Z"/></g><path d="M34 90V640M84 90V640" stroke="#e2a75c" stroke-width="5"/><path d="M12 330H106M12 372H106" stroke="#1b2730" stroke-width="16"/></symbol>
+<symbol id="man" viewBox="0 0 300 640"><path d="M92 470H146V612H70V590L92 580ZM156 470H210V580L232 590V612H156Z" fill="#23211d"/><path d="M84 214C104 196 198 196 218 214L246 500H56Z" fill="#5d6843"/><path d="M151 206V500" stroke="#434c2f" stroke-width="6"/><path d="M62 366H240V396H60Z" fill="#6b4423"/><rect x="134" y="360" width="34" height="42" fill="#d9a83a"/><g fill="#d9a83a"><circle cx="134" cy="256" r="7"/><circle cx="134" cy="300" r="7"/><circle cx="134" cy="440" r="7"/></g><path d="M88 220C62 250 48 330 52 400L88 404 104 290Z" fill="#505a39"/><path d="M214 220C246 250 262 310 262 352L228 372 196 290Z" fill="#505a39"/><circle cx="70" cy="410" r="20" fill="#e6b48c"/><circle cx="246" cy="368" r="20" fill="#e6b48c"/><path d="M104 214C120 236 182 236 198 214L190 196H112Z" fill="#8a7350"/><ellipse cx="151" cy="140" rx="50" ry="58" fill="#e6b48c"/><path d="M130 176Q151 168 172 176" stroke="#8c4a34" stroke-width="6" fill="none"/><circle cx="132" cy="142" r="6"/><circle cx="170" cy="142" r="6"/><path d="M118 126L142 130M184 126L160 130" stroke="#4d3622" stroke-width="7"/><path d="M88 176V84C96 34 206 34 214 84V176C194 186 188 160 188 116H114C114 160 108 186 88 176Z" fill="#75604a"/><path d="M96 72H206V118H96Z" fill="#8f785d"/><path d="M151 76L157 90 172 91 160 100 164 115 151 106 138 115 142 100 130 91 145 90Z" fill="#d3321d"/></symbol>
+<symbol id="palm" viewBox="0 0 420 900"><path d="M196 890C206 640 180 420 214 230L240 232C214 430 250 640 250 890Z" fill="#7b5230"/><g stroke="#5d3b1f" stroke-width="7"><path d="M200 780H248M198 690H244M196 600H240M196 510H236M200 420H234M208 330H238"/></g><g fill="#2d7a4c"><path d="M226 236C150 120 60 130 6 220 90 180 160 200 226 236Z"/><path d="M226 236C130 200 50 270 34 380 100 300 160 260 226 236Z"/><path d="M226 236C240 110 340 70 414 140 330 140 280 180 226 236Z"/><path d="M226 236C330 190 400 260 412 370 350 290 290 260 226 236Z"/></g><path d="M226 236C190 110 230 30 300 6 290 90 270 170 226 236Z" fill="#3f9a63"/><circle cx="214" cy="250" r="20" fill="#5b3418"/><circle cx="246" cy="256" r="20" fill="#5b3418"/></symbol>
+<symbol id="boots" viewBox="0 0 420 380"><g fill="#6f6a60"><path d="M40 20H160V230C190 250 212 270 212 330H40Z"/><path d="M230 20H350V230C380 250 402 270 402 330H230Z"/></g><path d="M36 330H216V358H36ZM226 330H406V358H226Z" fill="#2a2621"/><path d="M40 20H160V60H40ZM230 20H350V60H230Z" fill="#8d877b"/></symbol>
+<symbol id="coat" viewBox="0 0 460 560"><path d="M130 60C170 30 290 30 330 60L452 240 390 300 344 236 372 548H88L116 236 70 300 8 240Z" fill="#5d6843"/><path d="M130 60C170 110 290 110 330 60L300 24H160Z" fill="#a08762"/><path d="M230 104V548" stroke="#434c2f" stroke-width="8"/><g fill="#d9a83a"><circle cx="200" cy="170" r="11"/><circle cx="200" cy="250" r="11"/><circle cx="200" cy="420" r="11"/></g><path d="M104 318H358V356H100Z" fill="#6b4423"/><rect x="206" y="308" width="50" height="58" fill="#d9a83a"/></symbol>
+<symbol id="ship" viewBox="0 0 420 200"><path d="M10 110H410L372 180H54Z" fill="#1b2730"/><path d="M42 164H384L372 180H54Z" fill="#d3321d"/><rect x="60" y="48" width="86" height="62" fill="#fbf5e6"/><rect x="84" y="8" width="34" height="42" fill="#d3321d"/><g fill="#1b2730"><rect x="70" y="62" width="16" height="14"/><rect x="96" y="62" width="16" height="14"/><rect x="122" y="62" width="16" height="14"/></g><rect x="170" y="78" width="80" height="32" fill="#5d6843"/><rect x="262" y="78" width="96" height="32" fill="#7b5230"/><path d="M256 110V22" stroke="#1b2730" stroke-width="8"/></symbol>
+<symbol id="missile" viewBox="0 0 120 560"><path d="M60 0C96 60 100 130 100 180V470H20V180C20 130 24 60 60 0Z" fill="#e9e2d0"/><path d="M60 0C82 38 92 80 96 130H24C28 80 38 38 60 0Z" fill="#d3321d"/><path d="M20 400L0 540H30L36 470ZM100 400L120 540H90L84 470Z" fill="#1b2730"/><path d="M20 260H100V282H20ZM20 340H100V350H20Z" fill="#1b2730"/><path d="M70 60C92 110 98 150 98 190V470H78Z" fill="#000" opacity=".13"/></symbol>
+<symbol id="u2" viewBox="0 0 900 420"><path d="M430 20C450 -4 462 -4 474 20L484 150 896 196V222L484 232 474 350 540 386V404H364V386L430 350 420 232 4 222V196L420 150Z" fill="#26333c"/><path d="M438 40H466L462 96H442Z" fill="#7fb7c4"/></symbol>
+</defs></svg>
+
+<!-- the map -->
+<div id="mapbox" class="clip full" data-start="[[s3-.35]]" data-duration="[[s8-s3+.5]]" data-track-index="0"><div id="tilt"><svg viewBox="0 0 1480 2520"><g id="w">
+<g stroke="#b7a679" stroke-width="1" fill="none" vector-effect="non-scaling-stroke" opacity=".7">{{GRID}}</g>
+<g id="shade" transform="translate(1.6 2.2)" fill="#7d6b45" opacity=".55"><path d="{{LAND}}"/><path d="{{USSR}}"/><path d="{{CUB}}"/><path d="{{USA}}"/></g>
+<path d="{{LAND}}" fill="#f7efda" stroke="#8d7d57" stroke-width=".5"/><path d="{{USA}}" fill="#7fb0b0" stroke="#33595d" stroke-width=".6"/><path d="{{USSR}}" fill="url(#hatch)"/><path id="cubap" d="{{CUB}}" fill="#eaa92b" stroke="#1b2730" stroke-width=".35"/>
+<path id="rng" d="{{RNG}}" pathLength="100" fill="#d3321d" fill-opacity="0" stroke="#d3321d" stroke-width="3" stroke-dasharray="100 100" stroke-dashoffset="100"/>
+<path id="sovs" d="{{SOV}}" pathLength="100" fill="none" stroke="#3b2a12" stroke-opacity=".35" stroke-width="3.6" transform="translate(1.2 2)" stroke-dasharray="100 100" stroke-dashoffset="100"/>
+<path id="sov" d="{{SOV}}" pathLength="100" fill="none" stroke="#d3321d" stroke-width="3" stroke-linecap="round" stroke-dasharray="100 100" stroke-dashoffset="100"/>
+</g></svg></div></div>
+
+<div id="pins" class="clip full" style="z-index:3" data-start="[[s3-.35]]" data-duration="[[s8-s3+.5]]" data-track-index="1" data-layout-ignore>
+<div class="pin" id="pana"><b style="background:var(--red)">ANADYR</b></div><div class="pin" id="pwas"><b>WASHINGTON</b></div>
+<svg class="pin" id="ring" width="460" height="330" viewBox="0 0 460 330"><path id="ringp" pathLength="100" d="M60 190C40 70 190 12 300 30 440 52 452 200 330 268 200 330 40 300 44 170 48 80 180 20 330 40" fill="none" stroke="#d3321d" stroke-width="15" stroke-linecap="round" stroke-dasharray="100 100" stroke-dashoffset="100"/></svg>
+<svg class="pin" id="wring" width="460" height="330" viewBox="0 0 460 330"><path id="wringp" pathLength="100" d="M60 190C40 70 190 12 300 30 440 52 452 200 330 268 200 330 40 300 44 170 48 80 180 20 330 40" fill="none" stroke="#d3321d" stroke-width="15" stroke-linecap="round" stroke-dasharray="100 100" stroke-dashoffset="100"/></svg>
+<div class="pin" id="flakes"></div>
+<svg class="pin sh" id="sh0" width="250" height="119" style="filter:url(#cut)"><use href="#ship" width="250" height="119" transform="translate(250 0) scale(-1 1)"/></svg><svg class="pin sh" id="sh1" width="250" height="119" style="filter:url(#cut)"><use href="#ship" width="250" height="119" transform="translate(250 0) scale(-1 1)"/></svg><svg class="pin sh" id="sh2" width="250" height="119" style="filter:url(#cut)"><use href="#ship" width="250" height="119" transform="translate(250 0) scale(-1 1)"/></svg>
+<svg class="pin ms" id="m0" width="90" height="420" style="filter:url(#cut)"><use href="#missile"/></svg><svg class="pin ms" id="m1" width="90" height="420" style="filter:url(#cut)"><use href="#missile"/></svg><svg class="pin ms" id="m2" width="90" height="420" style="filter:url(#cut)"><use href="#missile"/></svg>
+</div>
+
+<!-- 1: the beach. The same picture closes the film, so the loop is a match cut -->
+<div id="beach" class="clip full scene" data-start="0" data-duration="[[s2+.25]]" data-track-index="2"><div id="beachin" style="position:absolute;inset:0;background:#f0c65a">
+<svg width="1080" height="1920" style="position:absolute;left:0;top:0"><circle cx="540" cy="700" r="560" fill="#eaa92b"/><circle cx="540" cy="700" r="560" fill="url(#dots)" opacity=".55"/><path d="M0 1010C200 990 420 1030 640 1006S980 1000 1080 1014V1460H0Z" fill="#2f7f86"/><path d="M0 1090C200 1070 420 1110 640 1086S980 1080 1080 1094V1460H0Z" fill="#3c979c"/><path d="M0 1330C260 1260 700 1290 1080 1340V1920H0Z" fill="#e8cf9a"/><path d="M0 1330C260 1260 700 1290 1080 1340V1360C700 1310 260 1280 0 1352Z" fill="#fbf5e6"/></svg>
+<svg class="cut" id="palm1" width="420" height="900" style="left:-90px;top:500px"><use href="#palm"/></svg><svg class="cut" id="palm2" width="380" height="814" style="left:790px;top:590px"><use href="#palm"/></svg>
+<svg class="cut mate" id="mate1" width="300" height="640" style="left:40px;top:830px"><use href="#man"/></svg><svg class="cut mate" id="mate2" width="300" height="640" style="left:770px;top:830px"><use href="#man"/></svg>
+<svg class="cut hero" id="hski1" width="156" height="884" style="left:706px;top:585px"><use href="#skis"/></svg><svg class="cut hero" id="hman1" width="400" height="853" style="left:330px;top:612px"><use href="#man"/></svg>
+</div></div>
+<div id="h1" class="clip head" style="top:300px;font-size:180px" data-start="0" data-duration="[[six-.05]]" data-track-index="3"><span class="slab" style="rotate:-2deg">Skis?</span><br><span class="slab r" style="rotate:1.2deg;margin-top:10px">For Cuba?</span></div>
+<div id="h1b" class="clip head" style="top:290px;font-size:300px;text-align:center" data-start="[[six]]" data-duration="[[s2-six+.1]]" data-track-index="3"><span class="slab r" style="rotate:-3deg">1962</span></div>
+
+<!-- 2: the kit and the secret order -->
+<div id="kit" class="clip full scene" style="z-index:6" data-start="[[s2-.3]]" data-duration="[[s3-s2+.55]]" data-track-index="4"><div id="kitin" style="position:absolute;left:0;top:0;width:1080px;height:1920px;background:#4b6b66">
+<svg width="1080" height="1920" style="position:absolute;left:0;top:0"><g stroke="#5b7d77" stroke-width="3"><path d="M0 0V1920"/><path d="M90 0V1920"/><path d="M180 0V1920"/><path d="M270 0V1920"/><path d="M360 0V1920"/><path d="M450 0V1920"/><path d="M540 0V1920"/><path d="M630 0V1920"/><path d="M720 0V1920"/><path d="M810 0V1920"/><path d="M900 0V1920"/><path d="M990 0V1920"/><path d="M1080 0V1920"/><path d="M0 0H1080"/><path d="M0 90H1080"/><path d="M0 180H1080"/><path d="M0 270H1080"/><path d="M0 360H1080"/><path d="M0 450H1080"/><path d="M0 540H1080"/><path d="M0 630H1080"/><path d="M0 720H1080"/><path d="M0 810H1080"/><path d="M0 900H1080"/><path d="M0 990H1080"/><path d="M0 1080H1080"/><path d="M0 1170H1080"/><path d="M0 1260H1080"/><path d="M0 1350H1080"/><path d="M0 1440H1080"/><path d="M0 1530H1080"/><path d="M0 1620H1080"/><path d="M0 1710H1080"/><path d="M0 1800H1080"/><path d="M0 1890H1080"/></g></svg>
+<svg class="cut kit" id="k1" width="220" height="1247" style="left:130px;top:300px"><use href="#skis"/></svg><svg class="cut kit" id="k2" width="460" height="416" style="left:410px;top:300px"><use href="#boots"/></svg><svg class="cut kit" id="k3" width="490" height="597" style="left:400px;top:760px"><use href="#coat"/></svg>
+<div id="folder" class="cut" style="left:90px;top:290px;width:790px;height:800px"><div style="position:absolute;left:0;top:0;width:300px;height:80px;background:#c99b52"></div><div style="position:absolute;left:0;top:56px;width:790px;height:744px;background:#d9ae68"></div><div style="position:absolute;left:50px;top:120px;width:690px;height:400px;background:#fbf5e6"></div><p class="type" style="position:absolute;left:86px;top:160px;font-size:44px;line-height:1.5">OPERATION</p><p class="type" id="ana" style="position:absolute;left:80px;top:220px;font-size:138px;line-height:1.25;letter-spacing:-.02em"><span>A</span><span>N</span><span>A</span><span>D</span><span>Y</span><span>R</span></p><p class="type" style="position:absolute;left:86px;top:420px;font-size:36px">MOSCOW, 1962</p><div class="stamp" id="ts" style="left:120px;top:570px;rotate:-7deg">TOP SECRET</div></div>
+</div></div>
+
+<!-- 3: map headlines -->
+<div id="h3" class="clip head" style="top:300px;font-size:250px" data-start="[[north-.12]]" data-duration="[[ships-north]]" data-track-index="3"><span class="slab">North?</span></div>
+<div id="h4" class="clip head" style="top:300px;font-size:170px" data-start="[[other-.1]]" data-duration="[[capt+.75-other]]" data-track-index="3"><span class="slab r" style="rotate:-1.5deg">The other</span><br><span class="slab r" style="rotate:-1.5deg;margin-top:-6px">way</span></div>
+
+<!-- 4: the envelope -->
+<div id="env" class="clip full" style="z-index:7" data-start="[[sealed-.8]]" data-duration="[[s5-sealed+.8]]" data-track-index="4"><div id="envin" style="position:absolute;left:150px;top:560px;width:700px;height:470px">
+<div id="letter" style="position:absolute;left:50px;top:30px;width:600px;height:400px;background:#fbf5e6;box-shadow:0 10px 24px rgba(0,0,0,.3)"><p class="type" style="font-size:36px;padding:26px 34px 0">DESTINATION:</p><p style="font-size:270px;line-height:1;text-align:center;color:var(--red)">CUBA</p></div>
+<svg class="cut" width="700" height="470" style="left:0;top:0"><path d="M0 0L350 250 700 0V470H0Z" fill="#cfa15a"/><path d="M0 470L290 205 350 250 410 205 700 470Z" fill="#dcb473"/></svg>
+<svg id="flap" class="cut" width="700" height="270" style="left:0;top:0;transform-origin:50% 0"><path d="M0 0H700L350 262Z" fill="#c4924a"/></svg>
+<svg id="seal" class="cut" width="150" height="150" style="left:275px;top:180px"><circle cx="75" cy="75" r="70" fill="#d3321d"/><circle cx="75" cy="75" r="52" fill="none" stroke="#96200f" stroke-width="6"/><path d="M75 34L85 62 115 63 91 81 100 110 75 93 50 110 59 81 35 63 65 62Z" fill="#96200f"/></svg></div></div>
+
+<!-- 5: the count -->
+<div id="cnt" class="clip full" style="z-index:7" data-start="[[s5-.1]]" data-duration="[[s6-s5+.05]]" data-track-index="4"><div id="cntin" class="cut" style="left:90px;top:300px;width:800px;height:790px"><div style="position:absolute;inset:0;background:#fbf5e6"></div><p class="type" id="cl" style="position:absolute;left:40px;top:28px;font-size:38px">US SPIES COUNTED</p><p class="type" id="cl2" style="position:absolute;left:40px;top:28px;font-size:38px;color:var(--red)">THE REAL NUMBER</p>
+<p id="n1" style="position:absolute;left:36px;top:74px;font-size:230px;line-height:1">10,000</p><p id="n2" style="position:absolute;left:36px;top:74px;font-size:230px;line-height:1;color:var(--red)">43,000</p><div id="strike" style="position:absolute;left:30px;top:178px;width:420px;height:18px;background:var(--red);transform-origin:0 50%"></div>
+<svg id="crowd" width="740" height="470" style="position:absolute;left:32px;top:306px"></svg><p class="type" style="position:absolute;right:40px;top:28px;font-size:30px;color:#77715f">1 = 1,000</p></div></div>
+
+<!-- 6: missiles -->
+<div id="h6" class="clip head" style="top:300px;font-size:200px" data-start="[[nuc-.1]]" data-duration="[[wash-nuc]]" data-track-index="3"><span class="slab r" style="rotate:-1.5deg">Nuclear</span><br><span class="slab" style="rotate:1deg;margin-top:-4px">missiles</span></div>
+
+<!-- 7: the plane, the photo, thirteen days -->
+<div id="spyc" class="clip full" style="z-index:7" data-start="[[s7-.1]]" data-duration="[[s8-s7+.2]]" data-track-index="4">
+<div id="photo" class="cut" style="left:170px;top:330px;width:640px;height:720px"><div style="position:absolute;inset:0;background:#fbf5e6"></div><svg width="580" height="560" style="position:absolute;left:30px;top:30px;overflow:hidden" viewBox="0 0 580 560"><rect width="580" height="560" fill="#59604f"/><path d="M0 420C120 380 200 470 330 430S520 380 580 400V560H0Z" fill="#474e40"/><path d="M-20 130L250 210 330 330 600 470M250 210L420 60 600 10" stroke="#a9ab93" stroke-width="16" fill="none"/><g fill="#d8d7c4"><path d="M150 262l96 26-6 22-96-26zM176 330l96 26-6 22-96-26zM360 190l96 26-6 22-96-26zM384 254l96 26-6 22-96-26z"/></g><g fill="#33392d"><circle cx="90" cy="70" r="34"/><circle cx="140" cy="54" r="26"/><circle cx="500" cy="330" r="40"/><circle cx="450" cy="520" r="30"/><circle cx="60" cy="500" r="36"/></g><g fill="none" stroke="#d3321d" stroke-width="9"><path id="pc1" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100" d="M120 330C110 240 250 220 300 300 320 390 160 440 124 340"/><path id="pc2" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100" d="M336 250C330 160 470 140 506 220 520 310 380 340 340 262"/></g></svg><p class="type" style="position:absolute;left:34px;bottom:30px;font-size:34px">CUBA, OCTOBER 1962</p></div>
+<div id="cal" class="cut" style="left:230px;top:300px;width:520px;height:640px"><div style="position:absolute;inset:0;background:#fbf5e6"></div><div style="position:absolute;left:0;top:0;width:520px;height:150px;background:var(--red);color:#fbf5e6;font-size:130px;line-height:158px;text-align:center">OCTOBER</div><div id="days" style="position:absolute;left:0;top:150px;width:520px;height:490px"></div></div>
+<svg id="plane" class="cut" width="760" height="355" style="left:130px;top:560px"><use href="#u2"/></svg></div>
+<div id="flash" class="clip full" style="z-index:15" data-start="[[photos]]" data-duration=".5" data-track-index="5" data-layout-ignore><div id="flashin" style="position:absolute;inset:0;background:#fff"></div></div>
+<div id="h7" class="clip head" style="top:960px;font-size:150px;text-align:center" data-start="[[thirteen]]" data-duration="[[s7e-thirteen]]" data-track-index="3"><span class="slab">13 days</span></div>
+
+<!-- 8: back to the beach -->
+<div id="beach2" class="clip full scene" style="z-index:9" data-start="[[s8-.25]]" data-duration="[[DUR-s8+.25]]" data-track-index="2"><div id="beach2in" style="position:absolute;inset:0;background:#f0c65a">
+<svg width="1080" height="1920" style="position:absolute;left:0;top:0"><circle cx="540" cy="700" r="560" fill="#eaa92b"/><circle cx="540" cy="700" r="560" fill="url(#dots)" opacity=".55"/><path d="M0 1010C200 990 420 1030 640 1006S980 1000 1080 1014V1460H0Z" fill="#2f7f86"/><path d="M0 1090C200 1070 420 1110 640 1086S980 1080 1080 1094V1460H0Z" fill="#3c979c"/><path d="M0 1330C260 1260 700 1290 1080 1340V1920H0Z" fill="#e8cf9a"/><path d="M0 1330C260 1260 700 1290 1080 1340V1360C700 1310 260 1280 0 1352Z" fill="#fbf5e6"/></svg>
+<svg class="cut" id="palm3" width="420" height="900" style="left:-90px;top:500px"><use href="#palm"/></svg><svg class="cut" id="palm4" width="380" height="814" style="left:790px;top:590px"><use href="#palm"/></svg>
+<svg class="cut" id="hski2" width="156" height="884" style="left:706px;top:585px"><use href="#skis"/></svg><svg class="cut" id="hman2" width="400" height="853" style="left:330px;top:612px"><use href="#man"/></svg></div></div>
+<div id="h8" class="clip head" style="top:300px;font-size:176px" data-start="[[ask-.35]]" data-duration="[[DUR-ask+.35]]" data-track-index="3"><span class="slab p" style="rotate:-1.5deg">Ask where</span><br><span class="slab r" style="rotate:1deg;margin-top:-2px">you’re going</span></div>
+
+{{CAPS}}
+<div id="vig" class="clip full" data-start="0" data-duration="{{DUR}}" data-track-index="6" data-layout-ignore></div>
+<img id="grain" class="clip full" src="assets/grain.png" alt="" data-start="0" data-duration="{{DUR}}" data-track-index="7" data-layout-ignore/>
+<audio id="snd" src="assets/sound.wav" data-start="0" data-duration="{{DUR}}" data-track-index="9" data-volume="1"></audio>
+</div>
+<script>
+(function(){
+const T={{TIMES}},D=T.dur,A=T.A,Z=T.Z,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],NS='http://www.w3.org/2000/svg';
+const tl=gsap.timeline({paused:true});
+const rnd=i=>{const x=Math.sin(i*127.1+3.7)*43758.5453;return x-Math.floor(x)};
+// drop: a paper cut-out falls on the table
+const drop=(s,at,o={})=>tl.fromTo(s,{y:o.y??-260,x:o.x??0,rotation:o.r0??-14,scale:o.s0??1.35,opacity:0},{y:0,x:0,rotation:o.r??0,scale:1,opacity:1,duration:o.d??.34,ease:'power4.in',stagger:o.st||0},Math.max(0,at-(o.d??.34))).fromTo(s,{scale:1.05},{scale:1,duration:.22,ease:'power2.out',immediateRender:false},at);
+const slam=(s,at)=>tl.fromTo(s+' .slab',{scale:1.9,opacity:0},{scale:1,opacity:1,duration:.2,stagger:.1,ease:'power4.in'},Math.max(0,at-.12));
+const pop=(s,at,r=0)=>tl.fromTo(s,{scale:0,rotation:r-20},{scale:1,rotation:r,duration:.5,ease:'back.out(1.6)'},at);
+const draw=(s,at,d,to=0)=>tl.fromTo(s,{strokeDashoffset:100},{strokeDashoffset:to,duration:d,ease:'power2.inOut'},at);
+// captions: words turn to ink when they are said
+$$('.w').forEach(w=>{const t=+w.dataset.t;tl.set(w,{color:w.classList.contains('k')?'#d3321d':'#1b2730'},t);tl.fromTo(w,{y:w.classList.contains('k')?-14:-6},{y:0,duration:.22,ease:'back.out(2)',immediateRender:false},t)});
+// 1
+tl.fromTo('#beachin',{scale:1.12},{scale:1,duration:1.6,ease:'expo.out'},0);
+tl.fromTo('#palm1',{rotation:-5,transformOrigin:'50% 100%'},{rotation:2,duration:2.4,ease:'sine.inOut'},0).to('#palm1',{rotation:-3,duration:2.6,ease:'sine.inOut'},2.4);
+tl.fromTo('#palm2',{rotation:4,transformOrigin:'50% 100%'},{rotation:-3,duration:2.4,ease:'sine.inOut'},0).to('#palm2',{rotation:3,duration:2.6,ease:'sine.inOut'},2.4);
+tl.to('#h1 .slab',{y:-420,rotation:-12,opacity:0,duration:.18,stagger:.04,ease:'power3.in'},T.six-.27);
+slam('#h1b',T.six);
+tl.fromTo('#mate1',{x:-560,rotation:-24},{x:0,rotation:-4,duration:.55,ease:'back.out(1.3)'},T.did-.1);
+tl.fromTo('#mate2',{x:560,rotation:24},{x:0,rotation:4,duration:.55,ease:'back.out(1.3)'},T.did+.06);
+tl.to('#hman1,#hski1',{y:-36,duration:.16,ease:'power2.out',yoyo:true,repeat:1},T.did+.1);
+// 2: the kit sheet pushes the beach out
+tl.to('#beachin',{yPercent:-40,duration:.36,ease:'power3.in'},A.s2-.3);
+tl.fromTo('#kitin',{y:1920},{y:0,duration:.4,ease:'power4.out'},A.s2-.3);
+drop('#k1',T.skis+.1,{r:-6});drop('#k2',T.boots+.08,{r:5,r0:20});drop('#k3',T.coats+.08,{r:-4});
+drop('#folder',T.secret-.12,{y:-1300,r0:16,r:-1.5,s0:1,d:.36});
+tl.to('.kit',{y:900,rotation:30,opacity:0,duration:.3,ease:'power2.in',stagger:.03},T.secret-.2);
+tl.fromTo('#ts',{scale:2.6,opacity:0},{scale:1,opacity:1,duration:.16,ease:'power4.in'},T.secret+.12);
+$$('#ana span').forEach((s,i)=>tl.fromTo(s,{opacity:0},{opacity:1,duration:.01},T.op+.1+i*Math.max(.07,(T.ana2+.35-T.op)/6)));
+tl.to('#kitin',{y:-2000,rotation:-6,duration:.42,ease:'power3.in'},A.s3-.22);
+// 3
+const X=lo=>(lo+115)*10,Y=la=>1460-Math.log(Math.tan(Math.PI/4+la*Math.PI/360))*180/Math.PI*10;
+// camera keys: time, lon, lat, zoom, roll
+const ez=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ra=(t,a,b)=>cl((t-a)/(b-a));
+const sov=$('#sov'),SL=sov.getTotalLength(),SP=[];for(let i=0;i<=200;i++){const p=sov.getPointAtLength(SL*i/200);SP.push([p.x,p.y])}
+const at=u=>{const f=cl(u)*200,i=Math.min(199,f|0),a=SP[i],b=SP[i+1];return[a[0]+(b[0]-a[0])*(f-i),a[1]+(b[1]-a[1])*(f-i)]};
+// the convoy: share of the route sailed at a given time
+const RK=[ [T.ships+.1,0],[T.other+.2,.24],[T.capt+.5,.42],[T.sealed-.6,.72],[T.cuba+.2,1] ];
+const runAt=t=>{if(t<=RK[0][0])return 0;for(let i=0;i<RK.length-1;i++)if(t<RK[i+1][0])return RK[i][1]+(RK[i+1][1]-RK[i][1])*ra(t,RK[i][0],RK[i+1][0]);return 1};
+const K=[ [A.s3-.4,45,56,1.1,4],[A.s3+.25,60,60,1.25,3],[T.river-.2,166,66,2.6,-2],[T.north+.1,166,65.5,2.3,-3],[T.ships-.05,164,66,2.2,-3],[T.other+.1,18,38,2.3,2],[T.sealed-.55,-46,31,1.9,-1],[T.cuba+.3,-74,25,2.6,-1],[A.s5-.1,-78,23.5,3.2,0],[A.s6-.15,-79.5,23,3.6,1],[T.nuc+.25,-80,23.5,7.5,-1],[T.reach,-80,25,6.6,-1],[T.wash+.15,-79.5,29.2,3.5,0],[A.s7,-79.3,29.2,3.35,.5],[T.photos,-79.5,25,6.0,-2],[A.s8+.2,-79.5,24.5,6.4,-1] ].map(k=>[k[0],X(k[1]),Y(k[2]),k[3],k[4]]);
+const cam=t=>{let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const a=K[i],b=K[i+1],u=ez(ra(t,a[0],b[0])),L=k=>a[k]+(b[k]-a[k])*u;let x=L(1),y=L(2);
+  const f=ez(ra(t,T.ships+.15,T.other+.1))*(1-ez(ra(t,T.sealed-.7,T.sealed+.4)));if(f>0){const q=at(runAt(t)-.1);x+=(q[0]-x)*f;y+=(q[1]-y)*f}
+  return{x,y,s:Math.exp(Math.log(a[3])+(Math.log(b[3])-Math.log(a[3]))*u),r:L(4)}};
+const w=$('#w'),CX=540,CY=760,OX=200,OY=300;
+const put=(e,x,y,s,r,o)=>{e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r||0}deg) scale(${s})`;e.style.opacity=o};
+const fl=$('#flakes');for(let i=0;i<26;i++){const d=document.createElement('div'),z=12+rnd(i)*20;d.style.cssText=`position:absolute;width:${z}px;height:${z}px;border-radius:50%;background:#fbf5e6;box-shadow:0 3px 5px rgba(0,0,0,.3)`;fl.appendChild(d)}
+const E=Object.fromEntries(['pana','pwas','ring','wring','sh0','sh1','sh2','m0','m1','m2'].map(k=>[k,$('#'+k)]));
+function render(t){
+  const c=cam(t),th=c.r*Math.PI/180,sc=c.s;
+  w.setAttribute('transform',`translate(${CX+OX} ${CY+OY}) rotate(${c.r}) scale(${sc}) translate(${-c.x} ${-c.y})`);
+  const P=(x,y)=>{const a=(x-c.x)*sc,b=(y-c.y)*sc;return[CX+a*Math.cos(th)-b*Math.sin(th),CY+a*Math.sin(th)+b*Math.cos(th)]};
+  let p;
+  p=P(X(177.5),Y(64.7));const k=ra(t,T.river-.3,T.river)*(1-ra(t,T.ships+.1,T.ships+.4));put(E.pana,p[0]-90,p[1]-250,.6+.4*ez(k),-3,k);put(E.ring,p[0]-230,p[1]-165,1,0,t>T.river-.15&&t<T.ships+.4?1:0);
+  [...fl.children].forEach((d,i)=>{const f=(t*(.16+rnd(i+50)*.14)+rnd(i+9))%1;d.style.transform=`translate(${rnd(i+20)*1080+Math.sin(t*1.4+i)*40}px,${-60+f*2000}px)`;d.style.opacity=k});
+  const run=runAt(t);sov.style.strokeDashoffset=$('#sovs').style.strokeDashoffset=100-100*run;
+  [0,1,2].forEach(i=>{const q=at(run-.02-i*.075),z=P(...q),o=ra(t,T.ships-.1,T.ships+.1)*(1-ra(t,T.cuba+.3,T.cuba+.7));put(E['sh'+i],z[0]-125,z[1]-90+Math.sin(t*5+i*2)*6,cl(.55+.2*sc,.6,1),Math.sin(t*4+i)*3-2,run-.02-i*.075>.002?o:0)});
+  [[-83.2,22.6],[-80.6,22.75],[-78.2,21.6]].forEach((m,i)=>{p=P(X(m[0]),Y(m[1]));const s=ra(t,T.nuc-.05+i*.13,T.nuc+.3+i*.13),b=s<1?1-Math.pow(1-s,3)*Math.cos(s*5):1,z=cl(sc/7.2,.45,1.05);put(E['m'+i],p[0]-45,p[1]-400,z*Math.max(0,b),0,s>0&&t<T.photos+.05?1:0);E['m'+i].style.transformOrigin='50% 95%'});
+  p=P(X(-77.04),Y(38.9));const q=ra(t,T.wash-.1,T.wash+.12)*(1-ra(t,T.spy-.1,T.spy+.2));put(E.pwas,p[0]-150,p[1]+110,1,-2,q);put(E.wring,p[0]-230,p[1]-165,.8,0,q>0?1:0);
+}
+tl.to({p:0},{p:1,duration:D,ease:'none',onUpdate(){render(tl.time())}},0);
+tl.fromTo('#tilt',{rotationX:26,scale:1.06},{rotationX:8,scale:1,duration:1.1,ease:'expo.out'},A.s3-.3);
+draw('#ringp',T.river-.05,.6);draw('#wringp',T.wash,.55);
+slam('#h3',T.north);tl.to('#h3 .slab',{x:-1100,rotation:-8,duration:.24,ease:'power3.in'},T.ships-.26);
+slam('#h4',T.other);tl.to('#h4 .slab',{x:-1100,duration:.24,ease:'power3.in',stagger:.04},T.capt+.38);
+draw('#rng',T.reach-.1,Math.max(.5,T.wash-T.reach+.1));tl.fromTo('#rng',{attr:{'fill-opacity':0}},{attr:{'fill-opacity':.2},duration:.4},T.wash-.1);
+// 4
+tl.fromTo('#envin',{y:1400,rotation:22},{y:0,rotation:-3,duration:.6,ease:'expo.out'},T.sealed-.8);
+tl.to('#envin',{rotation:2,duration:.07,yoyo:true,repeat:1,ease:'none'},T.sealed-.18);
+tl.to('#seal',{scale:1.7,rotation:50,opacity:0,duration:.22,ease:'power2.in'},T.sealed);
+tl.fromTo('#flap',{scaleY:1},{scaleY:-.75,duration:.34,ease:'power2.inOut'},T.sealed+.16);
+tl.to('#letter',{y:-250,duration:.36,ease:'back.out(1.2)'},T.cuba-.22);
+tl.set('#letter',{zIndex:5},T.cuba+.15).to('#letter',{scale:1.32,y:-30,rotation:3,duration:.26,ease:'power3.out'},T.cuba+.16);
+tl.to('#envin',{y:-1500,rotation:-16,duration:.32,ease:'power3.in'},A.s5-.32);
+// 5
+const cr=$('#crowd');for(let i=0;i<43;i++){const u=document.createElementNS(NS,'use');u.setAttribute('href','#man');u.setAttribute('width',58);u.setAttribute('height',110);u.setAttribute('x',(i%11)*67+2);u.setAttribute('y',Math.floor(i/11)*116+2);u.id='u'+i;cr.appendChild(u);const t0=i<10?T.count+.05+i*(T.ten-T.count)/10:T.forty-.1+(i-10)*.022;tl.fromTo(u,{opacity:0,y:-60},{opacity:1,y:0,duration:.16,ease:'power3.in'},t0-.1)}
+drop('#cntin',A.s5+.12,{y:-1300,s0:1,r0:12,r:1,d:.4});
+tl.fromTo('#n1',{opacity:0,scale:1.5},{opacity:1,scale:1,duration:.18,ease:'power4.in'},T.ten-.1).fromTo('#strike',{scaleX:0},{scaleX:1,duration:.22,ease:'power2.out'},T.real);
+tl.to('#n1,#strike,#cl',{opacity:0,duration:.08},T.forty-.16);tl.set('#cl2',{opacity:0},0).to('#cl2',{opacity:1,duration:.08},T.forty-.1);
+tl.fromTo('#n2',{opacity:0,scale:2},{opacity:1,scale:1,duration:.2,ease:'power4.in',transformOrigin:'0 50%'},T.forty-.14);
+tl.to('#cntin',{x:1300,rotation:14,duration:.3,ease:'power3.in'},A.s6-.28);
+// 6
+slam('#h6',T.nuc);tl.to('#h6 .slab',{x:-1100,duration:.24,ease:'power3.in',stagger:.04},T.wash-.38);
+// 7
+tl.fromTo('#plane',{x:-1000,y:700,rotation:20,scale:1.25},{x:0,y:-60,rotation:8,scale:1,duration:T.photos-A.s7+.05,ease:'power2.out'},A.s7-.05).to('#plane',{x:1100,y:-900,scale:.7,duration:.5,ease:'power2.in'},T.photos+.05);
+tl.fromTo('#flashin',{opacity:1},{opacity:0,duration:.45,ease:'power2.out'},T.photos);
+tl.fromTo('#photo',{scale:1.5,rotation:9,opacity:0},{scale:1,rotation:-3,opacity:1,duration:.3,ease:'power3.out'},T.photos+.02);
+draw('#pc1',T.photos+.3,.3);draw('#pc2',T.photos+.5,.3);
+tl.to('#photo',{x:-1200,rotation:-22,duration:.34,ease:'power3.in'},T.thirteen-.36);
+drop('#cal',T.thirteen-.02,{y:-1300,s0:1,r0:12,r:-2,d:.36});
+const dy=$('#days');for(let d=16;d<=28;d++){const e=document.createElement('div');e.textContent=d;e.style.cssText=`position:absolute;inset:0;background:${d%2?'#fbf5e6':'#f3ead3'};text-align:center;font-size:430px;line-height:500px;z-index:${40-d}${d==28?';color:#d3321d':''}`;dy.appendChild(e);if(d<28)tl.to(e,{y:-90,rotation:(rnd(d)-.5)*50,x:(rnd(d+7)-.5)*700,opacity:0,duration:.2,ease:'power2.in'},T.thirteen+.12+(d-16)*((T.world+.75-T.thirteen)/12))}
+slam('#h7',T.thirteen+.1);
+tl.fromTo('#cal',{scale:1},{scale:1.12,duration:.12,ease:'power2.out',yoyo:true,repeat:1,immediateRender:false},T.war);
+// 8
+tl.fromTo('#beach2in',{y:1920},{y:0,duration:.42,ease:'power4.out'},A.s8-.25);
+tl.fromTo('#palm3',{rotation:3,transformOrigin:'50% 100%'},{rotation:-5,duration:D-A.s8,ease:'sine.inOut'},A.s8);tl.fromTo('#palm4',{rotation:-3,transformOrigin:'50% 100%'},{rotation:4,duration:D-A.s8,ease:'sine.inOut'},A.s8);
+tl.fromTo('#hski2',{y:-1300,rotation:-30},{y:0,rotation:0,duration:.4,ease:'power4.in'},T.gives-.3);tl.to('#hman2',{y:22,scaleY:.97,transformOrigin:'50% 100%',duration:.1,yoyo:true,repeat:1},T.gives+.1);
+slam('#h8',T.ask-.22);
+render(0);
+window.__timelines=window.__timelines||{};window.__timelines['main']=tl;
+})();
+</script></body></html>

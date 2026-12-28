@@ -1,0 +1,122 @@
+{
+ "toronto": {
+  "ext": "jpg",
+  "by": "Anton Bielousov",
+  "lic": "CC BY 2.0",
+  "via": "Flickr",
+  "page": "https://www.flickr.com/photos/14750766@N02/5893439474/",
+  "title": "40MP Toronto Night Skyline Panorama",
+  "date": "2011-07-01",
+  "url": "https://live.staticflickr.com/5031/5893439474_0226cda446_b.jpg"
+ },
+ "port": {
+  "ext": "jpg",
+  "by": "Martin Lopatka",
+  "lic": "CC BY-SA 2.0",
+  "via": "Flickr",
+  "page": "https://www.flickr.com/photos/88654826@N00/6295307429/",
+  "title": "The Flats Churchill Manitoba",
+  "date": "2011-10-30",
+  "url": "https://live.staticflickr.com/6093/6295307429_27045987cf_b.jpg"
+ },
+ "train": {
+  "ext": "jpg",
+  "by": "CDN Aviator",
+  "lic": "CC BY-SA 2.0",
+  "via": "Flickr",
+  "page": "https://www.flickr.com/photos/44389375@N00/2736753484/",
+  "title": "The Train to Churchill",
+  "date": "2003-03-21",
+  "url": "https://live.staticflickr.com/3162/2736753484_615dc9915e_b.jpg"
+ },
+ "truck": {
+  "ext": "jpg",
+  "by": "Nonac_Digi",
+  "lic": "CC BY 2.0",
+  "via": "Flickr",
+  "page": "https://www.flickr.com/photos/27574245@N05/8638514949/",
+  "title": "Approaching Lockhart under the aurora: Ice Road Trucking",
+  "date": "2000-01-01",
+  "url": "https://multimedia-commons.s3.us-west-2.amazonaws.com/data/images/cd4/276/cd4276354801d6b8082a8f8e0bf349.jpg"
+ },
+ "slave": {
+  "ext": "jpg",
+  "by": "Hyougushi",
+  "lic": "CC BY-SA 2.0",
+  "via": "Flickr",
+  "page": "https://www.flickr.com/photos/71481771@N00/4339366587/",
+  "title": "Great Slave Lake @ Yellowknife",
+  "date": "2009-02-01",
+  "url": "https://live.staticflickr.com/2729/4339366587_1e41c02783_b.jpg"
+ },
+ "gneiss": {
+  "ext": "jpg",
+  "by": "subarcticmike",
+  "lic": "CC BY 2.0",
+  "via": "Flickr",
+  "page": "https://www.flickr.com/photos/31856336@N03/5225369884/",
+  "title": "heartburn",
+  "date": "2010-08-01",
+  "url": "https://live.staticflickr.com/5209/5225369884_fc720fb5c5_b.jpg"
+ },
+ "acasta": {
+  "ext": "jpg",
+  "by": "subarcticmike",
+  "lic": "CC BY 2.0",
+  "via": "Flickr",
+  "page": "https://www.flickr.com/photos/31856336@N03/3109974524/",
+  "title": "4,030,000,000 Years Acasta Gneiss",
+  "date": "2008-12-14",
+  "url": "https://live.staticflickr.com/3212/3109974524_a36c7b6b3d_b.jpg"
+ },
+ "iowa": {
+  "ext": "jpg",
+  "by": "cwwycoff1",
+  "lic": "CC BY 2.0",
+  "via": "Flickr",
+  "page": "https://www.flickr.com/photos/80909625@N00/3602679533/",
+  "title": "Iowa",
+  "date": "2009-06-06",
+  "url": "https://live.staticflickr.com/3325/3602679533_e55320fe45_b.jpg"
+ },
+ "prairie": {
+  "ext": "jpg",
+  "by": "Bobolink",
+  "lic": "CC BY 2.0",
+  "via": "Flickr",
+  "page": "https://www.flickr.com/photos/24854893@N00/4359957546/",
+  "title": "Cross Canada 013",
+  "date": "1970-08-01",
+  "url": "https://live.staticflickr.com/4049/4359957546_8321abc4c5_b.jpg"
+ },
+ "vbear": {
+  "ext": "mp4",
+  "by": "em_j_bishop",
+  "lic": "CC BY 2.0",
+  "via": "Flickr",
+  "page": "https://www.flickr.com/videos/56217506@N00/6448757571/",
+  "title": "Eclair",
+  "date": "2011-11",
+  "url": "https://multimedia-commons.s3.us-west-2.amazonaws.com/data/videos/mp4/d92/c4a/d92c4a4c46cf1a27e4b4899237dd30c0.mp4"
+ },
+ "vcubs": {
+  "ext": "mp4",
+  "by": "em_j_bishop",
+  "lic": "CC BY 2.0",
+  "via": "Flickr",
+  "page": "https://www.flickr.com/videos/56217506@N00/6365316299/",
+  "title": "Chocolate and her cubs",
+  "date": "2011-11",
+  "url": "https://multimedia-commons.s3.us-west-2.amazonaws.com/data/videos/mp4/e13/3c1/e133c12685ebe5622596a18a26c221c1.mp4"
+ },
+ "vdogs": {
+  "ext": "mp4",
+  "by": "em_j_bishop",
+  "lic": "CC BY 2.0",
+  "via": "Flickr",
+  "page": "https://www.flickr.com/videos/56217506@N00/6456459165/",
+  "title": "Ready to go mushing!",
+  "date": "2011-11",
+  "url": "https://multimedia-commons.s3.us-west-2.amazonaws.com/data/videos/mp4/6dd/c49/6ddc499195481c95eb73f0c63aca26a9.mp4"
+ }
+}
