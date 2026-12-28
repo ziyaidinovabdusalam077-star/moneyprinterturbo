@@ -1,5 +1,7 @@
 # Bolivia navy: YouTube Short (1080x1920, 39 s)
 
+> Replaced by `../bolivia-navy-short/` (new paper style, new joke at the end). Do not upload this one.
+
 ## Title
 Bolivia Has a Navy. But No Sea. #shorts
 
