@@ -39,12 +39,12 @@ function drawShot(q,t){g.save();g.globalAlpha=1;
 function render(t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;const sh=FILM.shots;let i=0;while(i+1<sh.length&&t>=sh[i+1].a)i++;const q=sh[i],p=sh[i-1],e=q.dt?ramp(t,q.a,q.a+q.dt):1;
   if(e<1&&p){const k=ez(e);if(q.tr=='push'){g.save();g.translate(-W*k,0);g.beginPath();g.rect(0,0,W,H);g.clip();drawShot(p,t);g.restore();g.save();g.translate(W*(1-k),0);g.beginPath();g.rect(0,0,W,H);g.clip();drawShot(q,t);g.restore();const b=Math.sin(k*Math.PI);g.fillStyle=C.red;g.globalAlpha=b;g.fillRect(W*(1-k)-6,0,12,H);g.globalAlpha=1}
     else{drawShot(p,t);if(q.tr=='fade'){LAY.getContext('2d').drawImage(cv,0,0);drawShot(q,t);g.save();g.globalAlpha=1-k;g.drawImage(LAY,0,0);g.restore()}
-      else{g.save();if(q.tr=='iris'){const c=q.at_?pr(...q.at_):[W/2,H/2],R=k*1240;g.beginPath();g.arc(c[0],c[1],R,0,7);g.clip()}else wipeIn(e,q.tr);drawShot(q,t);g.restore();if(q.tr=='iris'){g.strokeStyle=C.red;g.lineWidth=14*(1-k);g.beginPath();g.arc(W/2,H/2,k*1240,0,7);g.stroke()}}}}
+      else{g.save();if(q.tr=='iris'){const c=q.at_?pr(...q.at_):[W/2,H/2],R=k*IR;g.beginPath();g.arc(c[0],c[1],R,0,7);g.clip()}else wipeIn(e,q.tr);drawShot(q,t);g.restore();if(q.tr=='iris'){g.strokeStyle=C.red;g.lineWidth=14*(1-k);g.beginPath();g.arc(W/2,H/2,k*IR,0,7);g.stroke()}}}}
   else drawShot(q,t);
   for(const x of FILM.texts){if(t<x.t0-.1||t>x.t1+.6)continue;if(x.fn){x.fn(t,win(t,x.t0,x.t1,.4,.4),x);continue}if(x.st){stamp(x.s,x.x??W/2,x.y??330,t,x.t0,x.t1,x.c||C.red,x.z||150,x.rot??-.05);continue}
     const o={s:x.z||140,c:x.c||C.paper,al:x.al||'left',w:x.w||800};font({s:o.s,w:o.w,st:'condensed'});const w_=g.measureText(x.s).width,mx=x.mx||W-190;if(w_>mx)o.s*=mx/w_;RI(x.s,x.x??(o.al=='center'?W/2:96),x.y??(x.r?210+x.r*135:210),t,x.t0,x.t1,o)}
-  for(const k of CARDS)card(t,k);if(FILM.end)FILM.end(t);const d=er(t,DUR-1,DUR-.05);if(d>0){g.fillStyle=`rgba(0,0,0,${d})`;g.fillRect(0,0,W,H)}}
-const LAY=(()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c})();
+  for(const k of CARDS)card(t,k);if(FILM.end)FILM.end(t);const d=er(t,DUR-1,DUR-.05);if(d>0&&!FILM.loop){g.fillStyle=`rgba(0,0,0,${d})`;g.fillRect(0,0,W,H)}}
+const IR=Math.hypot(W,H)/2+140,LAY=(()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c})();
 // closing credits over a dimmed frame
 function endCredits(t,a,L){if(t<a)return;dimAll(.78*er(t,a,a+.8));let y=170;for(const x of L){for(const l of wrap(x,1560,{s:30,w:600,st:'semi-condensed'})){rise(l,180,y,t,a+.3+(y-170)*.0006,DUR-.1,{s:30,w:600,st:'semi-condensed'});y+=40}y+=30}}
 // everything the sound track needs to know

@@ -1,5 +1,5 @@
 // Globe renderer (WebGL2 ray-cast sphere) + Canvas2D helpers
-const W=1920,H=1080,cv=document.getElementById('c'),g=cv.getContext('2d',{alpha:false});
+const VERT=/[?&]v=1/.test(location.search),[W,H]=VERT?[1080,1920]:[1920,1080],cv=document.getElementById('c'),g=cv.getContext('2d',{alpha:false});
 const C={ink:'#07202b',paper:'#f4ecdb',red:'#ff5a36',ice:'#c4ebf5',och:'#f2bd4e'};
 const D2R=Math.PI/180,KM=6371;
 const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t;
@@ -26,7 +26,7 @@ function pv(v){const d=[v[0]-cam.pos[0],v[1]-cam.pos[1],v[2]-cam.pos[2]],z=dot(d
   return[W/2+cam.ox+dot(d,cam.right)/z*F*H/2,H/2+cam.oy-dot(d,cam.up)/z*F*H/2,vis]}
 const pr=(lon,lat,alt=0)=>pv(alt?mul(v3(lon,lat),1+alt):v3(lon,lat));
 // ---------- GL
-const glc=document.createElement('canvas');glc.width=W;glc.height=H;
+const glc=document.createElement('canvas');cv.width=W;cv.height=H;glc.width=W;glc.height=H;
 const gl=glc.getContext('webgl2',{antialias:false,preserveDrawingBuffer:true});
 const FS=`#version 300 es
 precision highp float;precision highp int;out vec4 o;
@@ -38,7 +38,7 @@ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h
 float fb(vec2 p){float a=.5,s=0.;mat2 r=mat2(.8,.6,-.6,.8);vec2 w=vec2(n(p*.7+5.),n(p*.7+19.))*1.6;p+=w;for(int i=0;i<5;i++){s+=a*n(p);p=r*p*2.07+3.1;a*=.5;}return s*1.03;}
 float cracks(vec2 p){vec2 i=floor(p),f=fract(p);float a=9.,b=9.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 q=vec2(x,y);vec2 r=q+vec2(h(i+q),h(i+q+7.3))-f;float d=dot(r,r);if(d<a){b=a;a=d;}else if(d<b)b=d;}return sqrt(b)-sqrt(a);}
 void main(){
- vec2 s=(gl_FragCoord.xy-vec2(960.,540.)-vec2(off.x,-off.y))/540.;
+ vec2 s=(gl_FragCoord.xy-vec2(${W/2}.,${H/2}.)-vec2(off.x,-off.y))/${H/2}.;
  vec3 d=normalize(L*${F.toFixed(6)}+R*s.x+U*s.y);
  float b=dot(P,d),c=dot(P,P)-1.,q=b*b-c;
  vec3 N=q>0.?P+d*(-b-sqrt(max(q,0.))):normalize(P+d*(-b));
@@ -74,7 +74,7 @@ void main(){
   col+=vec3(.33,.66,.76)*pow(fr,3.2)*.62*(1.-uNight*.65);
  }
  col*=1.-uDim;
- vec2 vq=gl_FragCoord.xy/vec2(1920.,1080.)-.5;col*=1.-dot(vq,vq)*.62;
+ vec2 vq=gl_FragCoord.xy/vec2(${W}.,${H}.)-.5;col*=1.-dot(vq,vq)*.62;
  col+=(h(gl_FragCoord.xy+fract(T)*vec2(61.,17.))-.5)*.012;
  o=vec4(col,1.);}`;
 const VS=`#version 300 es

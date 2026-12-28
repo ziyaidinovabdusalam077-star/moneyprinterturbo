@@ -2,7 +2,7 @@
 import edge_tts,asyncio,os,json,subprocess,re,sys
 import numpy as np, soundfile as sf
 H=os.environ['PROJ'];B=os.environ['BUILD'];os.makedirs(B+'/tts',exist_ok=True)
-D=json.load(open(H+'/script.json'));SR=48000;LEAD=1.2
+D=json.load(open(H+'/script.json'));SR=48000;LEAD=float(os.environ.get('LEAD',1.2));RATE=os.environ.get('RATE','-3%')
 async def one(s,sem):
     f=f"{B}/tts/{s['id']}";key=D['voice']+s['text']
     if os.path.exists(f+'.json') and json.load(open(f+'.json'))['key']==key:return
@@ -10,7 +10,7 @@ async def one(s,sem):
         for k in range(10):
             try:
                 a=b'';w=[]
-                async for x in edge_tts.Communicate(s['text'],D['voice'],rate='-3%',boundary='WordBoundary',proxy=os.environ.get('HTTPS_PROXY')).stream():
+                async for x in edge_tts.Communicate(s['text'],D['voice'],rate=RATE,boundary='WordBoundary',proxy=os.environ.get('HTTPS_PROXY')).stream():
                     if x['type']=='audio':a+=x['data']
                     else:w.append([x['text'],x['offset']/1e7,(x['offset']+x['duration'])/1e7])
                 open(f+'.mp3','wb').write(a);json.dump({'key':key,'w':w},open(f+'.json','w'));return
