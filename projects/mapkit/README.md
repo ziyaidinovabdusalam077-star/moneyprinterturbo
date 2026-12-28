@@ -22,3 +22,7 @@ The Iceland, Indonesia, Chile and Mongolia films had too little map: only 16-26 
 - Maps must move and explain: globe fly-ins, long camera flights between places, borders that draw themselves, growing routes and arrows, spreading areas, size comparisons, labels, data on the terrain. No slow drift over an empty map.
 - Photos and clips stay (25-35 per film), but as inserts of 2-4 seconds between map scenes or as frames on top of the map. Use flat illustrations only for what a map cannot show.
 - Length may go beyond 7-8 minutes when the story needs it. Do not cut map scenes to save time.
+
+## Vertical Shorts
+
+`VERT=1` renders 1080x1920; `LEAD=.12 RATE=+4%` gives a tight voice. `film({loop:1,...})` drops the final fade so the end can meet the start. Example: `projects/chile-navy-short/` (reuses the baked maps of the Chile film; captions are drawn word by word in `scenes.js`). Keep text between y 300 and 1470, YouTube covers the rest.
