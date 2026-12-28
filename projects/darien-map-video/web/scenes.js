@@ -28,16 +28,16 @@ function setup(){
   M('a2',[['a2',8.75,-78.5,420,40,14],['a2.ends',8.16,-77.69,110,46,20]],{side:'l',scrim:.5,fn:(t,a)=>{path_(L('north'),1,a,C.och,13);city('Yaviza, Panama',...YA,a*near(t,'a2.here-.2','a2.here+.2'),{s:56,pulse:t})}}),
   P('a2.small-.1','sat_yav','Yaviza, Panama. The road ends at the river',{z0:1.0,z1:1.3}),
   M('a2.theroad-.2',[['a2.theroad-.2',8.0,-77.2,330,24,0],['a2$',7.95,-77.2,260,30,0]],{side:'l',scrim:.45,bord:.6,fn:(t,a)=>{road(a,{w:12,s:near(t,'a2.starts-.3','a2$')});ends(t,a,54);const k=near(t,'a2.hole-.3','a2.hole');hole(t,a*k,{w:13})}}),
-  M('a3',[['a3',20,-92,9200,0,0],['a3.thirty',6,-85,9800,0,0],['a3.only',8,-78,5200,0,0],['a3$',7.9,-77.25,1500,14,0]],{scrim:.6,side:'l',bord:.3,fn:(t,a)=>{road(a,{w:9});hole(t,a,{w:9});const p=pr(-77.2,7.8);ring(p,t,C.red,130*near(t,'a3.only-.3','a3.only'),3)}}),
-  P('a4','wreck','A car left behind in the Darien jungle'),P('a4.one-.1','tall','A sailing ship of the old kind',{side:'l'}),
+  M('a3',[['a3',20,-92,9200,0,0],['a3.thirty',6,-85,9800,0,0],['a3.only',8,-78,5200,0,0],['a3$',7.9,-77.25,1500,14,0],['a4.one',7.9,-77.3,900,24,8]],{scrim:.6,side:'l',bord:.3,fn:(t,a)=>{road(a,{w:9});hole(t,a,{w:9});const p=pr(-77.2,7.8);ring(p,t,C.red,130*near(t,'a3.only-.3','a3.only'),3)}}),
+  P('a4.one-.1','tall','A sailing ship of the old kind',{side:'l'}),
   M('a4.and-.1',[['a4.and-.1',8.9,-77.8,420,30,0],['a4$',8.75,-77.85,300,44,10]],{side:'l',scrim:.6,fn:(t,a)=>{city('1698',...CAL,a,{s:60,pulse:t});const k=near(t,'a4.nuclear-.4','a4.bombs');if(k>0)for(let i=0;i<9;i++){const p=pv(tipOf(L('canal'),(i+.5)/9)),f=ramp(t,tm('a4.nuclear')-.2+i*.09,tm('a4.nuclear')+.5+i*.09);if(f>0)glowAt(p[0],p[1],240*Math.sin(Math.min(1,f+.25)*Math.PI*.6),a)}}}),
   M('a5',[['a5',12,-80,2600,10,0],['a5$',7.9,-77.3,900,34,0]],{scrim:.55,side:'l',u:{uNight:.55},fn:(t,a)=>{road(a,{w:9});wall(t,near(t,'a5.stay-.4','a5.stay+.2'),a*(1-.6*near(t,'a5.got','a5.through')))}}),
   // the gap
   M('b1',[['b1',14,-80,3800,0,0],['b1.from',9,-79,1900,14,0],['b1$',8.6,-78.6,1300,26,0]],{scrim:.35,side:'l',bord:.6,fn:(t,a)=>{lab_('CENTRAL AMERICA',[-81.3,8.75],a*near(t,'b1.central','b1.central+.4')*(1-near(t,'b1.easy','b1.easy+.5')),{s:50,al:'center'});lab_('SOUTH AMERICA',[-75.7,6.9],a*near(t,'b1.south','b1.south+.4')*(1-near(t,'b1.easy','b1.easy+.5')),{s:50,al:'center'});sea('Caribbean Sea',-78.2,11.0,a*near(t,'b1.caribbean-.2','b1.caribbean+.3'),64);sea('Pacific Ocean',-80.2,6.6,a*near(t,'b1.pacific-.2','b1.pacific+.3'),64)}}),
   M('b2',[['b2',8.35,-77.95,260,50,120],['b2.mountains',8.05,-77.55,170,60,120],['b2.highest',8.0,-77.35,190,60,60]],{side:'l',scrim:.6,fn:(t,a)=>{path_(L('north'),1,a,C.och,13);strokeV(L('gap'),{a:.45*near(t,'b2.follow','b2.metres'),c:C.red,w:12,al:a,dash:[18,16],case:HALO});city('Yaviza',...YA,a,{s:46});lab_('Cerro Tacarcuna, 1,845 m',[-77.3,8.17],a*near(t,'b2.highest-.2','b2.highest+.2'),{s:44,al:'center'})}}),
-  P('b2.mountains+1','ceiba','A ceiba tree in the Darien jungle'),
+  
   M('b2.and.0-.1',[['b2.and.0-.1',7.75,-77.35,230,56,95],['b2.swamp',7.75,-77.0,220,52,85],['b2.atrato',7.7,-76.95,300,36,30]],{side:'l',scrim:.55,u:t=>({uB:[...TEAL,.8*near(t,'b2.turns','b2.swamp')]}),fn:(t,a)=>{strokeV(L('gap'),{a:lerp(.45,.8,near(t,'b2.and.0','b2.atrato')),c:C.red,w:12,al:a,dash:[18,16],case:HALO});river(L('atrato'),t,a*near(t,'b2.atrato-.5','b2.atrato'),{w:10,flow:1})}}),
-  P('b2.this-.1','atrato','The Atrato river, Colombia'),
+  
   M('b2.in.1-.1',[['b2.in.1-.1',6.2,-76.6,520,40,-10],['b2.all',7.2,-76.8,420,44,-8]],{side:'l',scrim:.6,u:{uB:[...TEAL,.7]},fn:(t,a)=>{river(L('atrato'),t,a,{w:12,flow:1});for(let i=0;i<150;i++){const r=JR[i],f=(t*1.6+r[0])%1,X=900+r[1]*1000,Y=-60+f*1150;g.strokeStyle=`rgba(190,230,245,${.45*a})`;g.lineWidth=3;g.beginPath();g.moveTo(X,Y);g.lineTo(X-8,Y+44);g.stroke()}}}),
   P('b2.and.2-.1','sat_atr','The Atrato delta from space. The brown line is the river',{z0:1.0,z1:1.25,x0:.3,x1:.5}),
   M('b2.swamp.1-.1',[['b2.swamp.1-.1',7.72,-76.95,250,22,0],['b2$',7.7,-76.95,200,30,0]],{side:'l',scrim:.55,u:{uB:[...TEAL,.85]},fn:(t,a)=>{hole(t,a,{w:11});ends(t,a,44);const m=near(t,'b2.about-.2','b2.kilometres'),A=pr(-77.33,7.52),B=pr(-76.6,7.52),x=lerp(A[0],B[0],m);ln([[A[0],A[1]],[x,lerp(A[1],B[1],m)]],C.paper,8);ln([[A[0],A[1]-26],[A[0],A[1]+26]],C.paper,8);ln([[x,A[1]-26],[x,A[1]+26]],C.paper,8);TX('80 KM',(A[0]+x)/2,A[1]+84,a*m,{s:76,w:900,al:'center'})}}),
@@ -74,7 +74,7 @@ function setup(){
   // the cow
   M('e1',[['e1',30,-88,4600,0,0],['e1.missing',9,-78,1000,20,0],['e1.president',8,-77.3,420,32,0],['e1$',7.9,-77.25,330,38,6]],{side:'l',scrim:.6,fn:(t,a)=>{paint('usa',a*(1-near(t,'e1.two','e1.missing')),'#6fa8dc',.4);road(a,{w:11});ends(t,a*near(t,'e1.missing-.4','e1.missing'),44);const k=near(t,'e1.two-.2','e1.thirds+.2');strokeV(L('gap'),{c:C.paper,w:10,al:a*.6,dash:[14,14],case:HALO});strokeV(L('gap'),{a:k*.667,c:'#6fc3ff',w:16,al:a,case:HALO})}}),
   M('e2',[['e2',38.9,-77.04,2600,10,0],['e2.court',38.9,-77.04,1500,24,8]],{side:'l',scrim:.6,fn:(t,a)=>{city('Washington, D.C.',-77.04,38.9,a,{s:58,pulse:t})}}),
-  P('e2.forest-.4','embera','Emberá, Panama'),
+  
   P('e2.and.2-.1','cowf','Nice to meet you'),
   M('e3',[['e3',-14,-60,6800,0,0],['e3.spreads',-10,-62,6000,0,0],['e3.whole',-8,-63,5900,0,0],['e3.and.1',-7,-64,5600,0,0]],{side:'l',scrim:.45,bord:.25,fn:(t,a)=>{const n=near(t,'e3.and.1-.2','e3.free');paint('sam',a,C.red,.3+.18*near(t,'e3.disease-.3','e3.disease'),4);for(const k of['usa','mex','gtm','hnd','nic','cri','pan','slv','blz'])paint(k,a*n,GC,.34,2);const z=1-near(t,'e3.look+.6','e3.only');cows(t,[[-58,-12],[-50,-17,1,-1],[-63,-32],[-57,-20,1.1],[-70,4,.9,-1],[-46,-10],[-60,-37,.9,-1]],a*z,{p:'#b3412a'});cows(t,[[-98,38],[-90,43,1,-1],[-104,31],[-84,34,1,-1],[-102,24,.9]],a*n*z);const p=pr(-77.4,7.9);ring(p,t,C.och,150*near(t,'e3.door-.3','e3.door'),3)}}),
   P('e3.ruin-.2','hill','Cows in Texas'),
@@ -89,23 +89,22 @@ function setup(){
   P('f2.sloths-.1','sloth','A giant ground sloth'),P('f2.so.1-.1','arm','A nine-banded armadillo'),
   M('f3',[['f3',8.2,-77.4,900,24,0],['f3.about',8.3,-77.3,420,42,-20]],{side:'l',scrim:.6,u:{uC:[...GRN,.25]},fn:(t,a)=>{const v=poly([[-77.3,8.6],[-77.4,8.5],[-77.5,8.42],[-77.62,8.4],[-77.7,8.3],[-77.75,8.22]],12);path_(v,near(t,'f3.walk-.4','f3.crossed'),a,C.paper,9,{dash:[6,16]});city('Colombia',-77.3,8.6,a,{s:46});for(let i=0;i<14;i++){const f=(t*.05+i/14)%1,p=pv(tipOf(v,f));if(p[2])man(p[0],p[1],38,C.paper,a*.95)}}}),
   I('f3.twenty-four-.5',(t,q)=>chart(t,q,{rows:ROWS.slice(0,3)}),{note:0,z:1.02}),
-  P('f3.many-.1','migr','People on the way through the Darien'),
-  P('f3.and.1-.1','jun2',null),
+  P('f3.many-.1','jun2',null),
   M('f4',[['f4',22,-88,5200,0,0],['f4.and.1',12,-82,2600,6,0]],{side:'l',scrim:.5,fn:(t,a)=>{paint('pan',a*near(t,'f4.panama-.2','f4.panama+.2'),'#7fe0f6',.6);paint('usa',a*near(t,'f4.united-.2','f4.united+.2'),'#7fe0f6',.4)}}),
   I('f4.in2025-.5',(t,q)=>chart(t,q,{rows:ROWS.map(r=>r[0]=='2025'?r:[r[0],r[1],r[2],q.a+.01,r[4]])}),{note:0,z:1.02}),
   M('f5',[['f5',8.0,-76.8,700,24,0],['f5.got',8.2,-77.5,420,36,-10],['f5$+1.3',8.4,-77.9,520,30,0]],{side:'l',scrim:.55,u:{uNight:.6},fn:(t,a)=>{wall(t,1,a*(1-.35*near(t,'f5.got','f5.through')));const v=poly([[-76.2,7.6],[-76.8,7.9],[-77.4,8.2],[-78.0,8.5],[-78.6,8.8]],12),m=near(t,'f5.something-.2','f5.cross+.3');strokeV(v,{a:m,c:C.red,w:7,al:a,dash:[4,18]});const p=pv(tipOf(v,m));fly(p[0],p[1],1.5+1.2*near(t,'f5.house','f5.house+.4'),t,{r:Math.PI,a})}}),
   // the fly
-  P('g1','fly1','The screwworm fly'),
+  P('g1','fly1','A blowfly, a close relative of the screwworm'),
   M('g1.lays-.1',[['g1.lays-.1',30,-97,2600,8,0],['g1.eat',30.5,-98,2000,16,0]],{side:'l',scrim:.55,fn:(t,a)=>{paint('tex',a,FC_,.4,5);cows(t,[[-101,32],[-96.5,31,1,-1],[-98.5,28.5]],a,{s:.9});for(let i=0;i<9;i++){const r=JR[i+300],p=pr(-98.5,30.5);fly(p[0]+Math.cos(t*1.3+i*2)*(150+r[0]*330),p[1]-60+Math.sin(t*1.7+i)*(90+r[1]*160),.55+r[2]*.4,t+i,{r:Math.sin(t+i),a})}}}),
   P('g1.in.1-.1','horn','A longhorn, the famous cow of Texas'),
   I('g2',(t,q)=>trick(t,{lab:near(t,'g2.female-.2','g2.female+.2')})),
   I('g2.so-.1',(t,q)=>trick(t,{lab:1,meet:near(t,'g2.sterile-.6','g2.sterile+.3'),many:near(t,'g2.millions-.3','g2.factory')})),
-  P('g2.made-.1','grd1','Work with sterile screwworm flies, Texas, 2026'),
+  
   I('g2.dropped-.4',(t,q)=>drop(t,q),{note:'Illustration'}),
   I('g2.females-.4',(t,q)=>trick(t,{meet:1,lab:1,eggs:near(t,'g2.laid-.3','g2.eggs+.2'),dead:near(t,'g2.nothing-.2','g2.out')})),
   M('g3',[['g3',33,-96,4600,0,0],['g3.mexico',24,-99,3700,0,0],['g3.map',14,-87,2300,4,0],['g3.half',11,-83.5,1900,8,0],['g3.in2006',9,-80,1100,20,0],['g3.here',8.2,-77.9,700,32,0]],{side:'l',scrim:.5,bord:.3,fn:(t,a)=>{const st=(k,b)=>{const f=near(t,b,b+'+.5');paint(k,a*(1-f),FC_,.45,3);paint(k,a*f,GC,.45,3);return f};
     st('usa','g3.states');st('mex','g3.mexico');const A=tm('g3.country'),B=tm('g3.century'),sq=[['blz',0],['gtm',.1],['slv',.3],['hnd',.42],['nic',.65],['cri',.85]];for(const[k,x]of sq){const f=er(t,lerp(A,B,x),lerp(A,B,x)+.5);paint(k,a*(1-f),FC_,.5,3);paint(k,a*f,GC,.5,3);const c=FR.find(z=>z[0]==k);if(c&&c[1])lab_(c[4],[c[2],c[3]],a*f,{s:42,al:'center',w:900})}lab_('1991',[-102.3,23.8],a*near(t,'g3.mexico+.2','g3.mexico+.6'),{s:58,al:'center',w:900});st('pan','g3.panama');wall(t,near(t,'g3.wall-.5','g3.wall+.2'),a)}}),
-  I('g3.every-.1',(t,q)=>drop(t,q),{note:'Illustration'}),P('g3.dropped-.1','aer1','Sterile flies on a plane. This photo is from 2026'),
+  I('g3.every-.1',(t,q)=>drop(t,q),{note:'Illustration'}),
   M('g4',[['g4',8.6,-78.2,800,28,0],['g4.panama',8.8,-79.5,1100,20,0],['g4.nobody',10,-81,1700,12,0],['g4$',13,-85.5,2100,8,0]],{side:'l',scrim:.6,u:{uNight:.35},fn:(t,a)=>{const b=near(t,'g4.broke-.1','g4.broke+.2');wall(t,1,a*(1-b),'#8ff0ff');if(b>0&&t<tm('g4.broke')+1.6){const f=t-tm('g4.broke');for(let i=0;i<40;i++){const r=JR[i+330]||JR[i],p=pv(tipOf(wallLine,i/40));g.globalAlpha=a*clamp(1-f/1.5);g.fillStyle='#8ff0ff';g.fillRect(p[0]+(r[0]-.5)*400*f,p[1]+(r[1]-.4)*420*f*f,16*r[2]+4,10*r[3]+4)}g.globalAlpha=1}const k=near(t,'g4.in2023-.2','g4.half');paint('pan',a*b,FC_,.2+.45*k,4);const v=poly([[-78.2,8.7],[-80.3,8.7],[-82.6,8.7],[-84.2,10.4],[-85.0,12.0],[-85.2,13.8],[-87.6,15.2],[-89.8,16.6]],10);path_(v,near(t,'g4.north-.3','g4.smugglers'),a,C.red,11,{dash:[18,14]});if(t>tm('g4.north'))cows(t,[[-83.3,9.6],[-85.1,12.6]],a*near(t,'g4.north','g4.cattle'),{s:.7})}}),
   M('g5',[['g5',10.5,-83.5,1500,10,0],['g5.honduras',14,-87,2000,4,0],['g5.mexico',21,-97,3400,0,0],['g5.texas',29,-98,2600,6,0],['g5.took',20,-90,4800,0,0],['g5$+1.3',18,-88,4800,0,0]],{side:'l',scrim:.55,bord:.35,fn:(t,a)=>{paint('pan',a,C.red,.5,3);const s=(k,w,n,lo,la,z)=>{const f=near(t,w+'-.1',w+'+.3');paint(k,a*f,C.red,.55,3);if(n)lab_(n,[lo,la],a*f*(1-near(t,'g5.took','g5.took+.5')),{s:z||48,al:'center'})};s('cri','g5.costa','Costa Rica',-84.1,9.9);s('nic','g5.nicaragua','Nicaragua',-85,12.9);s('hnd','g5.honduras','Honduras',-86.6,14.8);s('slv','g5.guatemala');s('blz','g5.guatemala');s('gtm','g5.guatemala','Guatemala',-90.4,15.6);s('mex','g5.mexico','Mexico',-102.3,23.8,66);s('tex','g5.texas','TEXAS',-99.2,31.4,84);if(t>tm('g5.took')){const v=poly([[-96,33],[-87,26],[-80,18],[-77.6,9]],14),m=near(t,'g5.took','g5.darien');path_(v,m,a,GC,13);const w=poly([[-78,8.4],[-84.6,10.8],[-89.5,15],[-96,18],[-99,28]],14);path_(w,near(t,'g5.three-.2','g5.back'),a,C.red,13)}}}),
   // should it be built?
@@ -115,7 +114,7 @@ function setup(){
   P('h2.and-.1','boat2','Evening on the way to Guna Yala, Panama'),P('h2.gap-.3','beach','Guna Yala, Panama'),
   M('h3',[['h3',10,-86,8800,0,0],['h3.but',8.5,-78,2600,8,0],['h3.stopped',7.95,-77.25,380,36,0],['h3$',7.95,-77.25,330,40,6]],{side:'l',scrim:.55,u:{uNight:.4},fn:(t,a)=>{lights(a);road(a,{w:10});hole(t,a,{w:10});ends(t,a*near(t,'h3.stopped-.5','h3.stopped'),46)}}),
   M('h4',[['h4',62,-145,3200,10,0],['h4.alaska',50,-117,3800,0,0],['h4.remember',20,-98,3000,8,0],['h4.little',8.5,-78.2,520,34,14]],{side:'l',scrim:.5,u:{uNight:.4},fn:(t,a)=>{const m=clamp(keyed(t,[['h4',0],['h4.alaska',at('north',-113.5,53.5)],['h4.remember',at('north',-99.13,19.4)],['h4.little+.3',1]]));path_(L('north'),m,a,C.och,11);tip('north',m,t,(x,y,r)=>car(x,y,r,a,'#ff5a36',1.3));city('Yaviza',...YA,a*near(t,'h4.little-.1','h4.little+.3'),{s:56,pulse:t})}}),
-  P('h4.town-.2','yaviza','A village on the Chucunaque, the river of Yaviza'),
+  
   I('h4.the.1-.1',(t,q)=>roadEnd(t,{night:.75,car:ramp(t,q.a,q.a+3)}),{note:0,z:1.12}),
   ],
   texts:[

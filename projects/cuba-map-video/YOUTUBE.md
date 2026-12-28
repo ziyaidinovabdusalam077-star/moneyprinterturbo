@@ -19,7 +19,7 @@ CHAPTERS
 0:55 An island too close
 2:11 Sugar for oil
 4:04 Soldiers with skis
-5:41 The friend in moscow
+5:41 The friend in Moscow
 6:56 The day the oil stopped
 8:12 The year of the dark
 9:40 December 28

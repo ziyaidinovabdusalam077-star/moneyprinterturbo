@@ -13,7 +13,14 @@ A country lost a fortune here. Engineers wanted to open it with 294 nuclear bomb
 This is an animated map story about the hole that turned out to be worth more than the road.
 
 CHAPTERS
-{chapters}
+0:00 Hook
+1:00 What is in the hole?
+2:19 The country that bet everything
+3:34 The bigger hammer
+4:38 The road and the cow
+5:48 The old bridge
+6:57 The invisible wall
+8:29 So, finish the road?
 
 SOURCES
 Guinness World Records (1960 crossing): https://www.guinnessworldrecords.com/world-records/first-overland-crossing-of-the-darien-gap

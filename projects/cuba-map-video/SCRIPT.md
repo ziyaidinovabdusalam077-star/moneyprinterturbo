@@ -56,7 +56,7 @@ And here's what America didn't know. The nuclear weapons were already on the isl
 
 In the end, they made a deal. Moscow takes the missiles home. America quietly takes its own missiles out of Turkey. And Kennedy gives a promise. America will not invade Cuba. Remember that promise. But there was one man that nobody asked. Fidel Castro. He was furious. But he had nowhere to go. Because by now, his island was running on Soviet oil.
 
-## The friend in moscow
+## The friend in Moscow
 
 And for the next thirty years, this is what kept Cuba alive. A line of tankers, more than ten thousand kilometres long. Sugar goes one way. Oil goes the other. And the price was fantastic.
 
@@ -120,7 +120,7 @@ And remember the refineries, that didn't want to clean the Soviet oil in ninetee
 - 0:55 An island too close
 - 2:11 Sugar for oil
 - 4:04 Soldiers with skis
-- 5:41 The friend in moscow
+- 5:41 The friend in Moscow
 - 6:56 The day the oil stopped
 - 8:12 The year of the dark
 - 9:40 December 28
