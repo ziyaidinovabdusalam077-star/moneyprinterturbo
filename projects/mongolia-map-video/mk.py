@@ -17,7 +17,7 @@ c4|.45|So they built an empire from Korea to Hungary. And in the middle of the g
 c5|2.9|And today? One stone turtle, and a monastery that was built from the pieces. The empire got so big, that the capital left for China. The people here went back to the grass. And for centuries, that worked. Until the winter started to win.
 d1|.45|In Mongolian, there's a word for a winter that kills. Dzud. First, the summer is dry, so the animals are thin. Then the snow comes, it melts a little, and it freezes again. Now the grass is under ice. And they can't reach it.
 d2|.45|In the winter of 2024, about eight million animals died. For a family, that's not just sad. That's the house, the bank, and the job. All gone, in one night.
-d3|.45|This used to happen about once in ten years. Now there have been about six in ten years. But the weather isn't the only reason. The other one is probably in your closet.
+d3|.45|This used to happen about once in ten years. Now it comes almost every year or two. But the weather isn't the only reason. The other one is probably in your closet.
 d4|.45|Cashmere. It's the soft hair of a goat. After 1990, herders could sell it to the whole world. So they kept more goats. And more. There are about four times as many now as there were then.
 d5|2.9|But a goat doesn't eat like a sheep. It often pulls the plant out, with the root. So your warm sweater leaves a bit of desert behind. And when the animals are dead, and the grass is gone, where do you go?
 e1|.45|You take your house, and you go to the city. This is Ulaanbaatar, the coldest capital in the world. And it began as a tent.

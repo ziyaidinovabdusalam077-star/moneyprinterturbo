@@ -44,7 +44,7 @@ In Mongolian, there's a word for a winter that kills. Dzud. First, the summer is
 
 In the winter of 2024, about eight million animals died. For a family, that's not just sad. That's the house, the bank, and the job. All gone, in one night.
 
-This used to happen about once in ten years. Now there have been about six in ten years. But the weather isn't the only reason. The other one is probably in your closet.
+This used to happen about once in ten years. Now it comes almost every year or two. But the weather isn't the only reason. The other one is probably in your closet.
 
 Cashmere. It's the soft hair of a goat. After 1990, herders could sell it to the whole world. So they kept more goats. And more. There are about four times as many now as there were then.
 
