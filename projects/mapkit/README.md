@@ -23,6 +23,10 @@ The Iceland, Indonesia, Chile and Mongolia films had too little map: only 16-26 
 - Photos and clips stay (25-35 per film), but as inserts of 2-4 seconds between map scenes or as frames on top of the map. Use flat illustrations only for what a map cannot show.
 - Length may go beyond 7-8 minutes when the story needs it. Do not cut map scenes to save time.
 
+## Big words and numbers
+
+`projects/darien-map-video/web/illus.js` has `slam` (words that hit the screen one after another) and `odo` (rolling digits); its `scenes.js` wraps them as `SL(...)` and `N_(...)` in the `texts` list. The voice sometimes joins a year to the word before it ("in1976"), so check every cue before rendering.
+
 ## Vertical Shorts
 
 `VERT=1` renders 1080x1920; `LEAD=.12 RATE=+4%` gives a tight voice. `film({loop:1,...})` drops the final fade so the end can meet the start. Example: `projects/chile-navy-short/` (reuses the baked maps of the Chile film; captions are drawn word by word in `scenes.js`). Keep text between y 300 and 1470, YouTube covers the rest.

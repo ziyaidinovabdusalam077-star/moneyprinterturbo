@@ -3,9 +3,9 @@ import json,os,sys,re
 P=os.environ['PROJ'];B=os.environ['BUILD'];T=sys.argv[1]
 s=json.load(open(P+'/script.json'))['segments'];e=json.load(open(B+'/events.json'));tm=json.load(open(B+'/timing.json'));m=json.load(open(P+'/media_sources.json'));js=open(P+'/web/scenes.js').read()
 C=re.findall(r"after:'(\w+)',before:'(\w+)',s:'([^']+)'",js);mm=lambda t:f'{int(t)//60}:{int(t)%60:02d}';dur=tm['dur']
-ch=[(0,'Hook'),(tm['seg']['b1']['t0'],'Chapter one')]+[(t,c[2].capitalize()) for t,c in zip(e['cards'],C)]
+one='b1' not in {c[1] for c in C};ch=[(0,'Hook')]+([(tm['seg']['b1']['t0'],'Chapter one')] if one else [])+[(t,c[2].capitalize()) for t,c in zip(e['cards'],C)]
 cr=[(k,v) for k,v in m.items() if f"'{k}'" in js];n=sum('clip' in v for k,v in cr)
-o=[f'# {T}\n',f'1920x1080, 30 fps, {mm(dur)}. Voice: en-US-AndrewMultilingualNeural (synthetic).\n'];b={c[1]:c[2].capitalize() for c in C};b['a1']='Hook';b['b1']='Chapter one'
+o=[f'# {T}\n',f'1920x1080, 30 fps, {mm(dur)}. Voice: en-US-AndrewMultilingualNeural (synthetic).\n'];b={c[1]:c[2].capitalize() for c in C};b['a1']='Hook';b.setdefault('b1','Chapter one')
 for x in s:
     if x['id'] in b:o.append('## '+b[x['id']]+'\n')
     o.append(x['text']+'\n')
