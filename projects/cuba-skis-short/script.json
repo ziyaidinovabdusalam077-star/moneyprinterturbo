@@ -1,0 +1,45 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "segments": [
+  {
+   "id": "s1",
+   "gap": 0.18,
+   "text": "You never pack skis for Cuba. But in nineteen sixty-two, Soviet soldiers did."
+  },
+  {
+   "id": "s2",
+   "gap": 0.16,
+   "text": "Skis. Felt boots. Winter coats. And a secret order: Operation Anadyr."
+  },
+  {
+   "id": "s3",
+   "gap": 0.2,
+   "text": "Anadyr is a frozen river, up here in the Arctic. So everybody thought they were going north."
+  },
+  {
+   "id": "s4",
+   "gap": 0.2,
+   "text": "But the ships went the other way. The captains learned the truth only at sea, from sealed envelopes. Cuba."
+  },
+  {
+   "id": "s5",
+   "gap": 0.22,
+   "text": "American spies counted about ten thousand Soviet soldiers. The real number was forty-three thousand."
+  },
+  {
+   "id": "s6",
+   "gap": 0.25,
+   "text": "And they brought nuclear missiles that could reach Washington."
+  },
+  {
+   "id": "s7",
+   "gap": 0.3,
+   "text": "Then one spy plane took the photos. And for thirteen days, the world waited for a nuclear war."
+  },
+  {
+   "id": "s8",
+   "gap": 0.35,
+   "text": "So if somebody ever gives you skis, ask where you're going."
+  }
+ ]
+}
