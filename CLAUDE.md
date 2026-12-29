@@ -21,4 +21,4 @@ Only when asked, or when the owner sends the data: `yt-viral`, `yt-plan`, `yt-au
 - In the chat, in blocks ready to copy: title, description, tags, thumbnail prompt for Gemini (one big image idea, a few short words).
 - Tell the owner when a long render finishes, and name facts that are uncertain.
 
-Save the sources and `YOUTUBE.md` in the film's folder in `projects/`. Do not commit the MP4 files. Never publish anything: the owner does that. When the owner asks for an upload, `projects/mapkit/upload.py` sends the video to YouTube through Upload-Post as PRIVATE (10 uploads a month on the free plan), and the owner makes it public in YouTube Studio.
+Save the sources and `YOUTUBE.md` in the film's folder in `projects/`. Do not commit the MP4 files. Never publish anything: the owner does that. When the owner asks for an upload, `projects/mapkit/upload.py` sends the video to YouTube through Upload-Post as PRIVATE (the free plan allows only 1 YouTube video every 30 days since December 2026; the last one went out on 2026-12-29, so otherwise the owner uploads by hand), and the owner makes it public in YouTube Studio.
