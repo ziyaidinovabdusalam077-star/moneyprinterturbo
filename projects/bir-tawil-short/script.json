@@ -1,0 +1,45 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "segments": [
+  {
+   "id": "s1",
+   "gap": 0.18,
+   "text": "Countries fight for every piece of land. But this piece, nobody wants."
+  },
+  {
+   "id": "s2",
+   "gap": 0.2,
+   "text": "It's called Bir Tawil. Two thousand square kilometres of sand and rock. No country claims it."
+  },
+  {
+   "id": "s3",
+   "gap": 0.2,
+   "text": "It began with a ruler. In 1899, the British drew this border. One straight line."
+  },
+  {
+   "id": "s4",
+   "gap": 0.22,
+   "text": "Three years later, they drew another one. This time, with a wiggle."
+  },
+  {
+   "id": "s5",
+   "gap": 0.22,
+   "text": "Egypt likes the first line. Sudan likes the second. Because each line gives them this triangle. It's ten times bigger. And it has a beach."
+  },
+  {
+   "id": "s6",
+   "gap": 0.25,
+   "text": "But here's the trap. If you take the triangle, you have to give up Bir Tawil. So nobody asks for it."
+  },
+  {
+   "id": "s7",
+   "gap": 0.3,
+   "text": "Then, in 2014, a man from Virginia came with a flag. He wanted his daughter to be a princess."
+  },
+  {
+   "id": "s8",
+   "gap": 0.35,
+   "text": "No country said yes. So if you want your own kingdom, it's still there. Just bring water."
+  }
+ ]
+}
