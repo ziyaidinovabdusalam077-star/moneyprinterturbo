@@ -1,0 +1,41 @@
+# How our Shorts look and sound
+
+Reference: `projects/cuba-skis-short/` ("They Packed Skis for Cuba in 1962"). The owner reported that viewers like its voice, text and picture, and wants every Short to be like this. Start a new Short from its `template.html` and `gen.py`; watch the reference before you begin.
+
+Keep the style, change the content: a new object, new scenes, a new palette accent and a new kind of ending each time. Shorts that look like copies of one template bore viewers and can cost monetization.
+
+## Story
+
+- One strange true fact with one object the viewer can picture (skis for Cuba). One story, no side facts.
+- 40-50 s, about 110 words, 8 short parts. Plain English, sentences of 3-12 words, some of only one word ("Skis. Felt boots.").
+- First line: an everyday truth, then a fact that breaks it ("You never pack skis for Cuba. But in 1962, Soviet soldiers did."). Score several with `hookscore.py`.
+- Order: odd fact, evidence, false trail, turn, one shocking number, the danger, the peak, a last line with a wink.
+- Always end on a joke (the owner singled it out as a strength): dry, short, advice to the viewer built on the object from the first line ("So if somebody ever gives you skis, ask where you're going."). The joke is about the absurd situation, never about victims. Write 3-5 and keep the best.
+- The last line leads back into the first one, and the last picture matches the first (loop).
+- Check every fact against sources.
+
+## Voice
+
+- `en-US-AndrewMultilingualNeural`, `RATE=+4%`, `LEAD=.12`, about 150 words a minute, gaps between parts 0.16-0.35 s. Speech starts at once.
+
+## Text on screen
+
+- Captions: 2-4 words on a cream paper strip, slightly tilted, bottom edge above y 1248. Words are grey, turn dark when spoken; key words turn red and jump a little.
+- Headlines: 1-3 huge words in League Gothic capitals on a red or dark strip, slammed in on the spoken word, only at turns. In the first seconds they use other words than the voice ("SKIS? FOR CUBA?").
+- Headlines must not cover a face. Text stays within x 120-888, y 288-1248.
+
+## Picture
+
+- Paper cut-out collage: thick cream edge, soft shadow, paper grain, halftone dots, dark corners. Drawn in SVG, no photos.
+- Cream #efe4cc, ink #1b2730, red #d3321d, mustard #eaa92b, sea #2f7f86, olive #5d6843.
+- Frame 0 is already complete: hero, object, headline. No black frame, no intro.
+- Something new every 1-2 s, always on the word that names it. Things drop, get stamped, slide, open; almost no fades. Only short pauses under 1 s.
+- A paper map with a moving camera carries the middle: route, ships, circled places, range.
+- Numbers become things to count (one little soldier = 1,000), a wrong number is crossed out.
+- Real people are not drawn as portraits.
+
+## Sound and finish
+
+- Synthesised music that changes mood with the story, a sound effect on each hit. -14 LUFS.
+- 1080x1920, 30 fps, built with HyperFrames: `check`, look at snapshots, then render.
+- Package: title up to 40 characters plus #shorts with a year, name or number; description, tags, cover prompt.
