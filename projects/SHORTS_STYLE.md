@@ -4,6 +4,15 @@ Reference: `projects/cuba-skis-short/` ("They Packed Skis for Cuba in 1962"). Th
 
 Keep the style, change the content: a new object, new scenes, a new palette accent and a new kind of ending each time. Shorts that look like copies of one template bore viewers and can cost monetization.
 
+## Loop: every Short, both types
+
+The owner's rule: the end of a Short must join its beginning, so that it plays round without a visible seam.
+
+- Words: the last line leads straight into the first line, as if the voice never stopped.
+- Picture: the last frame matches the first one (same place, camera, hero pose, light), or the last movement continues in the first frame.
+- Sound: no fade-out and no final chord; the music runs on into the start.
+- Check before sending: play the last 2 seconds and the first 2 seconds back to back.
+
 ## Story
 
 - One strange true fact with one object the viewer can picture (skis for Cuba). One story, no side facts.

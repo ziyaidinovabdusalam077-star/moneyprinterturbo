@@ -13,7 +13,7 @@ The films live in `projects/`. The channel owner writes in Russian: answer in Ru
 4. **`yt-package`**: title and thumbnail text as a pair, checked with `title.py`. The thumbnail text must not repeat the title.
    Every thumbnail prompt puts the text in a different place from the previous two (top, left, right, bottom, on an object in the picture) and also changes its colour or backing, the main colour and the composition, so that YouTube does not see templated content. Look at the last `YOUTUBE.md` files first.
 5. **`yt-seo`** and **`yt-chapters`**: description, tags, chapters.
-6. **`yt-shorts`**: suggest moments for Shorts from the finished film. Make them only when asked. Every Short follows `projects/SHORTS_STYLE.md`: read it first. It describes two types: paper collage (Cuba) and 3D construction (`projects/lemo-tests/pier/`). Nothing low-poly or cheap-looking: the owner wants smooth, polished pictures.
+6. **`yt-shorts`**: suggest moments for Shorts from the finished film. Make them only when asked. Every Short follows `projects/SHORTS_STYLE.md`: read it first. The end of every Short loops into its beginning (words, picture, sound). It describes two types: paper collage (Cuba) and 3D construction (`projects/lemo-tests/pier/`). Nothing low-poly or cheap-looking: the owner wants smooth, polished pictures.
 
 Only when asked, or when the owner sends the data: `yt-viral`, `yt-plan`, `yt-audit` (channel link), `yt-retention` (retention chart), `yt-comment` (comments), `yt-edit` (raw transcript).
 
