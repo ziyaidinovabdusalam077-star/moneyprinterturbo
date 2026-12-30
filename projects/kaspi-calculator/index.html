@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Чистая прибыль на Kaspi</title>
+<meta name="claude:search" content="Калькулятор чистой прибыли продавца на Kaspi. Человек вводит цену, закупку, вес, упаковку, логистику, рекламу и налог и сразу видит, сколько остаётся с одной продажи и за месяц, разбивку расходов и минимальную цену. Белая страница с жёлтым блоком результата. Другие названия: калькулятор маржи, юнит-экономика маркетплейса.">
+<meta name="viewport" content="width=device-width">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f3f3ef);--soft:light-dark(#5a5a56,#b3b3ab);--plane:light-dark(#ebebe7,#2a2a28);--field:light-dark(#fff,#1a1a19);--line:light-dark(#8b8b85,#77776f);--hit:#ffe600;--loss:light-dark(#b3201a,#ff8d80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px)}
+h1{font-size:clamp(30px,4.5vw,44px);line-height:1.05;font-weight:600;letter-spacing:-.02em;margin:32px 0 24px}
+h2{font-size:20px;font-weight:600;margin:0 0 14px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+fieldset{border:0;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+legend{font-size:20px;font-weight:600;padding:0;margin-bottom:12px}
+label{display:flex;flex-direction:column;justify-content:flex-end;gap:5px;font-size:15px}
+.wide{grid-column:1/-1}
+input,select{font:500 16px "Golos Text",system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;height:46px;padding:0 12px;width:100%}
+:focus-visible{outline:3px solid light-dark(#111,#ffe600);outline-offset:2px}
+.check{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-height:44px}.check input{width:22px;height:22px;flex:none;accent-color:#111}
+#result{position:sticky;top:16px}
+.hit{background:var(--hit);color:#111;padding:22px 24px 24px;border-radius:10px 10px 0 0}
+.hit p{margin:0}.hit strong{display:block;font-size:clamp(44px,7vw,68px);line-height:1.1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rest{background:var(--plane);padding:22px 24px;border-radius:0 0 10px 10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin-bottom:11px;font-size:15px}
+.row b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{grid-column:1/-1;height:7px;background:light-dark(#d5d5cf,#3c3c39);border-radius:2px}.bar i{display:block;height:100%;background:var(--ink);border-radius:2px;max-width:100%}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;margin:22px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+dt{font-size:14px;color:var(--soft)}dd{margin:0;font-size:23px;font-weight:600;font-variant-numeric:tabular-nums}
+.loss{color:var(--loss)}
+button{font:600 16px "Golos Text",system-ui,sans-serif;height:46px;padding:0 18px;border:1px solid var(--ink);border-radius:6px;background:none;color:var(--ink);cursor:pointer}
+footer{margin-top:36px;padding-top:28px;padding-bottom:48px}footer p,footer li{max-width:72ch;margin:0 0 10px}footer ul{padding-left:20px;margin:0}a{color:inherit}
+@media(max-width:680px){main{grid-template-columns:minmax(0,1fr);gap:20px}#result{display:contents}.hit{order:-1;position:sticky;top:0;z-index:2;padding:12px 18px;border-radius:0 0 10px 10px}.hit strong{font-size:38px}.rest{border-radius:10px}}
+</style>
+</head>
+<body>
+<header><h1>Чистая прибыль на Kaspi</h1></header>
+<main>
+<form id="form">
+  <fieldset><legend>Товар</legend>
+    <label>Цена продажи, ₸<input id="price" type="number" min="0" inputmode="decimal" value="15000"></label>
+    <label>Закупка, ₸<input id="cost" type="number" min="0" inputmode="decimal" value="7000"></label>
+    <label class="wide">Категория<select id="cat"></select></label>
+    <label>Комиссия Kaspi с НДС, %<input id="fee" type="number" min="0" max="100" step="any" inputmode="decimal" value="12.5"></label>
+    <label class="check"><input id="promo" type="checkbox">Участвую в акции (рассрочка, бонусы)</label>
+  </fieldset>
+  <fieldset><legend>Доставка покупателю</legend>
+    <label>Способ<select id="ship"><option value="0">По городу</option><option value="1">По Казахстану</option><option value="2">Express</option><option value="own">Своя цена</option></select></label>
+    <label id="weightBox">Вес заказа, кг<input id="weight" type="number" min="0" step="any" inputmode="decimal" value="1"></label>
+    <label id="ownBox" hidden>Моя доставка, ₸<input id="own" type="number" min="0" inputmode="decimal" value="0"></label>
+  </fieldset>
+  <fieldset><legend>Прочие расходы на 1 штуку</legend>
+    <label>Упаковка, ₸<input id="pack" type="number" min="0" inputmode="decimal" value="200"></label>
+    <label>Логистика до меня (карго), ₸<input id="cargo" type="number" min="0" inputmode="decimal" value="500"></label>
+    <label>Реклама, ₸<input id="ads" type="number" min="0" inputmode="decimal" value="300"></label>
+    <label>Другое (брак, возвраты), ₸<input id="other" type="number" min="0" inputmode="decimal" value="0"></label>
+  </fieldset>
+  <fieldset><legend>Налог</legend>
+    <label class="wide">Режим и город<select id="tax"></select></label>
+    <label>Ставка, %<input id="rate" type="number" min="0" max="100" step="any" inputmode="decimal" value="4"></label>
+  </fieldset>
+  <fieldset><legend>За месяц</legend>
+    <label>Продаж, штук<input id="units" type="number" min="0" inputmode="numeric" value="50"></label>
+    <label>Постоянные расходы, ₸<input id="fixed" type="number" min="0" inputmode="decimal" value="0"></label>
+    <label>Желаемая маржа, %<input id="target" type="number" min="0" max="90" step="any" inputmode="decimal" value="20"></label>
+    <button id="reset" type="button" style="align-self:end">Вернуть пример</button>
+  </fieldset>
+</form>
+<section id="result" aria-live="polite">
+  <div class="hit"><p>Остаётся с одной продажи</p><strong id="profit"></strong><p id="verdict"></p></div>
+  <div class="rest"><h2>Куда уходят деньги</h2><div id="rows"></div>
+    <dl>
+      <div><dt>Прибыль за месяц</dt><dd id="month"></dd></div>
+      <div><dt>Прибыль к закупке</dt><dd id="roi"></dd></div>
+      <div><dt>Цена без убытка</dt><dd id="zero"></dd></div>
+      <div><dt id="goalName"></dt><dd id="goal"></dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+<footer>
+  <h2>Как считается</h2>
+  <ul>
+    <li>Упрощёнка: налог берётся со всей цены продажи. Закупка и комиссия его не уменьшают. ОУР: 10% с прибыли, без учёта НДС с ваших продаж.</li>
+    <li>Ставки для Алматы, Астаны и Шымкента приняты на 2026 год. На 2027 год проверьте их: если решение маслихата было только на 2026 год, ставка вернётся к 4%.</li>
+    <li>Доставка: тарифы Kaspi с 1 января 2026 года плюс НДС 16%. До 31 января 2027 года Express для заказов дешевле 5 000 ₸ бесплатный по акции. Здесь это не учтено, можно выбрать «Своя цена» и поставить 0.</li>
+    <li>В постоянные расходы внесите аренду, зарплату, сервисы и взносы ИП за себя.</li>
+    <li>Комиссия внутри категории может отличаться. Сверьте её по выданному заказу в кабинете и поправьте процент.</li>
+  </ul>
+  <p style="margin-top:14px">Числа в полях даны для примера. Это независимый калькулятор, он не связан с Kaspi. Источники: <a href="https://guide.kaspi.kz/partner/ru/shop/delivery/shipping/q2288">доставка, Kaspi Гид</a>, <a href="https://raystone.kz/kaspi/komissii">комиссии</a>, <a href="https://bes.media/news/uproschenka-2027-stavki-po-regionam-i-gde-nalog-vyrastet/">ставки упрощёнки</a>.</p>
+</footer>
+<script>
+{
+// 1. ДАННЫЕ. Изменились тарифы? Правьте только этот блок.
+// Категория: [название, комиссия с НДС %, комиссия в акции с НДС %]
+const CATS = [
+  ['Большинство товаров (дом, техника, красота)', 12.5, 13],
+  ['Одежда и обувь', 12.5, 13],
+  ['Телефоны и гаджеты', 12.5, 13],
+  ['Чехлы и аксессуары для телефонов', 15.5, 16.1],
+  ['Украшения', 15.5, 16.1],
+  ['Продукты питания', 7.3, 7.7],
+  ['Витамины и БАД', 7.3, 7.7],
+  ['Корм для животных', 7.3, 7.7],
+];
+// Налог: [название, ставка %, 'sale' = с цены продажи, 'profit' = с прибыли]
+const TAXES = [
+  ['Упрощёнка, другой город', 4, 'sale'],
+  ['Упрощёнка, Алматы', 3, 'sale'],
+  ['Упрощёнка, Астана', 3, 'sale'],
+  ['Упрощёнка, Шымкент', 2, 'sale'],
+  ['ОУР (общий режим), ИП', 10, 'profit'],
+];
+const VAT = 1.16;
+// Доставка без НДС: [верхняя граница, по городу, по Казахстану, Express]
+const BY_SUM = [[1000,49.14,49.14,49.14],[3000,149,149,149],[5000,199,199,199],[10000,699,799,799]];   // заказ дешевле 10 000 ₸
+const BY_KG = [[5,1099,1299,1699],[15,1349,1699,1849],[30,2299,3599,3149],[60,2899,5649,3599],[100,4149,8549,5599],[Infinity,6449,11999,8449]];
+
+// 2. РАСЧЁТ. Функции только считают, страницу они не трогают.
+function delivery(price, s) {
+  if (s.ship === 'own') return s.own;
+  const row = BY_SUM.find(r => price < r[0]) || BY_KG.find(r => s.weight <= r[0]);
+  return row[1 + Number(s.ship)] * VAT;
+}
+function calc(price, s) {
+  const fee = price * s.fee / 100, ship = delivery(price, s);
+  const before = price - s.cost - fee - ship - s.pack - s.cargo - s.ads - s.other;   // прибыль до налога
+  const base = TAXES[s.tax][2] === 'sale' ? price : Math.max(0, before);
+  const tax = base * s.rate / 100;
+  return {fee, ship, tax, profit: before - tax};
+}
+// Самая низкая цена, при которой остаётся нужная доля (0 = просто без убытка)
+function minPrice(share, s) {
+  const ok = p => calc(p, s).profit >= p * share - 1e-6;
+  const edges = [1, ...BY_SUM.map(r => r[0]), 1e9];
+  for (let i = 0; i < edges.length - 1; i++) {
+    let lo = edges[i], hi = edges[i + 1] - 1;
+    if (ok(lo)) return lo;
+    if (!ok(hi)) continue;
+    while (hi - lo > 1) { const mid = Math.floor((lo + hi) / 2); ok(mid) ? hi = mid : lo = mid; }
+    return hi;
+  }
+  return null;
+}
+
+// 3. СТРАНИЦА. Читаем поля, считаем, показываем.
+const $ = id => document.getElementById(id);
+const FIELDS = [...document.querySelectorAll('#form input, #form select')];
+const tenge = n => (Math.round(n) || 0).toLocaleString('ru-RU').replace('-', '−') + ' ₸';
+const percent = n => n.toLocaleString('ru-RU', {maximumFractionDigits: 1}).replace('-', '−') + '%';
+$('cat').innerHTML = CATS.map((c, i) => `<option value="${i}">${c[0]}</option>`).join('');
+$('tax').innerHTML = TAXES.map((t, i) => `<option value="${i}">${t[0]}: ${t[1]}%</option>`).join('');
+
+function read() {
+  const s = {};
+  for (const f of FIELDS) s[f.id] = f.type === 'checkbox' ? f.checked : f.tagName === 'SELECT' ? f.value : Math.max(0, Number(f.value) || 0);
+  return s;
+}
+function show() {
+  const s = read(), r = calc(s.price, s), margin = s.price ? r.profit / s.price * 100 : 0;
+  $('weightBox').hidden = s.ship === 'own'; $('ownBox').hidden = s.ship !== 'own';
+  $('weightBox').style.display = s.ship === 'own' ? 'none' : ''; $('ownBox').style.display = s.ship === 'own' ? '' : 'none';
+  $('profit').textContent = tenge(r.profit);
+  $('verdict').textContent = r.profit < 0 ? 'Вы продаёте в убыток' : `Маржа ${percent(margin)} от цены`;
+  const rows = [['Закупка', s.cost], ['Комиссия Kaspi', r.fee], ['Доставка покупателю', r.ship], ['Налог', r.tax], ['Логистика до меня', s.cargo], ['Реклама', s.ads], ['Упаковка', s.pack], ['Другое', s.other]];
+  $('rows').innerHTML = rows.filter(x => x[1] > 0).map(([n, v]) => `<div class="row"><span>${n}</span><b>${tenge(v)}</b><div class="bar"><i style="width:${s.price ? Math.min(100, v / s.price * 100) : 0}%"></i></div></div>`).join('');
+  // На ОУР постоянные расходы уменьшают и налог, поэтому за месяц налог считаем заново
+  let month = r.profit * s.units - s.fixed;
+  if (TAXES[s.tax][2] === 'profit') { const x = (r.profit + r.tax) * s.units - s.fixed; month = x - Math.max(0, x) * s.rate / 100; }
+  $('month').textContent = tenge(month); $('month').className = month < 0 ? 'loss' : '';
+  $('roi').textContent = s.cost ? percent(r.profit / s.cost * 100) : 'нет закупки';
+  const z = minPrice(0, s), g = minPrice(s.target / 100, s);
+  $('zero').textContent = z ? tenge(z) : 'нет такой';
+  $('goalName').textContent = `Цена для маржи ${percent(s.target)}`;
+  $('goal').textContent = g ? tenge(g) : 'недостижима';
+}
+function setFee() { $('fee').value = CATS[$('cat').value][$('promo').checked ? 2 : 1]; }
+
+// Введённые числа остаются в браузере до следующего раза
+const values = () => Object.fromEntries(FIELDS.map(f => [f.id, f.type === 'checkbox' ? f.checked : f.value]));
+const example = values();
+function fill(v) { for (const f of FIELDS) if (v && f.id in v) f.type === 'checkbox' ? f.checked = v[f.id] === true : f.value = v[f.id]; show(); }
+const save = () => { try { localStorage.setItem('kaspi-calc', JSON.stringify(values())); } catch (e) {} };
+
+$('form').addEventListener('input', e => {
+  if (e.target.id === 'cat' || e.target.id === 'promo') setFee();
+  if (e.target.id === 'tax') $('rate').value = TAXES[$('tax').value][1];
+  show(); save();
+});
+$('form').addEventListener('submit', e => e.preventDefault());
+$('reset').addEventListener('click', () => { fill(example); save(); });
+let saved = null;
+try { saved = JSON.parse(localStorage.getItem('kaspi-calc')); } catch (e) {}
+fill(saved);
+const hot = window.claude?.hot;
+hot?.snapshot?.(values);
+hot?.ready?.(d => { if (d && 'price' in d) fill(d); });
+}
+</script>
+</body>
+</html>
