@@ -33,7 +33,8 @@ CFG={'factory':lambda:dict(bpm=116,ch=[[48,55,60,64],[45,52,57,60],[41,53,57,60]
  'panama':lambda:dict(bpm=104,ch=[[50,57,62,66],[47,54,62,66],[43,55,59,62],[45,57,61,64]],stop=[(s('p8')-.1,99)],lead='kal'),
  'surtsey':lambda:dict(bpm=96,ch=[[45,52,57,60],[41,53,57,60],[48,55,60,64],[43,55,59,62]],stop=[(0,s('s3')-.1),(s('s7')+.0,s('s7')+.1)],lead='mar'),
  'birthday':lambda:dict(bpm=112,ch=[[48,55,60,64],[43,55,59,62],[45,52,57,60],[41,53,57,60]],stop=[(W('b3','twentythree')-.05,s('b4')-.15),(W('b8','unless')-.1,99)],lead='piz'),
- 'mascot':lambda:dict(bpm=100,ch=[[48,55,59,64],[45,52,55,60],[41,53,57,60],[43,50,57,59]],stop=[(s('m5')-.05,W('m6','checked')),(W('m10','not')-.05,W('m10','watch')-.1),(W('m11','change')+.6,99)],lead='pulse')}[F]()
+ 'mascot':lambda:dict(bpm=100,ch=[[48,55,59,64],[45,52,55,60],[41,53,57,60],[43,50,57,59]],stop=[(s('m5')-.05,W('m6','checked')),(W('m10','not')-.05,W('m10','watch')-.1),(W('m11','change')+.6,99)],lead='pulse'),
+ 'pier':lambda:dict(bpm=118,ch=[[43,55,59,62],[40,52,55,59],[48,55,60,64],[50,54,57,62]],stop=[(W('p5','is')-.03,W('p5','gone')+.35),(W('p8','just')-.05,99)],lead='mar')}[F]()
 bt=60/CFG['bpm'];sil=lambda t:any(a<=t<b for a,b in CFG['stop']);end=D-2.3
 def pulse(m,d=.16,duty=.25,to=0):
     t=np.arange(int(d*SR))/SR;f=hz(m)*2**(to*t/d/12);x=np.where((np.cumsum(f)/SR)%1<duty,1.,-1.)*np.exp(-t/(d*.6));return fade(lp(x-x.mean(),6000),.002,.02)*.5
@@ -58,6 +59,13 @@ while t<end:
                 for m in c[1:]:put(mus,tone(m,'pad'),t,.16)
             if t>s('s4') or q%2==0:put(mus,tone(c[[0,1,2,3,2,1,3,2][q]]+12,'mar'),t,.32*e*(1 if q%2==0 else .6),[-.3,.3][q%2])
             if q==0:put(mus,tone(c[0],'bas'),t,.45)
+        elif F=='pier':
+            if q%2==0:put(mus,tone(c[0] if q%4==0 else c[0]+7,'bas'),t,.7*e)
+            else:[put(mus,tone(m+12,'piz'),t,.2*e,.25) for m in c[1:]]
+            if t>s('p2')-.2:put(mus,tone(c[[1,2,3,2,1,3,2,3][q]]+24,'mar'),t,.2*e*(1 if q%2==0 else .6),-.25)
+            if q%4==2:put(mus,sfx.clack(1.3),t,.14,.2)
+            if q%4==0:put(mus,sfx.thump(1,80),t,.22)
+            put(mus,sfx.click(2.2),t,.05,-.3)
         elif F=='mascot':
             if q in(0,3,6):[put(mus,tone(m+12,'cel'),t,.16 if q else .24,(i-1.5)/5) for i,m in enumerate(c[1:])]
             if q in(0,3,4,7):put(mus,tone(c[0]-12+(12 if q==7 else 0),'bas'),t,.75*e)
@@ -76,6 +84,9 @@ if F=='surtsey':
 c0=CFG['ch'][0];tend=D-2.1
 if F in('factory','panama','surtsey'):
     for i,m in enumerate(c0):put(mus,tone(m+12,'cel'),tend+i*.09,.3);put(mus,tone(m,'pad'),tend,.12)
+elif F=='pier':
+    for i,m in enumerate((67,66,65,59)):put(mus,tone(m,'cla'),D-1.45+i*.22,.3)
+    put(mus,tone(43,'bas'),D-.55,.5)
 elif F=='mascot':
     for i,m in enumerate((79,76,72,67)):put(mus,pulse(m,.2),D-1.75+i*.16,.16)
     put(mus,tone(48,'cel'),D-1.1,.35);put(mus,tone(64,'cel'),D-1.1,.2)
@@ -146,6 +157,26 @@ for x in EV:
     elif y=='snap':put(fx,sfx.clack(1),t,.7);put(fx,sfx.clack(.6),t+.004,.5);put(fx,sfx.thump(1,140),t,.25)
     elif y=='lift':put(fx,pulse(60,.5,.25,14),t,.14);put(fx,sfx.whoosh(.35),t,.12)
     elif y=='flop':put(fx,pulse(55,.18,.5,-14),t-.18,.2);put(fx,sfx.thump(1,85),t,.6);put(fx,sfx.clack(.6),t,.3)
+    elif y in('foot','foot2'):put(fx,sfx.clack(1.7 if y=='foot' else 2.1),t,.14);put(fx,sfx.thump(1,130),t,.16)
+    elif y=='slam':put(fx,sfx.whoosh(.3),t-.12,.14);put(fx,sfx.thump(1,60),t,.45)
+    elif y=='clang':
+        q=np.arange(int(.7*SR))/SR;f=rng.uniform(.94,1.06);z=sum(a*np.sin(TAU*h*f*q)*np.exp(-q/d) for h,a,d in((410,.5,.2),(977,.4,.13),(1630,.3,.09),(2710,.2,.05)));put(fx,z,t,.24*g,pan);put(fx,sfx.thump(1,55),t,.6*g);put(fx,nz(.3,500,4000,.01,.25),t,.12*g)
+    elif y=='dive':put(fx,nz(.9,200,900,.1,.6),t,.2);[put(fx,tone(70+3*i,'mar'),t+.1+i*.09,.12) for i in range(5)]
+    elif y=='pour':put(fx,nz(d,90,600,.15,.4),t,.35);[put(fx,sfx.thump(1,rng.uniform(70,110)),t+rng.uniform(0,d),.12) for _ in range(12)]
+    elif y=='bonk':put(fx,sfx.clack(.7),t,.5);put(fx,tone(55,'mar'),t,.5);put(fx,tone(79,'glo'),t+.12,.15)
+    elif y=='button':put(fx,sfx.click(.9),t,.5);put(fx,sfx.thump(1,120),t,.3)
+    elif y=='pumps':
+        q=np.arange(int(d*SR))/SR;z=np.sign(np.sin(TAU*np.cumsum(38+16*q/d)/SR))*.5;put(fx,fade(lp(z,420),.08,.12),t,.3);put(fx,nz(d,700,5000,.15,.25),t,.16,.4)
+    elif y=='spurt':put(fx,pulse(58,.35,.5,16),t,.16,.4);put(fx,nz(.4,800,5000,.02,.3),t,.16,.4)
+    elif y=='plop':put(fx,nz(.35,300,2500,.01,.3),t,.22,.4);put(fx,tone(74,'mar'),t,.2,.4)
+    elif y=='block':put(fx,sfx.thump(1,75),t,.5*g);put(fx,tone(PENT[int(m)],'mar'),t,.35)
+    elif y=='fillup':put(fx,nz(d+.3,200,1800,.2,.4),t,.22)
+    elif y=='zip':put(fx,nz(.22,600+90*int(m),3000+200*int(m),.05,.12),t,.12,pan)
+    elif y=='shimmer':[put(fx,tone(z,'glo'),t+i*.05,.12) for i,z in enumerate((74,79,83,86,91))]
+    elif y=='unpop':put(fx,pulse(76,.14,.25,-14),t,.16)
+    elif y=='gull':
+        for i in range(2):
+            q=np.arange(int(.26*SR))/SR;put(fx,fade(np.sin(TAU*np.cumsum(1500-1500*q)/SR)*np.sin(np.pi*q/.26),.02,.05),t-.35+i*.3,.09,.2)
     else:raise SystemExit('no sound for '+y)
 if F=='surtsey':put(fx,nz(D+.5,120,700,1,1.5)*(1+.4*np.sin(np.arange(int(round((D+.5)*SR)))/SR*.9)),0,.05)
 v,_=sf.read(B+'/voice.wav');v=compress(v);vv=np.zeros(n);vv[:len(v)]=v[:n]
