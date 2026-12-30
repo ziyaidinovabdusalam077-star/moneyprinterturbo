@@ -1,0 +1,45 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "segments": [
+  {
+   "id": "s1",
+   "gap": 0.18,
+   "text": "People move to a new city. But in Mongolia, the city moved. Twenty-eight times."
+  },
+  {
+   "id": "s2",
+   "gap": 0.2,
+   "text": "It began in 1639. A monastery, made of tents. In Mongolian, a tent like this is called a ger."
+  },
+  {
+   "id": "s3",
+   "gap": 0.2,
+   "text": "And a ger comes down in about an hour. The roof. The walls. The door. And the camel does the rest."
+  },
+  {
+   "id": "s4",
+   "gap": 0.22,
+   "text": "So when the grass was gone, they didn't wait. They packed the whole city. Temples. Monks. Markets."
+  },
+  {
+   "id": "s5",
+   "gap": 0.22,
+   "text": "Look at the map. Every dot is the same city. Imagine being the postman."
+  },
+  {
+   "id": "s6",
+   "gap": 0.25,
+   "text": "Then, in 1778, it stopped. Right here. Today, it's called Ulaanbaatar. Almost half of all Mongolians live there."
+  },
+  {
+   "id": "s7",
+   "gap": 0.3,
+   "text": "But old habits are strong. Now they're building a new city, for half a million people. And one day, the government could move there."
+  },
+  {
+   "id": "s8",
+   "gap": 0.35,
+   "text": "So if your neighbours are too loud, don't move out. Just move the city."
+  }
+ ]
+}

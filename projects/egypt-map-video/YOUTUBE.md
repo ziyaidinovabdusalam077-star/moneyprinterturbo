@@ -1,7 +1,8 @@
 # YouTube
 
 ## Titles
-- **Why Is 95% of Egypt Empty?** (recommended)
+- **95% of Egypt Is Empty. Or Is It?** (recommended)
+- Why Is 95% of Egypt Empty?
 - Egypt Is Bigger Than You Think. So Why Is It Empty?
 - Egypt's Desert Is Hiding Something Strange
 - The Land No Country on Earth Wants
@@ -40,12 +41,10 @@ Whale, canal, cave, dam and temple scenes are illustrations. Ancient landscapes 
 egypt, why is egypt empty, egypt map, egypt geography, nile river, sahara desert, qattara depression, bir tawil, whale valley, wadi al hitan, aswan high dam, grand ethiopian renaissance dam, green sahara, egypt population, new administrative capital, abu simbel, cave of swimmers, unclaimed land, geography documentary, map animation, geography explained
 
 ## Thumbnail prompt (Gemini)
-Create a YouTube thumbnail, 16:9, 1280x720, in the style of a premium cinematic map documentary.
+Create a YouTube thumbnail, 16:9, 1280x720. ONE idea: a whale skeleton in the middle of the desert. Bright daylight, seen from low on the sand, not a map and not a view from space.
 
-Scene: a dramatic 3D satellite-style relief map of Egypt seen from above at a slight angle, filling the frame. The desert is golden sand with deep shadows. The Nile and its delta are one thin, brightly glowing green-and-gold line of city lights on the right side of the country. Everything else is completely empty desert.
+Scene: a gigantic whale skeleton lies across the golden dunes and fills the left and centre of the frame, with long curved ribs like a gate. A tiny person with a blue scarf, seen from behind, stands between the ribs and shows how big it is. Far behind, on the horizon, one thin bright green strip: the Nile valley. Clear turquoise sky, warm orange sand, long shadows.
 
-In the empty desert on the left, a huge whale skeleton lies half buried in the sand, seen from above, with long curved ribs and a dramatic shadow. A thick red hand-drawn circle surrounds the empty desert, and a bold red arrow points at it.
+Text: "WHALES HERE?" in two lines, huge heavy condensed capitals, dark navy, placed on the right side in the open sky, straight, with no outline box. No other text.
 
-Text: "95% EMPTY" in very large, heavy condensed sans-serif capitals, top left. "95%" is yellow, "EMPTY" is white, both with a thick dark outline. No other text.
-
-Colors: golden sand, dark navy sea at the top, glowing green Nile, red accents. High contrast, sharp detail, slight dark vignette. Keep the bottom right corner free of important details. The real geographic shape of Egypt must be accurate. No people, no flags, no logos, no watermark.
+No arrows, no circles, no flags, no logos, no watermark. Keep the bottom right corner free. High contrast, simple shapes, readable at the size of a phone thumbnail.

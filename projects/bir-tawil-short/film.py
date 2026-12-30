@@ -1,0 +1,57 @@
+TITLE='The land nobody wants'
+KEY='nobody bir tawil sand rock 1899 straight wiggle triangle ten beach trap virginia flag princess kingdom free water no country claims'
+from shapely.geometry import shape,Polygon,box as Bx
+from shapely.ops import unary_union
+from shapely import make_valid
+C10=feats('ne_10m_admin_0_countries_ukr');N=lambda *n:unary_union([make_valid(shape(f['geometry'])) for f in C10 if f['properties']['ADMIN'] in n])
+eg,su,bt=N('Egypt'),N('Sudan'),N('Bir Tawil')
+# the Halaib triangle: 22nd parallel, the coast and the 1902 line (simplified)
+W02=[(34.09,22),(34.15,22.2),(34.7,22.3),(35.05,22.72),(35.2,22.8),(35.45,22.96),(35.62,23.14)]
+hal=Polygon(W02+[(37.5,23.14),(37.5,22)]).intersection(eg)
+eg=eg.union(bt.buffer(.001)).difference(hal);su=su.difference(bt)
+BOX=(5,2,62,48);rest=unary_union([make_valid(shape(f['geometry'])).intersection(Bx(*BOX)) for f in C10 if f['geometry'] and f['properties']['ADMIN'] not in('Egypt','Sudan','Bir Tawil')])
+others=''.join(geo(shape(f['geometry']),.03,.02,BOX) for f in C10 if f['geometry'] and f['properties']['ADMIN'] not in('Egypt','Sudan','Bir Tawil') and shape(f['geometry']).intersects(Bx(*BOX)))
+E,S_,H,B=geo(eg,.01),geo(su,.01),geo(hal,.003),geo(bt,.002)
+riv=''.join('M'+'L'.join(f'{mx(x):.2f} {my(y):.2f}' for x,y in l.coords) for f in feats('ne_10m_rivers_lake_centerlines') if f['geometry'] and f['properties'].get('name') in('Nile','El Bahr el Abyad','Damietta Branch','Rosetta Branch','White Nile','Blue Nile','El Bahr el Azraq') for g in [shape(f['geometry'])] for l in getattr(g,'geoms',[g]))
+LAYERS=shade(others+E+S_)+layer(others,'#f7efda')+layer(E,'#e8b765')+layer(S_,'#a9b98a')+layer(H,'#e8b765','#8d7d57',2.5,'halp')+layer(B,'#fbf5e6','#8d7d57',2.5,'btp')+f'<path d="{riv}" fill="none" stroke="#2f7f86" stroke-width="7" vector-effect="non-scaling-stroke"/><path id="l99" fill="none" stroke="#1b2730" stroke-width="13" vector-effect="non-scaling-stroke"/><path id="l02" fill="none" stroke="#d3321d" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'
+r=sorted([p for p in bt.exterior.coords if p[1]<21.99])
+JSDATA=dict(l99=[(31.35,22),(36.9,22)],l02=[(31.35,22),(33.18,22),*[(round(x,3),round(y,3)) for x,y in bt.simplify(.02).exterior.coords if y<21.99 and 1] ,*W02])
+# order the lower edge of Bir Tawil from west to east
+low=sorted([(round(x,3),round(y,3)) for x,y in bt.simplify(.02).exterior.coords if y<21.985]);JSDATA['l02']=[(31.35,22),(33.18,22)]+low+W02
+topper='<path d="M104 92C100 30 202 30 198 92Z" fill="#1b2730"/><path d="M108 -10H194V84H108Z" fill="#1b2730"/><path d="M108 58H194V80H108Z" fill="#d3321d"/><path d="M76 80H226V98H76Z" fill="#1b2730"/><path d="M124 162Q151 148 178 162 164 172 151 164 138 172 124 162Z" fill="#4d3622"/>'
+fez='<path d="M100 98L112 30H190L202 98Z" fill="#7d8b94"/><path d="M100 84H202V102H100Z" fill="#3a4a55"/><path d="M124 162Q151 150 178 162 164 170 151 164 138 170 124 162Z" fill="#23211d"/>'
+cap='<path d="M98 108C96 44 206 44 204 108Z" fill="#d3321d"/><path d="M196 96L262 108 256 122 196 116Z" fill="#a82414"/>'
+SYM=sym()+man('g1','#3a4a55','#1b2730','#31404a','#1b2730','#1b2730',topper,'#fbf5e6')+man('g2','#7a4b6e','#53304a','#6a3f5f','#53304a','#1b2730',fez,'#fbf5e6','#b57f5a')+man('tour','#4f8f9a','#2f6670','#437f8a','#6b4423','#6b4423',cap,'#fbf5e6')+'''
+<symbol id="plot" viewBox="0 0 620 380"><path d="M20 120L170 40 330 70 470 20 604 96 560 200 420 230 300 210 150 240Z" fill="#e9b765"/><path d="M20 120L150 240 300 210 420 230 560 200 604 96 600 190 556 300 420 334 300 312 152 344 26 222Z" fill="#a9683a"/><path d="M26 170L152 290 300 262 420 282 558 250 602 146" stroke="#8a5130" stroke-width="9" fill="none"/><path d="M210 130L250 84 300 126ZM380 150L420 110 456 148Z" fill="#8a5130"/><path d="M100 130Q130 112 160 130M320 180Q350 164 380 180" stroke="#c98f3f" stroke-width="7" fill="none"/></symbol>
+<symbol id="sign" viewBox="0 0 420 520"><rect x="194" y="200" width="32" height="320" fill="#7b5230"/><path d="M14 20L402 6 408 214 20 226Z" fill="#fbf5e6"/><path d="M28 34L390 20 394 200 32 212Z" fill="none" stroke="#1b2730" stroke-width="7"/><text x="210" y="172" text-anchor="middle" font-family="League Gothic" font-size="170" fill="#d3321d" transform="rotate(-2 210 120)">FREE</text></symbol>
+<symbol id="ruler" viewBox="0 0 1100 130"><rect width="1100" height="130" fill="#d9a04e"/><path d="M0 0H1100V16H0Z" fill="#f0c37c"/><g stroke="#6b3f12" stroke-width="5"><path d="'''+''.join(f'M{x} 0V{58 if (x//25)%4==0 else 34}' for x in range(25,1100,25))+'''"/></g><g font-family="Space Mono" font-weight="700" font-size="34" fill="#6b3f12">'''+''.join(f'<text x="{x+8}" y="92">{x//100}</text>' for x in range(100,1100,100))+'''</g></symbol>
+<symbol id="pencil" viewBox="0 0 120 460"><path d="M60 460L20 360H100Z" fill="#f0d3a4"/><path d="M60 460L46 424H74Z" fill="#1b2730"/><path d="M20 60H100V360H20Z" fill="#d3321d"/><path d="M46 60H74V360H46Z" fill="#e4614a"/><path d="M20 30H100V64H20Z" fill="#aab6bb"/><path d="M20 34C20 -8 100 -8 100 34Z" fill="#e58f8f"/></symbol>
+<symbol id="ball" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#fbf5e6"/><path d="M100 100L60 12A96 96 0 0 1 140 12ZM100 100L190 66A96 96 0 0 1 176 158ZM100 100L70 192A96 96 0 0 1 10 130Z" fill="#d3321d"/><path d="M100 100L140 12A96 96 0 0 1 190 66ZM100 100L10 130A96 96 0 0 1 60 12Z" fill="#2f7f86"/></symbol>
+<symbol id="crown" viewBox="0 0 300 220"><path d="M20 50L86 118 150 14 214 118 280 50 256 206H44Z" fill="#eaa92b"/><path d="M44 176H256V206H44Z" fill="#c98a1c"/><circle cx="20" cy="44" r="18" fill="#d3321d"/><circle cx="150" cy="16" r="18" fill="#d3321d"/><circle cx="280" cy="44" r="18" fill="#d3321d"/><circle cx="150" cy="140" r="16" fill="#2f7f86"/></symbol>
+<symbol id="flag" viewBox="0 0 360 620"><rect x="20" y="0" width="22" height="620" fill="#7b5230"/><path d="M42 16C120 -10 220 60 350 22V222C220 260 120 190 42 216Z" fill="#3b6fa8"/><g transform="translate(122 62) scale(.5)"><path d="M20 50L86 118 150 14 214 118 280 50 256 206H44Z" fill="#eaa92b"/></g></symbol>
+<symbol id="bottle" viewBox="0 0 160 440"><rect x="54" y="0" width="52" height="42" fill="#2f7f86"/><path d="M56 42H104V90C150 110 152 140 152 170V420Q152 438 130 438H30Q8 438 8 420V170C8 140 10 110 56 90Z" fill="#a8d5de"/><path d="M8 220H152V330H8Z" fill="#fbf5e6"/><text x="80" y="302" text-anchor="middle" font-family="League Gothic" font-size="84" fill="#2f7f86">H2O</text><path d="M28 130V400" stroke="#fff" stroke-width="10" opacity=".7"/></symbol>
+<symbol id="dune" viewBox="0 0 1080 1920"><circle cx="800" cy="560" r="190" fill="#fbf0cf"/><circle cx="800" cy="560" r="190" fill="url(#dots)" opacity=".35"/><path d="M0 1010C200 900 380 1000 560 960S900 860 1080 950V1920H0Z" fill="#e7a86a"/><path d="M0 1130C260 1060 520 1180 760 1110S1000 1080 1080 1100V1920H0Z" fill="#d98c4e"/><path d="M0 1420C300 1360 700 1470 1080 1390V1920H0Z" fill="#c5743b"/></symbol>'''
+D1='<use href="#dune"/>'
+def hookset(i):return bg(D1)+cut(f'plot{i}','plot',230,800,620,380)+cut(f'sign{i}','sign',400,560,300,371)
+chk=lambda id,y,t,ok:f'<p class="type" style="position:absolute;left:150px;top:{y}px;font-size:48px;white-space:nowrap">{t}</p><div style="position:absolute;left:44px;top:{y-8}px;width:76px;height:76px;border:8px solid var(--ink)"></div><svg id="{id}" width="110" height="110" style="position:absolute;left:36px;top:{y-36}px"><path d="{"M18 60L48 92 104 10" if ok else "M14 14L92 96M92 14L14 96"}" fill="none" stroke="{"#2d7a4c" if ok else "#d3321d"}" stroke-width="17"/></svg>'
+BODY=(scene('hk','0',"a('s2')+.15",'#e98a72',hookset(1)+cut('m1','g1',20,840,320,683)+cut('m2','g2',650,840,320,683),2)
++head('h1','0',"w('s1','nobody')-.1",[('Free land!','')],210)+head('h1b',"w('s1','nobody')-.1","a('s2')+.1",[('No, thanks','r')],210)
++world("a('s2')-.35","w('s6','so')",LAYERS,dict(peg=('EGYPT','#1b2730'),psu=('SUDAN','#1b2730'),pbt=('BIR TAWIL','#d3321d'),p99=('1899','#1b2730'),p02=('1902','#d3321d'),pha=('HALA’IB TRIANGLE','#fbf5e6')),'#6fb0b3',1,
+ cut('rul','ruler',0,0,1100,130)+cut('pen','pencil',0,0,96,368)+cut('plm','palm',0,0,150,321)+cut('bal','ball',0,0,110,110))
++head('h2',"w('s2','two')-.1","w('s2','no')-.15",[('2,000 km²','')],190)
++f'<div id="stm" class="clip" style="left:150px;top:900px;z-index:12" data-start="[[w(\'s2\',\'no\')]]" data-duration="[[a(\'s3\')-w(\'s2\',\'no\')]]" data-track-index="{nt()}"><div class="stamp" id="stm_" style="position:relative;background:rgba(251,245,230,.9)">NOBODY’S</div></div>'
++head('h5',"w('s5','ten')-.1","w('s5','and')-.05",[('10 × bigger','r')],200)+head('h5b',"w('s5','beach')-.1","a('s6')+.1",[('A beach!','')],210)
++scene('dl',"a('s6')-.2","a('s7')+.3",'#2f7f86',bg(''.join(f'<rect y="{y}" width="1080" height="60" fill="#2a747b"/>' for y in range(0,1920,120)))+
+ '<div id="pap" class="cut" style="left:130px;top:300px;width:720px;height:760px;background:#fbf5e6"><p class="type" style="padding:46px 44px 0;font-size:62px">THE DEAL</p><div style="position:absolute;left:44px;top:150px;width:630px;height:8px;background:var(--ink)"></div>'+chk('ck1',240,'TRIANGLE',1)+chk('ck2',400,'BIR TAWIL',0)+'<div class="stamp" id="nob" style="left:120px;top:540px;font-size:130px;background:#fbf5e6">NOBODY</div></div>'+cut('hnd1','g1',560,900,300,640),6)
++scene('fl',"a('s7')-.2","a('s8')+.3",'#7fc3c4',bg('<use href="#dune"/>')+cut('tr','tour',330,790,330,704)+cut('flg','flag',610,640,360,620)+cut('crn','crown',120,820,240,176),7)
++head('h7',"w('s7','2014')-.1","w('s7','he')-.1",[('2014','')],230)+head('h7b',"w('s7','princess')-.1","a('s8')+.05",[('Princess?','r')],210)
++scene('en',"a('s8')-.2","DUR",'#e98a72',hookset(2)+cut('tr2','tour',30,860,300,640)+cut('bot','bottle',660,900,170,468)+cut('cr2','crown',420,480,220,161),8)
++f'<div id="no" class="clip" style="left:210px;top:320px;z-index:12" data-start="[[w(\'s8\',\'no\')]]" data-duration="[[w(\'s8\',\'so\')-w(\'s8\',\'no\')+.1]]" data-track-index="{nt()}"><div class="stamp" id="no_" style="position:relative;font-size:260px;background:rgba(251,245,230,.92)">NO × 195</div></div>'.replace('NO × 195','“YES”: 0')
++head('h8',"w('s8','just')-.1","DUR",[('Bring water','')],200,300))
+FX=[fx('stamp',.02,.4),fx('wind',.05,.16,a('s2')),fx('whoosh',w('s1','nobody')-.1,.35),fx('stamp',w('s1','nobody'),.5),fx('whoosh',a('s2')-.25,.35),fx('ping',w('s2','bir'),.35),fx('stamp',w('s2','two'),.4),fx('stamp',w('s2','no')+.02,.55),
+ fx('whoosh',w('s3','ruler')-.25,.35),fx('clank',w('s3','ruler'),.35),fx('rise',w('s3','one')-.1,.25),fx('stamp',w('s3','1899'),.4),fx('stamp',w('s4','another'),.35),fx('typing',w('s4','another'),.2,w('s4','wiggle')+.3),
+ fx('ping',w('s5','egypt'),.3),fx('ping',w('s5','sudan'),.3),fx('ping2',w('s5','triangle'),.35),fx('stamp',w('s5','ten'),.5),fx('gulls',w('s5','beach')-.3,.3,a('s6')),fx('stamp',w('s5','beach'),.45),fx('river',w('s5','beach')-.3,.2,a('s6')),
+ fx('whoosh',a('s6')-.2,.35),fx('bell',w('s6','trap'),.25),fx('ping2',w('s6','triangle'),.35),fx('clank',w('s6','give'),.4),fx('stamp',w('s6','nobody'),.6),
+ fx('whoosh',a('s7')-.2,.35),fx('wind',a('s7'),.25,a('s8')),fx('stamp',w('s7','2014'),.4),fx('boom',w('s7','flag')+.05,.4),fx('ping2',w('s7','princess'),.4),
+ fx('whoosh',a('s8')-.2,.35),fx('stamp',w('s8','no'),.55),fx('ping',w('s8','kingdom'),.35),fx('stamp',w('s8','just'),.45),fx('boom',w('s8','water'),.35)]
+MUSIC=[[.02,'wonder',2],[a('s2'),'travel',2],[a('s3'),'wonder',2],[a('s5'),'travel',3],[a('s6'),'tense',2],[a('s7'),'hope',2],[a('s8'),'warm',2]]

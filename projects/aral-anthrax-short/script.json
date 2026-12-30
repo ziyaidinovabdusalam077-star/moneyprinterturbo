@@ -1,0 +1,45 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "segments": [
+  {
+   "id": "s1",
+   "gap": 0.18,
+   "text": "Want to hide something? Put it on an island. The Soviet army did. With anthrax."
+  },
+  {
+   "id": "s2",
+   "gap": 0.2,
+   "text": "This was the Aral Sea. The fourth largest lake on Earth. And in the middle, one lonely island."
+  },
+  {
+   "id": "s3",
+   "gap": 0.2,
+   "text": "Its name means Rebirth. And they tested germs there. Anthrax. Plague. Smallpox."
+  },
+  {
+   "id": "s4",
+   "gap": 0.22,
+   "text": "In 1988, they buried the leftovers. More than a hundred tons of anthrax. And the wall around it was perfect. Water."
+  },
+  {
+   "id": "s5",
+   "gap": 0.22,
+   "text": "But the rivers were going to the cotton fields. So the sea got smaller. And the island got bigger."
+  },
+  {
+   "id": "s6",
+   "gap": 0.25,
+   "text": "And in 2001, it touched the land. Now, any mouse could walk in. And walk out."
+  },
+  {
+   "id": "s7",
+   "gap": 0.3,
+   "text": "So in 2002, an American team raced out there, and destroyed it. This time, people were faster."
+  },
+  {
+   "id": "s8",
+   "gap": 0.35,
+   "text": "So if you ever have a terrible secret, don't hide it behind a lake."
+  }
+ ]
+}

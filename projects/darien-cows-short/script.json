@@ -1,0 +1,45 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "segments": [
+  {
+   "id": "s1",
+   "gap": 0.18,
+   "text": "Every road goes somewhere. But the longest road in the world just stops. Right here."
+  },
+  {
+   "id": "s2",
+   "gap": 0.2,
+   "text": "You can drive from Alaska to Panama. Twelve thousand kilometres. And then, jungle."
+  },
+  {
+   "id": "s3",
+   "gap": 0.2,
+   "text": "About a hundred kilometres are missing. And on the other side, in Colombia, the road goes on."
+  },
+  {
+   "id": "s4",
+   "gap": 0.22,
+   "text": "So who stopped it? The mountains? The swamp? In 1960, a Land Rover got through. At two hundred metres an hour."
+  },
+  {
+   "id": "s5",
+   "gap": 0.22,
+   "text": "No. In the seventies, the money was ready. Then a court said stop. And one of the reasons had four legs."
+  },
+  {
+   "id": "s6",
+   "gap": 0.25,
+   "text": "Cows. In South America, they had a disease that can ruin a whole country's farms. And it had no road to the north."
+  },
+  {
+   "id": "s7",
+   "gap": 0.3,
+   "text": "So the hole became a wall. And it worked. Since 1954, not one outbreak on the other side."
+  },
+  {
+   "id": "s8",
+   "gap": 0.35,
+   "text": "So if your road trip ends in Panama, don't blame the jungle. Blame the cows."
+  }
+ ]
+}

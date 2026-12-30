@@ -8,8 +8,10 @@ The films live in `projects/`. The channel owner writes in Russian: answer in Ru
 
 1. **Research**: check every fact against sources and keep the links. Never invent a number.
 2. **`yt-script`**: several hooks, scored with `hookscore.py`, then the full script. Use curiosity loops: ask a question, move towards the answer, and open the next question before giving it.
-3. **Production**: map engine in `projects/mapkit` (read its README, "Editorial rules" first). The animated map and globe carry the film; add openly licensed photos and clips with credits. HyperFrames is the tool for Shorts (reference: `projects/cuba-skis-short/`) and also suits number scenes and headlines. Voice: `en-US-AndrewMultilingualNeural`.
+3. **Production**: map engine in `projects/mapkit` (read its README, "Editorial rules" first). The animated map and globe carry the film and look like the first film, `projects/far-east-map-video` (see "Look of the long films"); add openly licensed photos and clips with credits. HyperFrames is the tool for Shorts (reference: `projects/cuba-skis-short/`) and also suits number scenes and headlines. Voice: `en-US-AndrewMultilingualNeural`.
+   For drawn inserts the plugin `lemo-opuscar` has 99 styles (Isometric Infographic, 3D Map Explainer, Low-poly Island fit us). Use it for single scenes of 10-60 s, not whole films. It needs ffmpeg 7 or newer (`pip download imageio-ffmpeg` brings one) and `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` for its `setup.sh deps`. Its style texts are CC BY-NC: do not copy them into this repository.
 4. **`yt-package`**: title and thumbnail text as a pair, checked with `title.py`. The thumbnail text must not repeat the title.
+   Every thumbnail prompt puts the text in a different place from the previous two (top, left, right, bottom, on an object in the picture) and also changes its colour or backing, the main colour and the composition, so that YouTube does not see templated content. Look at the last `YOUTUBE.md` files first.
 5. **`yt-seo`** and **`yt-chapters`**: description, tags, chapters.
 6. **`yt-shorts`**: suggest moments for Shorts from the finished film. Make them only when asked. Every Short follows `projects/SHORTS_STYLE.md`: read it first.
 

@@ -39,3 +39,7 @@ Keep the style, change the content: a new object, new scenes, a new palette acce
 - Synthesised music that changes mood with the story, a sound effect on each hit. -14 LUFS.
 - 1080x1920, 30 fps, built with HyperFrames: `check`, look at snapshots, then render.
 - Package: title up to 40 characters plus #shorts with a year, name or number; description, tags, cover prompt.
+
+## Building
+
+New Shorts use the shared kit in `projects/shortkit/` (read its README). Thumbnail prompts: vary the place and style of the text, see `CLAUDE.md`.
