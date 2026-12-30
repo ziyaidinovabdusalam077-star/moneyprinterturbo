@@ -1,8 +1,8 @@
 # YouTube
 
-**Title:** Why This Road Stops 106 km Short
+**Title:** The 106 km Hole in the World's Longest Road
 
-Alternatives: *The Road Nobody Is Allowed to Finish* · *They Wanted to Nuke This Jungle* · *The 106 km Hole in the World's Longest Road*
+Alternatives: *Why This Road Stops 106 km Short* · *The Road Nobody Is Allowed to Finish* · *They Wanted to Nuke This Jungle*
 
 ## Description
 
@@ -43,4 +43,10 @@ darien gap, darien gap explained, pan-american highway, why is there no road bet
 
 ## Thumbnail prompt (Gemini)
 
-Create a YouTube thumbnail, 16:9, 1280×720. ONE idea: a road that is cut off by a jungle. View from high above, like a drone shot tilted down at 45 degrees. A bright two-lane asphalt highway with a glowing yellow centre line comes from the bottom left corner straight towards the centre, wide and close to the camera. In the exact centre the asphalt breaks off with a torn, crumbling edge, and right behind it stands a solid wall of dark green rainforest with low white mist. Far away in the top right corner, very small, the same road continues out of the jungle, glowing yellow. Between the two ends, over the dark jungle, a thick glowing red dashed line shows the missing piece. One tiny red car stands at the broken edge with its headlights on, so the scale is clear. Lighting: warm sunset light on the road, cold blue-green shadow in the jungle, very strong contrast. Style: photorealistic, cinematic, sharp, saturated, simple background, no people, no flags, no logos. Text: only two short words, "DEAD END", huge heavy condensed sans-serif capitals, white with a thin black outline, in the top left third, not touching the edges, and nothing in the bottom right corner (the video length is shown there). Everything must be readable at the size of a phone thumbnail.
+Create a YouTube thumbnail, 16:9, 1280x720. ONE idea: the longest road in the world runs into a jungle and stops. Seen from the driver's height, photorealistic and cinematic, humid morning light, not a map.
+
+Scene: a cracked two-lane asphalt road with a yellow centre line starts wide at the bottom of the frame and runs straight ahead. In the middle of the picture it breaks off with a torn edge. Behind it stands a gigantic dark green wall of rainforest that fills the whole background, with white mist between the trees and two small glowing animal eyes deep in the dark. One old red pickup truck, seen from behind, stands at the broken edge on the right with its brake lights on.
+
+Text: only on a big yellow diamond-shaped road sign that stands at the left side of the road, close to the camera, slightly tilted, with a little moss on it. The sign takes about a third of the frame width. On it, in two lines, huge heavy black capitals: "DEAD END". No other text anywhere.
+
+No arrows, no circles, no flags, no logos, no watermark, no people. Keep the bottom right corner free. High contrast between the yellow sign and the dark green jungle, readable at the size of a phone thumbnail.

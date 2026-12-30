@@ -1,7 +1,8 @@
 # Mongolia — YouTube package
 
 ## Titles
-1. **Why Is Mongolia So Empty?** (recommended)
+1. **The Country With More Horses Than People** (recommended)
+   Why Is Mongolia So Empty?
 2. The Capital City That Moved 28 Times
 3. The Empire That Grew From Rain
 4. More Horses Than People: How Mongolia Really Works
@@ -32,7 +33,13 @@ The voice is AI-generated. Illustrations are simplified and not to scale. The ou
 mongolia, why is mongolia so empty, mongolia geography, ulaanbaatar, gobi desert, steppe, nomads, ger, yurt, dzud, genghis khan, mongol empire, karakorum, new kharkhorum, cashmere, przewalski horse, map animation, documentary, geography facts, least populated country
 
 ## Gemini thumbnail prompt
-Create a 16:9 YouTube thumbnail, 1920x1080, realistic 3D map style. Mongolia seen from above at a slight angle, raised like a thick block of golden-green steppe with mountains on the left and desert on the right, the surrounding countries dark and blurred. On the huge empty land stands only one tiny white ger with an orange door and a glowing light inside. A thick bright red dotted arrow curves across the country from place to place and ends at the ger. Low warm sunset light, long shadows, strong contrast, dark vignette. Big bold condensed white text with a thin dark outline at the top left: "EMPTY?". No other text, no logos, no people, no borders. Keep the lower right corner empty for the video length label.
+Create a YouTube thumbnail, 16:9, 1280x720. ONE idea: a sea of horses and only one human home. A frozen Mongolian steppe in bright winter daylight, seen from low above the snow, photorealistic and cinematic, not a map and not a view from space.
+
+Scene: a huge herd of brown and black horses gallops straight towards the camera out of white snow dust and fills the upper half of the frame from edge to edge, steam coming from their mouths. In the middle of the herd, small and alone, stands one white round ger with a bright orange door and a thin line of smoke. The horses run around it on both sides. Pale icy blue sky, white snow, warm brown horses, the orange door is the only bright colour.
+
+Text: "WHO LIVES HERE?" in one line across the bottom left and centre, on the clean snow in front of the horses, huge heavy condensed capitals, deep red, straight, no outline and no box. No other text.
+
+No arrows, no circles, no flags, no logos, no watermark, no close-up people. Keep the bottom right corner free. High contrast, simple shapes, readable at the size of a phone thumbnail.
 
 ## Notes
 - Keep the credits block: the photo licences require it.
