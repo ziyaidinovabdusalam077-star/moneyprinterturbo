@@ -4,7 +4,7 @@
 <div id=a></div><canvas id=b width=1920 height=1080></canvas>
 <script type=module>
 const f=new URLSearchParams(location.search).get('film');
-const F=[['BSD','BigShoulders'],['ARC','Archivo'],['XSans','Archivo'],['Jost','Jost'],['Quicksand','Quicksand'],['Josefin','JosefinSans']];
+const F=[['BSD','BigShoulders'],['ARC','Archivo'],['XSans','Archivo'],['Jost','Jost'],['Quicksand','Quicksand'],['Josefin','JosefinSans'],['Inter','Inter'],['JBM','JetBrainsMono']];
 for(const [n,s] of F){const q=new FontFace(n,`url(fonts/${s}.ttf)`,{weight:'100 900'});await q.load();document.fonts.add(q);}
 const T=await (await fetch(f+'/timing.json')).json();
 const srt=(await (await fetch(f+'/subtitles.srt')).text()).trim().split(/\n\n/).map(b=>{const l=b.split('\n'),p=x=>{const [h,m,s]=x.replace(',','.').split(':');return h*3600+m*60+ +s};const [a,c]=l[1].split(' --> ');return{a:p(a),b:p(c),s:l.slice(2).join(' ')}});

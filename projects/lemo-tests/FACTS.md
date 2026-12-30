@@ -20,3 +20,8 @@
 
 **birthday**
 - Computed for 365 equally likely birthdays: 23 people 50.7%, 50 people 97.0%, 2 people 0.27%; 23 x 22 / 2 = 253 pairs.
+
+**mascot**
+- Strait of Gibraltar: 14.3 km (8.9 miles) at the narrowest point, 300 to 900 m deep: https://en.wikipedia.org/wiki/Strait_of_Gibraltar . The film rounds to nine miles and 14 km.
+- Joint study by Spain and Morocco: 1979 declaration that led to a joint committee: https://en.wikipedia.org/wiki/Strait_of_Gibraltar_crossing
+- The mistake "9 kilometers" is made up for the story (miles read as kilometers). The cross-section is a drawing, not to scale. "Video desk" is not a real program: it shows the steps of our own workflow in simplified form.

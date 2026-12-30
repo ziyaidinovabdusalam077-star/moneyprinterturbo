@@ -21,3 +21,10 @@ Same voice (Andrew), 1920x1080, 34-47 s each, four different styles.
 - Structures: (a) guess, answer, reason, joke; (b) a party in real time; (c) a proof backwards. Chosen: a.
 - Accent red means one thing: a matching pair. Opening: people pop up on a line. Turn: 183 people vanish and 23 stay. Ending: two people alone, no match.
 - Score: 112 bpm pizzicato and glockenspiel.
+
+## 5. mascot: "One Sentence In" (Mascot Screencast)
+- Structures: (a) a tour of the steps; (b) a bug hunt: the machine writes one wrong number and it is chased to its source; (c) two windows, machine against person. Chosen: b inside a short tour. The mistake is a real kind: nine miles written as nine kilometers.
+- The app is a neutral drawing of our own workflow (brief, sources, script, voice, map, edit), not a real product; no brand is shown.
+- Mascot: a pixel clapperboard, magenta (no interface element uses it). It is born from the send button, runs along the sources, rides the caret, climbs the voice, looks down into the strait, snaps on every cut.
+- Turn: "Stop." Music drops, everything but the wrong number goes dark. Ending: it is about to stomp Publish, the cursor carries it away; one more small change and it falls flat.
+- Score: 100 bpm, soft keys and bass are the world; a square-wave voice is the mascot.
