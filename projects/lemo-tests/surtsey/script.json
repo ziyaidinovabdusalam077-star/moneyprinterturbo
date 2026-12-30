@@ -1,0 +1,45 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "segments": [
+  {
+   "id": "s1",
+   "text": "November, nineteen sixty-three. A fishing crew near Iceland sees black smoke on the sea. They think a boat is on fire.",
+   "gap": 0.5
+  },
+  {
+   "id": "s2",
+   "text": "It's not a boat. It's an island, being born.",
+   "gap": 0.5
+  },
+  {
+   "id": "s3",
+   "text": "The volcano erupted for three and a half years, and built almost three square kilometers of new land.",
+   "gap": 0.4
+  },
+  {
+   "id": "s4",
+   "text": "Then people did something strange. They kept almost everyone out.",
+   "gap": 0.35
+  },
+  {
+   "id": "s5",
+   "text": "Only a few scientists may land, to watch how life arrives on its own.",
+   "gap": 0.35
+  },
+  {
+   "id": "s6",
+   "text": "Seeds came by sea, and by wind. Then the birds moved in.",
+   "gap": 0.45
+  },
+  {
+   "id": "s7",
+   "text": "But the waves never stopped. The island has already lost about half of its land.",
+   "gap": 0.4
+  },
+  {
+   "id": "s8",
+   "text": "Nature built it. Nature moved in. And now, nature is taking it back.",
+   "gap": 2.4
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+1
+00:00:00,339 --> 00:00:02,280
+How many people do you need in a room,
+
+2
+00:00:02,280 --> 00:00:04,327
+before two of them probably share a birthday?
+
+3
+00:00:04,709 --> 00:00:06,614
+You might guess a hundred and eighty-three.
+
+4
+00:00:06,614 --> 00:00:07,430
+Half of a year.
+
+5
+00:00:07,813 --> 00:00:09,729
+The real answer is twenty-three.
+
+6
+00:00:10,429 --> 00:00:11,491
+Here's the trick.
+
+7
+00:00:11,491 --> 00:00:12,917
+You're not counting people.
+
+8
+00:00:12,917 --> 00:00:13,980
+You're counting pairs.
+
+9
+00:00:14,316 --> 00:00:15,989
+Two people make one pair.
+
+10
+00:00:15,989 --> 00:00:17,265
+Three make three.
+
+11
+00:00:17,265 --> 00:00:18,221
+Five make ten.
+
+12
+00:00:18,605 --> 00:00:22,393
+And twenty-three people make two hundred and fifty-three pairs.
+
+13
+00:00:22,393 --> 00:00:24,465
+Every pair is a chance to match.
+
+14
+00:00:24,899 --> 00:00:27,556
+With fifty people, it's ninety-seven percent.
+
+15
+00:00:27,940 --> 00:00:29,836
+So at your next party, bet on it.
+
+16
+00:00:29,836 --> 00:00:31,256
+Unless there are only two of you.

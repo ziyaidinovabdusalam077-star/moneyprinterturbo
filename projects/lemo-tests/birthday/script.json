@@ -1,0 +1,45 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "segments": [
+  {
+   "id": "b1",
+   "text": "How many people do you need in a room, before two of them probably share a birthday?",
+   "gap": 0.4
+  },
+  {
+   "id": "b2",
+   "text": "You might guess a hundred and eighty-three. Half of a year.",
+   "gap": 0.4
+  },
+  {
+   "id": "b3",
+   "text": "The real answer is twenty-three.",
+   "gap": 0.7
+  },
+  {
+   "id": "b4",
+   "text": "Here's the trick. You're not counting people. You're counting pairs.",
+   "gap": 0.35
+  },
+  {
+   "id": "b5",
+   "text": "Two people make one pair. Three make three. Five make ten.",
+   "gap": 0.4
+  },
+  {
+   "id": "b6",
+   "text": "And twenty-three people make two hundred and fifty-three pairs. Every pair is a chance to match.",
+   "gap": 0.45
+  },
+  {
+   "id": "b7",
+   "text": "With fifty people, it's ninety-seven percent.",
+   "gap": 0.4
+  },
+  {
+   "id": "b8",
+   "text": "So at your next party, bet on it. Unless there are only two of you.",
+   "gap": 2.4
+  }
+ ]
+}

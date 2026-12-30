@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf8>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<style>html,body{margin:0;background:#000;overflow:hidden}#a,#b{position:absolute;left:0;top:0}</style>
+<div id=a></div><canvas id=b width=1920 height=1080></canvas>
+<script type=module>
+const f=new URLSearchParams(location.search).get('film');
+const F=[['BSD','BigShoulders'],['ARC','Archivo'],['XSans','Archivo'],['Jost','Jost'],['Quicksand','Quicksand'],['Josefin','JosefinSans']];
+for(const [n,s] of F){const q=new FontFace(n,`url(fonts/${s}.ttf)`,{weight:'100 900'});await q.load();document.fonts.add(q);}
+const T=await (await fetch(f+'/timing.json')).json();
+const srt=(await (await fetch(f+'/subtitles.srt')).text()).trim().split(/\n\n/).map(b=>{const l=b.split('\n'),p=x=>{const [h,m,s]=x.replace(',','.').split(':');return h*3600+m*60+ +s};const [a,c]=l[1].split(' --> ');return{a:p(a),b:p(c),s:l.slice(2).join(' ')}});
+srt.forEach((c,i)=>{const n=srt[i+1];c.b=Math.min(c.b+.5,n?n.a-.03:1e9)});
+const ctx={T,srt,dur:T.dur,sub:t=>srt.find(c=>t>=c.a-.05&&t<c.b),g:document.getElementById('b').getContext('2d'),a:document.getElementById('a'),
+ w:(id,x,n=0)=>{const q=T.seg[id].w.filter(q=>q[0].toLowerCase().replace(/[^a-z0-9]/g,'').startsWith(x));if(!q[n])throw Error(id+' '+x);return q[n][1]},s:id=>T.seg[id].t0,e:id=>T.seg[id].t1};
+const m=await import(`./${f}/film.js`);const o=await m.default(ctx);
+window.DUR=T.dur;window.EV=o.ev.sort((a,b)=>a.t-b.t);window.render=o.draw;o.draw(0);window.READY=true;
+</script>
