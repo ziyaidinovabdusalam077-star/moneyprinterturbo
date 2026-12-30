@@ -5,8 +5,14 @@
 <title>Чистая прибыль на Kaspi</title>
 <meta name="claude:search" content="Калькулятор чистой прибыли продавца на Kaspi. Человек вводит цену, закупку, вес, упаковку, логистику, рекламу и налог и сразу видит, сколько остаётся с одной продажи и за месяц, разбивку расходов и минимальную цену. Белая страница с жёлтым блоком результата. Другие названия: калькулятор маржи, юнит-экономика маркетплейса.">
 <meta name="viewport" content="width=device-width">
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Прибыль">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a19">
 <style>
+@font-face{font-family:"Golos Text";src:url(golos.woff2) format("woff2");font-weight:400 900;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f3f3ef);--soft:light-dark(#5a5a56,#b3b3ab);--plane:light-dark(#ebebe7,#2a2a28);--field:light-dark(#fff,#1a1a19);--line:light-dark(#8b8b85,#77776f);--hit:#ffe600;--loss:light-dark(#b3201a,#ff8d80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -199,6 +205,9 @@ fill(saved);
 const hot = window.claude?.hot;
 hot?.snapshot?.(values);
 hot?.ready?.(d => { if (d && 'price' in d) fill(d); });
+
+// Работа без интернета (см. sw.js)
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>
 </body>
