@@ -34,8 +34,8 @@ CFG={'factory':lambda:dict(bpm=116,ch=[[48,55,60,64],[45,52,57,60],[41,53,57,60]
  'surtsey':lambda:dict(bpm=96,ch=[[45,52,57,60],[41,53,57,60],[48,55,60,64],[43,55,59,62]],stop=[(0,s('s3')-.1),(s('s7')+.0,s('s7')+.1)],lead='mar'),
  'birthday':lambda:dict(bpm=112,ch=[[48,55,60,64],[43,55,59,62],[45,52,57,60],[41,53,57,60]],stop=[(W('b3','twentythree')-.05,s('b4')-.15),(W('b8','unless')-.1,99)],lead='piz'),
  'mascot':lambda:dict(bpm=100,ch=[[48,55,59,64],[45,52,55,60],[41,53,57,60],[43,50,57,59]],stop=[(s('m5')-.05,W('m6','checked')),(W('m10','not')-.05,W('m10','watch')-.1),(W('m11','change')+.6,99)],lead='pulse'),
- 'flam':lambda:dict(bpm=20*240/D,ch=[[45,57,60,64],[41,57,60,65],[48,55,60,64],[43,55,59,62]],stop=[(W('f3','creepy')-.05,W('f3','creepy')+.75),(W('f4','two')+.1,W('f4','two')+.7),(W('f8','number')+.05,W('f8','oops')-.3),(W('f10','you')-.1,W('f10','can',1)+.25)],lead='piz'),
- 'zoo':lambda:dict(bpm=19*240/D,ch=[[41,57,60,65],[38,57,60,65],[46,58,62,65],[48,55,58,64]],stop=[(W('z3','plot')-.1,W('z3','elephants')),(W('z4','no')-.1,W('z4','ending')+.45),(W('z5','dead')-.05,W('z6','still')-.1),(W('z7','first')-.35,W('z7','first'))],lead='piz'),
+ 'flam':lambda:dict(bpm=18*240/D,ch=[[45,57,60,64],[41,57,60,65],[48,55,60,64],[43,55,59,62]],stop=[(W('f3','creepy')-.05,W('f3','creepy')+.75),(W('f4','two')+.1,W('f4','two')+.7),(W('f8','number')+.05,W('f8','oops')-.3),(W('f10','you')-.1,W('f10','can',1)+.25)],lead='piz'),
+ 'zoo':lambda:dict(bpm=18*240/D,ch=[[41,57,60,65],[38,57,60,65],[46,58,62,65],[48,55,58,64]],stop=[(W('z3','plot')-.1,W('z3','elephants')),(W('z4','no')-.1,W('z4','ending')+.45),(W('z5','dead')-.05,W('z6','still')-.1),(W('z7','first')-.35,W('z7','first'))],lead='piz'),
  'pier':lambda:dict(bpm=118,ch=[[43,55,59,62],[40,52,55,59],[48,55,60,64],[50,54,57,62]],stop=[(W('p5','is')-.03,W('p5','gone')+.35),(W('p8','just')-.05,99)],lead='mar')}[F]()
 bt=60/CFG['bpm'];sil=lambda t:any(a<=t<b for a,b in CFG['stop']);end=D-.02 if F in('flam','zoo') else D-2.3
 def pulse(m,d=.16,duty=.25,to=0):
@@ -68,7 +68,7 @@ while t<end:
             if q%4==2:put(mus,sfx.clack(1.3),t,.14,.2)
             if q%4==0:put(mus,sfx.thump(1,80),t,.22)
             put(mus,sfx.click(2.2),t,.05,-.3)
-        elif F in('flam','zoo'):
+        elif F=='bright':
             if q in(0,3,6):put(mus,tone(c[0]-(12 if c[0]>44 else 0),'bas'),t,.8)
             if q%2==1:[put(mus,tone(m+(12 if i==0 else 0),'piz'),t,.2,.25) for i,m in enumerate(c[1:])]
             put(mus,tone(c[[1,3,2,3,1,2,3,2][q]]+24,'mar'),t,.17*(1 if q%2==0 else .6),-.3)
@@ -77,13 +77,13 @@ while t<end:
             if q%4==0:put(mus,sfx.thump(1,70),t,.34)
             if q%4==2:put(mus,sfx.clack(1.2),t,.17,.1)
             put(mus,sfx.click(2.3),t,.06*(1+q%2),-.3)
-        elif F=='mascot':
+        elif F in('mascot','flam','zoo'):
             if q in(0,3,6):[put(mus,tone(m+12,'cel'),t,.16 if q else .24,(i-1.5)/5) for i,m in enumerate(c[1:])]
             if q in(0,3,4,7):put(mus,tone(c[0]-12+(12 if q==7 else 0),'bas'),t,.75*e)
             if q in(2,6):put(mus,sfx.clack(1.4),t,.10,.2)
             put(mus,sfx.click(2.2),t,.05*(1+q%2),-.3)
             z=MEL[k%32]
-            if z and t>s('m2'):put(mus,pulse(z),t,.13*e,.25)
+            if z and t>s({'mascot':'m2','flam':'f2','zoo':'z2'}[F]):put(mus,pulse(z),t,.13*e,.25)
         else:
             if q%2==0:put(mus,tone(c[0]+(0 if q%4==0 else 7),'piz'),t,.6*e,-.15)
             else:put(mus,tone(c[2+(q//2)%2],'piz'),t,.35*e,.2)

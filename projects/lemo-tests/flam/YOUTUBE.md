@@ -13,4 +13,4 @@ Would you have guessed it was AI?
 #shorts #ai #flamingo
 
 Tags: ai video, how ai makes videos, made with ai, ai generated video, ai voice, flamingo, why do flamingos stand on one leg, flamingo facts, animation with code, behind the scenes, shorts
-Cover: a frame at 0:16 (dead flamingo falling) or 0:01 ("NO CAMERA").
+Cover: a frame at 0:30 (the mascot on the giant neck).

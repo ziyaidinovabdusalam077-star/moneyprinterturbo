@@ -64,12 +64,14 @@ The owner's reference is the "Легенда" / «Легенды» channel (http
 - Captions: one word at a time, white rounded bold letters with a dark outline, key words yellow. Short headlines in the same letters.
 - Example: `projects/lemo-tests/pier/` (three.js, rendered with the lemo-opuscar library).
 
-## Third type: screencast Shorts (test, December 2026)
+## Third type: screen-recording Shorts (December 2026)
 
-Topics without maps: how something digital works, or a viral video taken apart. Examples: `projects/lemo-tests/flam/` (how AI makes a video) and `projects/lemo-tests/zoo/` (the first YouTube video).
+Topics without maps: how something digital works, or a viral video taken apart. Examples: `projects/lemo-tests/flam/` (how AI makes a video) and `projects/lemo-tests/zoo/` (the first YouTube video). Shared kit: `projects/lemo-tests/desk/desk.js`.
 
-- 40-45 s. The picture changes every 2-3 s, each part has its own background colour.
-- The hook is a contradiction in the first sentence ("Nothing happens in this video. And it has 450 million views.").
-- Exact loop: the last scene moves into frame 0 (a chat video opens, a magnifier grows), the last sentence runs into the first, and the music has a whole number of bars.
-- Smooth vector drawings, soft gradients, app windows, big stamps, one-word captions. The purple pixel clapperboard is our worker.
+- The owner compared two versions and chose the calm screen recording (like the test film `mascot`). Rejected: a new coloured background for every scene, big stamps, one-word captions.
+- One app window ("Video desk") for the whole film: paper-white panes, Inter font, tabs that turn green, pixel wipe between tabs, a dark pill with the whole phrase as caption.
+- The pink pixel clapperboard is the hero. It stands only on real edges and does the work itself: jumps on cards, flattens boring lines, runs along the progress bar.
+- 40-45 s, something changes every 2-3 s: a jump, a click, a camera move, a new tab.
+- Once per film something breaks out of the window (a neck, a trunk) and the camera follows it.
+- The hook is a contradiction in the first sentence. Exact loop: the cursor clicks replay and the picture is frame 0 again, the last sentence runs into the first, the music has a whole number of bars.
 - Never show other people's footage or faces: redraw the scene.

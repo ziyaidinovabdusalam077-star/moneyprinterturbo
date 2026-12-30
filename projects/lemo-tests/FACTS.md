@@ -37,5 +37,5 @@
 
 **zoo** (Short "Nothing happens in this video")
 - "Me at the zoo": 23 April 2005, 19 s, two elephants, San Diego Zoo, more than 450 million views (as of December 2026), pinned San Diego Zoo comment with 4.8 million likes (as of 1 November 2026), acquired by the Victoria and Albert Museum in London in February 2026: https://en.wikipedia.org/wiki/Me_at_the_zoo (one source; recheck the counts on the day of upload)
-- "It should be dead in three seconds" and "people come to say: I was here" are opinions. The retention graph is a joke and says "my guess". The small comment bubbles are invented examples; only the zoo's comment is a quote.
+- "It should be dead in three seconds" and "people come to say: I was here" are opinions. The retention graph is a joke and says "my guess". The short comments and the grid of coloured uploads are invented examples; only the zoo's comment is a quote.
 - No footage, screenshots or likeness: the scene is redrawn and the visitor is seen from behind.

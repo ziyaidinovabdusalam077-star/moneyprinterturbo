@@ -12,4 +12,4 @@ Were you there? Say "I was here" in the comments.
 #shorts #youtube #history
 
 Tags: first youtube video, me at the zoo, first video on youtube, jawed karim, youtube history, why videos go viral, viral video breakdown, viral video explained, san diego zoo, 2005 internet, shorts
-Cover: a frame at 0:04 ("450,000,000+ views").
+Cover: a frame at 0:04 (the player and "450,000,000+").
