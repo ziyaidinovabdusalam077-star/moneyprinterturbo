@@ -30,3 +30,13 @@ The Iceland, Indonesia, Chile and Mongolia films had too little map: only 16-26 
 ## Vertical Shorts
 
 `VERT=1` renders 1080x1920; `LEAD=.12 RATE=+4%` gives a tight voice. `film({loop:1,...})` drops the final fade so the end can meet the start. Example: `projects/chile-navy-short/` (reuses the baked maps of the Chile film; captions are drawn word by word in `scenes.js`). Keep text between y 300 and 1470, YouTube covers the rest.
+
+## 3D character on the map
+
+`web/hero.js` draws a rigged 3D character (three.js, toon shading, ink outline, cast shadow) over the map. Get the files once with `DATA=<work-dir>/data ./hero.sh Rogue` (also `Knight`, `Mage`, `Barbarian`, `Rogue_Hooded`; CC0, Kay Lousberg / KayKit, 75 animations each). Example: `projects/hero-test/`.
+
+- In `scenes.js`: `window.HERO_USE=['Rogue'];`, then `HERO.draw(x,y,height,{clips:[[clip,time,weight]],yaw,tilt,lift,sq,point:{x,y,w,arm}})` in a shot's `fn`. Take `x,y` from `pr(lon,lat)` so that the feet stay on the place. `Object.keys(HERO.act)` lists the clips.
+- `HERO.phase('Running_A',px,height)` gives the clip time for a distance in pixels, so the feet do not slide.
+- `point` aims the arm at a screen position. A target close to the body looks like a hanging arm: choose one at least two body heights away.
+- Films without `HERO_USE` load nothing extra.
+- The map stays the main thing: the character shows, walks or points for 2-4 seconds at a time.

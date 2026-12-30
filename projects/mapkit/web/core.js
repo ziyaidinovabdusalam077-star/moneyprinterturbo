@@ -99,6 +99,7 @@ async function init(){
   V.P={};V.L={};for(const k in V.polys)V.P[k]=V.polys[k].map(r=>r.map(p=>v3(...p)));for(const k in V.lines)V.L[k]=V.lines[k].map(p=>v3(...p));
   V.bV=V.borders.map(r=>{const q=r.map(p=>v3(...p));return{q,c:q[q.length>>1]}});
   V.lV=V.lights.map(l=>({v:v3(l[0],l[1]),s:l[2]}));
+  if(window.HERO_USE)await HERO.load(...HERO_USE);
   boot();
 }
 const U0={uDet:1,uFE:0,uNight:0,uDim:0,uSat:1,uA:[0,0,0,0],uB:[0,0,0,0],uC:[0,0,0,0],uCo:[1,0,0]};

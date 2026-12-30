@@ -1,0 +1,15 @@
+1
+00:00:01,179 --> 00:00:02,161
+This is Chile.
+
+2
+00:00:02,497 --> 00:00:04,787
+It's more than four thousand kilometres long.
+
+3
+00:00:05,162 --> 00:00:07,305
+And this is its border with Argentina.
+
+4
+00:00:07,305 --> 00:00:09,399
+It runs along the top of the Andes.
