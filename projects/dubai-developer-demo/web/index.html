@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:A;src:url(Archivo.ttf);font-weight:100 900;font-stretch:62% 125%}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:#050a14;overflow:hidden;position:relative;font-family:A;color:#fff}
+canvas{position:absolute;inset:0;width:1080px;height:1920px}
+#ui{position:absolute;inset:0}.t{position:absolute;white-space:nowrap;will-change:transform}
+.shade{position:absolute;left:0;right:0}
+.big{font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:.96}
+.lab{position:absolute;transform:translate(-50%,-100%);text-align:center;font-weight:700;font-size:34px;padding:12px 22px 13px;background:rgba(6,12,24,.82);border:1.5px solid rgba(255,255,255,.3);border-radius:10px;white-space:nowrap}
+.lab.g{background:#f3b557;color:#1a1206;border:0;font-weight:800;font-size:40px}
+.pin{position:absolute;width:3px;background:linear-gradient(#fff,rgba(255,255,255,.1));transform:translate(-50%,-100%)}
+.row{position:absolute;left:84px;right:84px;height:92px;display:flex;align-items:center;border-top:1.5px solid rgba(255,255,255,.2)}
+.row b{font-size:62px;font-weight:800;font-stretch:108%;width:270px;color:#f3b557;font-variant-numeric:tabular-nums}.row b i{font-style:normal;font-size:34px;margin-left:8px;color:#fff;opacity:.75;font-weight:600}.row span{font-size:42px;font-weight:600}
+#foot{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-size:21px;font-weight:500;opacity:.62;letter-spacing:.01em}
+</style><canvas id=c width=1080 height=1920></canvas><div id=ui></div><div id=foot>Concept demo. Fictional tower. Map data © OpenStreetMap contributors, Overture Maps<br>Contains modified Copernicus Sentinel data 2026</div>
+<script type=module src=app.js></script>

@@ -1,0 +1,6 @@
+const {chromium}=require('playwright'),{spawn}=require('child_process'),fs=require('fs');
+(async()=>{const[,,mode,a,b]=process.argv;const br=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await br.newPage({viewport:{width:1080,height:1920}});p.on('console',m=>/error|THREE|tris/i.test(m.text())&&console.log(m.text().slice(0,900)));p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('http://127.0.0.1:8123/index.html');await p.waitForFunction('window.ready',null,{timeout:90000});
+if(mode=='still'){for(const t of a.split(',')){const s=Date.now();await p.evaluate(t=>seek(t),+t);await p.screenshot({path:`still/${t}.jpg`,type:'jpeg',quality:88});console.log(t,Date.now()-s,'ms')}}
+else{const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-threads','2',`seg/${String(a).padStart(4,'0')}.mp4`],{stdio:['pipe','inherit','inherit']});for(let f=+a;f<+b;f++){await p.evaluate(t=>seek(t),f/30);const s=await p.screenshot({type:'jpeg',quality:96});if(!ff.stdin.write(s))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();await new Promise(r=>ff.on('close',r));console.log('seg',a,b)}
+await br.close()})()
