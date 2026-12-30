@@ -32,7 +32,6 @@ import random
 random.seed(4)
 def jungle(y,n=14,s=1.0,cs=('#2d7a4c','#3f9a63','#23603b')):return ''.join(leaf(int(-20+i*1120/n),y+random.randint(-20,40),s*(.8+random.random()*.5),random.randint(-34,34),cs[i%3]) for i in range(n+1))
 SYM=sym()+man('judge','#1b2730','#0f171d','#26333c','#1b2730','#1b2730',judge,'#fbf5e6')+man('drv','#c98a4b','#8a5a2c','#b0753c','#6b4423','#6b4423',hat,'#d3321d')+f'''
-<symbol id="cow" viewBox="0 0 960 600">{COW}<g transform="translate(610 20) scale(1.05)">{HEAD}{EYES}</g></symbol>
 <symbol id="cowc" viewBox="0 0 960 600">{COW}<g transform="translate(610 20) scale(1.05)">{HEAD}<path d="M70 82H250V96H70Z" fill="#1b2730"/><path d="M74 84H150V116Q112 146 78 116ZM170 84H246V116Q210 146 170 116Z" fill="#1b2730"/><path d="M90 96L110 96 98 112Z" fill="#7d8b94"/></g></symbol>
 <symbol id="legs" viewBox="0 0 960 600">{COWB}</symbol>
 <symbol id="car" viewBox="0 0 700 400"><path d="M60 120C70 60 90 40 120 40H440L540 150H640C670 150 680 170 680 200V300H30V160C30 130 40 120 60 120Z" fill="#5d8a7a"/><path d="M110 70H260V150H96ZM282 70H424L494 150H282Z" fill="#cfe6e4"/><path d="M30 226H680V246H30Z" fill="#3f6458"/><circle cx="170" cy="310" r="74" fill="#1b2730"/><circle cx="170" cy="310" r="32" fill="#c5ced1"/><circle cx="530" cy="310" r="74" fill="#1b2730"/><circle cx="530" cy="310" r="32" fill="#c5ced1"/><circle cx="654" cy="196" r="18" fill="#eaa92b"/><path d="M130 6H420V36H130Z" fill="#7b5230"/><path d="M30 270C90 250 90 300 40 300ZM640 262C600 280 640 310 680 300V260Z" fill="#8a5130"/></symbol>

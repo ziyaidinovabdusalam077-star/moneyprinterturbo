@@ -1,0 +1,45 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "segments": [
+  {
+   "id": "s1",
+   "gap": 0.18,
+   "text": "You run out of land. What do you do? The Dutch pulled some out of the sea. And the sea still wants it back."
+  },
+  {
+   "id": "s2",
+   "gap": 0.22,
+   "text": "Step one. You build a wall in the water. That's the dike. Now you own a very expensive bathtub."
+  },
+  {
+   "id": "s3",
+   "gap": 0.25,
+   "text": "So you need a windmill. It scoops the water up and throws it out. But one mill can't lift it high enough. So you put four in a row, and each one passes the water up. That's the water stairs. One lake needed forty-three mills."
+  },
+  {
+   "id": "s4",
+   "gap": 0.25,
+   "text": "Now the water is gone. But the ground is soup. One step, and it eats your boot. So they sowed reeds. From a plane. The roots drink the mud dry. That's the reed trick."
+  },
+  {
+   "id": "s5",
+   "gap": 0.25,
+   "text": "But dry ground shrinks. Your new land sinks. So you pump more water out. And it sinks even more. That's the trap."
+  },
+  {
+   "id": "s6",
+   "gap": 0.28,
+   "text": "And outside, the sea is waiting. In 1916, it broke through. So the Dutch shut the door on the whole bay. Thirty-two kilometres of dike. That's the big door."
+  },
+  {
+   "id": "s7",
+   "gap": 0.25,
+   "text": "And behind it, they made a brand new province. Today, more than four hundred thousand people live there. On the bottom of the sea."
+  },
+  {
+   "id": "s8",
+   "gap": 0.3,
+   "text": "But the pumps can never stop. So if you visit, touch anything you like. Just not the off switch."
+  }
+ ]
+}
