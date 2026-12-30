@@ -1,7 +1,7 @@
 Drawing code: lemo-opuscar by Lemomo (LemoLab), MIT licence, https://github.com/lemomo-ai/lemo-opuscar
   factory/lib.js (from styles/assembly-line-diagram/demo), panama/engine.js (styles/iso-infographic/demo), surtsey/post.js and sea.js (styles/lowpoly-island/demo)
 3D: three.js, MIT licence
-Fonts (SIL Open Font License, github.com/google/fonts): Big Shoulders, Archivo, Jost, Quicksand, Josefin Sans, Inter, JetBrains Mono
+Fonts (SIL Open Font License, github.com/google/fonts): Big Shoulders, Archivo, Jost, Quicksand, Nunito, Josefin Sans, Inter, JetBrains Mono
 Voice: Microsoft Edge TTS, en-US-AndrewMultilingualNeural
 Music and sounds: synthesised by mix.py, no samples
 Map in mascot: Natural Earth 1:10m land, public domain

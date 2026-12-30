@@ -43,3 +43,14 @@ Keep the style, change the content: a new object, new scenes, a new palette acce
 ## Building
 
 New Shorts use the shared kit in `projects/shortkit/` (read its README). Thumbnail prompts: vary the place and style of the text, see `CLAUDE.md`.
+
+## Second type: 3D construction Shorts (test, December 2026)
+
+The owner's reference is the "Легенда" / «Легенды» channel (https://youtube.com/channel/UC6nkz7V4KVvnQYznKkrHTYA). Take its level of picture and pace. Do not copy its dummy hero, logo or plots.
+
+- 30-40 s at most, vertical. A 3D hero walks through a 3D world and shows how something is built. Same voice, a joke at the end.
+- The owner rejected: low-poly faceted shapes ("cheap"), a flat 2D hero, toy colours, torn paper captions.
+- Wanted: smooth shapes, dark turquoise water with lace foam, rusty corrugated steel, black hoses, metal grating, yellow railings, machines and small workers for scale, calm colours.
+- Hero: our own worker, red helmet, orange vest (`projects/lemo-tests/pier/hero3d.js`).
+- Captions: one word at a time, white rounded bold letters with a dark outline, key words yellow. Short headlines in the same letters.
+- Example: `projects/lemo-tests/pier/` (three.js, rendered with the lemo-opuscar library).

@@ -25,3 +25,7 @@
 - Strait of Gibraltar: 14.3 km (8.9 miles) at the narrowest point, 300 to 900 m deep: https://en.wikipedia.org/wiki/Strait_of_Gibraltar . The film rounds to nine miles and 14 km.
 - Joint study by Spain and Morocco: 1979 declaration that led to a joint committee: https://en.wikipedia.org/wiki/Strait_of_Gibraltar_crossing
 - The mistake "9 kilometers" is made up for the story (miles read as kilometers). The cross-section is a drawing, not to scale. "Video desk" is not a real program: it shows the steps of our own workflow in simplified form.
+
+**pier**
+- Order of work (sheet piles, underwater concrete seal, pump out, build the pier, flood, take the sheets out): https://www.slideshare.net/slideshow/lesson4-15752340/15752340 and https://www.scribd.com/document/448381388/cofferdam-pdf (seen through search results). Sheets below the structure are often cut off and left in place.
+- The drawing is simplified and not to scale: real cofferdams have braces inside and much more reinforcement.

@@ -28,3 +28,6 @@ Same voice (Andrew), 1920x1080, 34-47 s each, four different styles.
 - Mascot: a pixel clapperboard, magenta (no interface element uses it). It is born from the send button, runs along the sources, rides the caret, climbs the voice, looks down into the strait, snaps on every cut.
 - Turn: "Stop." Music drops, everything but the wrong number goes dark. Ending: it is about to stomp Publish, the cursor carries it away; one more small change and it falls flat.
 - Score: 100 bpm, soft keys and bass are the world; a square-wave voice is the mascot.
+
+## 6. pier (vertical, 31 s)
+How do you walk on the bottom of the sea with dry shoes? A worker lets steel sheets drop into a ring, seals the bottom with concrete, pumps the sea out, walks down below the fish, builds a pier, lets the water back in. Joke: he is left on top, no ladder. Real 3D with procedural materials (`mats.js`), soft contact shade and bloom (`post.js`), a jointed 3D hero (`hero3d.js`).
