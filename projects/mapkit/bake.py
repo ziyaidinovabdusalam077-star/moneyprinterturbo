@@ -82,6 +82,8 @@ def desert(im,h,land,lake,mpp,ex,lon,lat,ice=None):
     A=A*(1-(ice if ice is not None else 0));A=A[...,None];return np.clip(im*(1-A)+c*A,0,255).astype(np.uint8)
 def full(z,x0,x1,y0,y1,ex,ed,smooth=0):
     h=mosaic(z,x0,x1,y0,y1);W,Hh=h.shape[1],h.shape[0];m=M(z,x0,y0,W,Hh);land=m.mask(LAND(),(0,));lk=m.mask(polys('ne_10m_lakes'),(0,));ice=ICE(m);lon,lat=ll_(z,x0,y0,W,Hh);mpp=(156543/2**z*np.cos(np.radians(lat)))[:,None]
+    if getattr(conf,'SEA_GAP',0): # sea without depth data (0 m) takes the depth of its neighbours
+        ok=(land<.5)&(h<-4);i=distance_transform_edt(~ok,return_distances=False,return_indices=True);f=h[i[0],i[1]];k=gaussian_filter((~ok&(land<.5)).astype(np.float32),14);h=np.where(land>.5,h,h*0+f*(1-np.clip(k*2,0,1))+gaussian_filter(f,45)*np.clip(k*2,0,1))
     if smooth:q=1-land;h=np.where(land>.5,h,np.minimum(-1,gaussian_filter(np.minimum(h,0)*q,smooth)/np.maximum(gaussian_filter(q,smooth),.02)))
     im=render(h,land,mpp,ex,lk,lat,ice,lon);return desert(im,h,land,lk,mpp,ed,lon,lat,ice)
 if which in DET:
@@ -97,4 +99,4 @@ elif which=='masks':
     o=np.zeros((Hh,W,3),np.float32);land=m.mask(LAND(),(0,));V=json.load(open(B+'/vec.json'));import types
     for i,a in enumerate(conf.masks(types.SimpleNamespace(m=m,lon=lon,lat=lat,land=land,V=V,blur=gaussian_filter,poly=lambda k:m.mask([[r] for r in V['polys'][k]],(0,))))):o[...,i]=np.clip(a,0,1)
     Image.fromarray((o*255).astype(np.uint8)).save(B+'/mask_rgb.png');print('masks',o.shape,o.reshape(-1,3).mean(0))
-    json.dump({'region':[X0,Y0,X1-X0,Y1-Y0],'det':{k:v[1:] for k,v in DET.items()}},open(B+'/conf.json','w'))
+    json.dump({'region':[X0,Y0,X1-X0,Y1-Y0],'det':{k:v[1:] for k,v in DET.items()},'nest':getattr(conf,'NEST',False)},open(B+'/conf.json','w'))

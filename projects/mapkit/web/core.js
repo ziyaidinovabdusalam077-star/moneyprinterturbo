@@ -31,7 +31,7 @@ const gl=glc.getContext('webgl2',{antialias:false,preserveDrawingBuffer:true});
 const FS=`#version 300 es
 precision highp float;precision highp int;out vec4 o;
 uniform vec3 P,L,U,R;uniform vec2 off;uniform float T;
-uniform sampler2D tG,tR,tM,tD;uniform vec4 dB,rB,uA,uB,uC;uniform float uDet,uFE,uNight,uDim,uSat;uniform vec3 uCo;
+uniform sampler2D tG,tR,tM,tD,tE;uniform vec4 dB,eB,rB,uA,uB,uC;uniform float uDet,uDet2,uFE,uNight,uDim,uSat;uniform vec3 uCo;
 const float PI=3.14159265;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
@@ -58,6 +58,7 @@ void main(){
   vec2 e=smoothstep(vec2(0.),vec2(.025),ru)*smoothstep(vec2(0.),vec2(.025),1.-ru);float ins=e.x*e.y;
   vec4 M=vec4(0.);
   if(ins>0.){col=mix(col,textureGrad(tR,ru,dx*sc,dy*sc).rgb,ins);M=vec4(textureGrad(tM,ru,dx*sc,dy*sc).rgb,0.)*ins;}
+  if(uDet2>0.){vec2 du=(vec2(mx,my)-eB.xz)/(eB.yw-eB.xz),ds=1./(eB.yw-eB.xz);vec2 k=smoothstep(vec2(0.),vec2(.12),du)*smoothstep(vec2(0.),vec2(.12),1.-du);if(k.x*k.y>0.)col=mix(col,textureGrad(tE,du,dx*ds,dy*ds).rgb,k.x*k.y*uDet2);}
   if(uDet>0.){vec2 du=(vec2(rx>1.?mx:mx,my)-dB.xz)/(dB.yw-dB.xz),ds=1./(dB.yw-dB.xz);vec2 k=smoothstep(vec2(0.),vec2(.12),du)*smoothstep(vec2(0.),vec2(.12),1.-du);
     if(k.x*k.y>0.)col=mix(col,textureGrad(tD,du,dx*ds,dy*ds).rgb,k.x*k.y*uDet);}
   float lum=dot(col,vec3(.3,.55,.15)),land=smoothstep(-.02,.05,col.r-col.b);
@@ -95,18 +96,21 @@ async function init(){
   await tex(0,'/build/global.png');await tex(1,'/build/region.png');await tex(2,'/build/mask_rgb.png',1);
   for(const k in CF.det)DET[k]={t:await tex(3,`/build/d_${k}.png`),b:await fetch(`/build/d_${k}.json`).then(r=>r.json()),c:CF.det[k]};
   await loadMedia();
-  [['tG',0],['tR',1],['tM',2],['tD',3]].forEach(([n,i])=>gl.uniform1i(u(n),i));gl.uniform4f(u('rB'),...CF.region);
+  [['tG',0],['tR',1],['tM',2],['tD',3],['tE',4]].forEach(([n,i])=>gl.uniform1i(u(n),i));gl.uniform4f(u('rB'),...CF.region);
   V.P={};V.L={};for(const k in V.polys)V.P[k]=V.polys[k].map(r=>r.map(p=>v3(...p)));for(const k in V.lines)V.L[k]=V.lines[k].map(p=>v3(...p));
   V.bV=V.borders.map(r=>{const q=r.map(p=>v3(...p));return{q,c:q[q.length>>1]}});
   V.lV=V.lights.map(l=>({v:v3(l[0],l[1]),s:l[2]}));
-  if(window.HERO_USE)await HERO.load(...HERO_USE);
+  if(window.HERO_USE)await HERO.load(...[HERO_USE].flat());
   boot();
 }
-const U0={uDet:1,uFE:0,uNight:0,uDim:0,uSat:1,uA:[0,0,0,0],uB:[0,0,0,0],uC:[0,0,0,0],uCo:[1,0,0]};
+const U0={uDet2:0,uDet:1,uFE:0,uNight:0,uDim:0,uSat:1,uA:[0,0,0,0],uB:[0,0,0,0],uC:[0,0,0,0],uCo:[1,0,0]};
 function globe(t,over){const q={...U0,...over};
   gl.uniform3fv(u('P'),cam.pos);gl.uniform3fv(u('L'),cam.look);gl.uniform3fv(u('U'),cam.up);gl.uniform3fv(u('R'),cam.right);gl.uniform2f(u('off'),cam.ox,cam.oy);gl.uniform1f(u('T'),t%7);
   let D=null,bd=1e9;for(const k in DET){const c=DET[k].c,d=Math.max(0,c[0]-cam.lon,cam.lon-c[1],c[2]-cam.lat,cam.lat-c[3])*1e3+(c[1]-c[0]);if(d<bd){bd=d;D=DET[k]}}
-  if(D){gl.uniform4fv(u('dB'),D.b);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,D.t);const w=(D.c[1]-D.c[0])*111*Math.cos(cam.lat*D2R);q.uDet*=1-ramp(cam.range,w*3.2,w*5)}else q.uDet=0;
+  if(CF.nest){ // detail maps inside each other: the smallest one that is close enough on top, the next one under it
+    const wd_=c=>(c[1]-c[0])*111*Math.cos((c[2]+c[3])/2*D2R),L=Object.values(DET).filter(d=>cam.lon>d.c[0]&&cam.lon<d.c[1]&&cam.lat>d.c[2]&&cam.lat<d.c[3]&&cam.range<wd_(d.c)*5).sort((a,b)=>wd_(a.c)-wd_(b.c)),fa=d=>1-ramp(cam.range,wd_(d.c)*3.2,wd_(d.c)*5),A=q.uDet;q.uDet=q.uDet2=0;
+    L.slice(0,2).forEach((d,i)=>{gl.uniform4fv(u(i?'eB':'dB'),d.b);gl.activeTexture(gl.TEXTURE3+i);gl.bindTexture(gl.TEXTURE_2D,d.t);q[i?'uDet2':'uDet']=A*fa(d)})}
+  else if(D){gl.uniform4fv(u('dB'),D.b);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,D.t);const w=(D.c[1]-D.c[0])*111*Math.cos(cam.lat*D2R);q.uDet*=1-ramp(cam.range,w*3.2,w*5)}else q.uDet=0;
   for(const k in q){const v=q[k];Array.isArray(v)?(v.length==4?gl.uniform4fv(u(k),v):gl.uniform3fv(u(k),v)):gl.uniform1f(u(k),v)}
   gl.drawArrays(gl.TRIANGLES,0,3);g.drawImage(glc,0,0)}
 // ---------- vector helpers

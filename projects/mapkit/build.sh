@@ -13,6 +13,7 @@ curl -fsSgL -o "$DATA/fonts/Archivo[wdth,wght].ttf" "$GF/archivo/Archivo[wdth,wg
 curl -fsSL -o "$DATA/fonts/Spectral-MediumItalic.ttf" "$GF/spectral/Spectral-MediumItalic.ttf"
 if [ ! -d "$DATA/atc-run" ]; then mkdir "$DATA/atc-run"; (cd "$DATA/atc-run"; npm pack all-the-cities@3.1.0 --silent; tar xzf ./*.tgz --strip-components=1; npm i --silent --ignore-scripts --omit=dev); fi
 PY=$W/venv/bin/python
+if [ -f "$PROJ/prep.sh" ]; then . "$PROJ/prep.sh"; fi # extra maps, data or characters of this film
 $PY "$K/tiles.py"; $PY "$K/vectors.py"; $PY "$K/bake.py" masks; $PY "$K/bake.py" global; $PY "$K/bake.py" region
 for d in $($PY -c "import sys;sys.path.insert(0,'$PROJ');import conf;print(*conf.DET)"); do $PY "$K/bake.py" "$d"; done
 $PY "$K/sat.py"; $PY -c "import sys;sys.path.insert(0,'$PROJ');import conf;[print(*m) for m in getattr(conf,'MED',[])]" | while read -r a; do $PY "$K/satmed.py" $a; done

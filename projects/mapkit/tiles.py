@@ -14,6 +14,7 @@ def g(t):
 a,b,c,d=conf.REGION;T=[(5,x,y) for x in range(32) for y in range(32)]+[(6,x,y) for x in range(a,b) for y in range(c,d)]
 Y=lambda q,n:(1-math.asinh(math.tan(math.radians(q)))/math.pi)/2*n
 for z,a,b,c,d in conf.DET.values():
+    if not z:continue  # made by satmap.py
     n=2**z;T+=[(z,x,y) for x in range(int((a+180)/360*n),int((b+180)/360*n)+1) for y in range(int(Y(d,n)),int(Y(c,n))+1)]
 print(len(T))
 with cf.ThreadPoolExecutor(32) as e:list(e.map(g,T))

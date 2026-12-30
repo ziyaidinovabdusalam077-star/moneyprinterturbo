@@ -38,5 +38,11 @@ The Iceland, Indonesia, Chile and Mongolia films had too little map: only 16-26 
 - In `scenes.js`: `window.HERO_USE=['Rogue'];`, then `HERO.draw(x,y,height,{clips:[[clip,time,weight]],yaw,tilt,lift,sq,point:{x,y,w,arm}})` in a shot's `fn`. Take `x,y` from `pr(lon,lat)` so that the feet stay on the place. `Object.keys(HERO.act)` lists the clips.
 - `HERO.phase('Running_A',px,height)` gives the clip time for a distance in pixels, so the feet do not slide.
 - `point` aims the arm at a screen position. A target close to the body looks like a hanging arm: choose one at least two body heights away.
+- Several characters: `window.HERO_USE={G:{model:'Rogue',hue:[80,190,3],hat:'mountie',tache:'#7a3b1c',pack:false},J:{...}}`, then `HERO.cast.G.draw(...)`. `hue` recolours part of the clothes, `hat` is `mountie` or `horns`. `draw` returns the screen positions of both hands and the head, for props and speech bubbles; `mouth:0..1` opens the mouth. Example: `projects/hans-island-map-video/web/illus.js` (`hero`, `bubble`, `flags`, `bottle`, `talk`).
+- Dialogue: a segment in `script.json` may have its own `voice` and `rate` (see `mk.py` of the same film).
 - Films without `HERO_USE` load nothing extra.
 - The map stays the main thing: the character shows, walks or points for 2-4 seconds at a time.
+
+## Fly down to a small place
+
+`satmap.py` warps a Sentinel-2 scene to a detail map. Put it in `DET` in `conf.py` with zoom 0 (made by `satmap.py`, not by `bake.py`) and set `NEST=True`: the engine then blends from the smallest map that is close enough to the next larger one, from the globe down to a rock 1.3 km wide. `SEA_GAP=True` fills sea without depth data (visible as steps on the sea floor).
