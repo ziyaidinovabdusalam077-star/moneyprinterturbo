@@ -31,3 +31,7 @@ Same voice (Andrew), 1920x1080, 34-47 s each, four different styles.
 
 ## 6. pier (vertical, 31 s)
 How do you walk on the bottom of the sea with dry shoes? A worker lets steel sheets drop into a ring, seals the bottom with concrete, pumps the sea out, walks down below the fish, builds a pier, lets the water back in. Joke: he is left on top, no ladder. Real 3D with procedural materials (`mats.js`), soft contact shade and bloom (`post.js`), a jointed 3D hero (`hero3d.js`).
+
+## Shorts: flam and zoo (1080x1920, 41 s, looped)
+- flam, "Nobody Filmed This Video": how AI turns one sentence into a video. The example inside it is a dead flamingo on one leg. Turn: neck = 9. Ending: a friend's chat video opens and becomes frame 0. 116 bpm, 20 bars.
+- zoo, "Nothing Happens in This Video": the first YouTube video taken apart into layers. Turn: the date. Ending: a magnifier grows until the player is frame 0. 19 bars.

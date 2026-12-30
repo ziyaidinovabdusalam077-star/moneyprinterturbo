@@ -34,12 +34,14 @@ CFG={'factory':lambda:dict(bpm=116,ch=[[48,55,60,64],[45,52,57,60],[41,53,57,60]
  'surtsey':lambda:dict(bpm=96,ch=[[45,52,57,60],[41,53,57,60],[48,55,60,64],[43,55,59,62]],stop=[(0,s('s3')-.1),(s('s7')+.0,s('s7')+.1)],lead='mar'),
  'birthday':lambda:dict(bpm=112,ch=[[48,55,60,64],[43,55,59,62],[45,52,57,60],[41,53,57,60]],stop=[(W('b3','twentythree')-.05,s('b4')-.15),(W('b8','unless')-.1,99)],lead='piz'),
  'mascot':lambda:dict(bpm=100,ch=[[48,55,59,64],[45,52,55,60],[41,53,57,60],[43,50,57,59]],stop=[(s('m5')-.05,W('m6','checked')),(W('m10','not')-.05,W('m10','watch')-.1),(W('m11','change')+.6,99)],lead='pulse'),
+ 'flam':lambda:dict(bpm=20*240/D,ch=[[45,57,60,64],[41,57,60,65],[48,55,60,64],[43,55,59,62]],stop=[(W('f3','creepy')-.05,W('f3','creepy')+.75),(W('f4','two')+.1,W('f4','two')+.7),(W('f8','number')+.05,W('f8','oops')-.3),(W('f10','you')-.1,W('f10','can',1)+.25)],lead='piz'),
+ 'zoo':lambda:dict(bpm=19*240/D,ch=[[41,57,60,65],[38,57,60,65],[46,58,62,65],[48,55,58,64]],stop=[(W('z3','plot')-.1,W('z3','elephants')),(W('z4','no')-.1,W('z4','ending')+.45),(W('z5','dead')-.05,W('z6','still')-.1),(W('z7','first')-.35,W('z7','first'))],lead='piz'),
  'pier':lambda:dict(bpm=118,ch=[[43,55,59,62],[40,52,55,59],[48,55,60,64],[50,54,57,62]],stop=[(W('p5','is')-.03,W('p5','gone')+.35),(W('p8','just')-.05,99)],lead='mar')}[F]()
-bt=60/CFG['bpm'];sil=lambda t:any(a<=t<b for a,b in CFG['stop']);end=D-2.3
+bt=60/CFG['bpm'];sil=lambda t:any(a<=t<b for a,b in CFG['stop']);end=D-.02 if F in('flam','zoo') else D-2.3
 def pulse(m,d=.16,duty=.25,to=0):
     t=np.arange(int(d*SR))/SR;f=hz(m)*2**(to*t/d/12);x=np.where((np.cumsum(f)/SR)%1<duty,1.,-1.)*np.exp(-t/(d*.6));return fade(lp(x-x.mean(),6000),.002,.02)*.5
 MEL=[76,None,79,83,None,81,79,None,72,None,76,79,None,76,72,None,69,None,72,77,None,76,72,None,74,None,71,74,79,None,78,None]
-k=0;t=.1
+k=0;t=t00=0. if F in('flam','zoo') else .1
 while t<end:
     c=CFG['ch'][(k//8)%4];q=k%8;e=min(1,.55+t/D*.6)
     if not sil(t):
@@ -66,6 +68,15 @@ while t<end:
             if q%4==2:put(mus,sfx.clack(1.3),t,.14,.2)
             if q%4==0:put(mus,sfx.thump(1,80),t,.22)
             put(mus,sfx.click(2.2),t,.05,-.3)
+        elif F in('flam','zoo'):
+            if q in(0,3,6):put(mus,tone(c[0]-(12 if c[0]>44 else 0),'bas'),t,.8)
+            if q%2==1:[put(mus,tone(m+(12 if i==0 else 0),'piz'),t,.2,.25) for i,m in enumerate(c[1:])]
+            put(mus,tone(c[[1,3,2,3,1,2,3,2][q]]+24,'mar'),t,.17*(1 if q%2==0 else .6),-.3)
+            z=[None,81,None,84,83,None,79,None,None,77,79,None,81,None,None,76][k%16]
+            if z and t>5 and (k//16)%2:put(mus,tone(z,'cel'),t,.17,.2)
+            if q%4==0:put(mus,sfx.thump(1,70),t,.34)
+            if q%4==2:put(mus,sfx.clack(1.2),t,.17,.1)
+            put(mus,sfx.click(2.3),t,.06*(1+q%2),-.3)
         elif F=='mascot':
             if q in(0,3,6):[put(mus,tone(m+12,'cel'),t,.16 if q else .24,(i-1.5)/5) for i,m in enumerate(c[1:])]
             if q in(0,3,4,7):put(mus,tone(c[0]-12+(12 if q==7 else 0),'bas'),t,.75*e)
@@ -78,7 +89,7 @@ while t<end:
             else:put(mus,tone(c[2+(q//2)%2],'piz'),t,.35*e,.2)
             if q in(3,7) and t>s('b5'):put(mus,tone(c[1+(k//4)%3]+24,'glo'),t,.1,.35)
             if q%4==2:put(mus,sfx.click(1.5),t,.08,.3)
-    k+=1;t=.1+k*bt/2
+    k+=1;t=t00+k*bt/2
 if F=='surtsey':
     for i in range(4):put(mus,tone(33,'pad'),.0+i*2.7,.5);put(mus,tone(40,'pad'),1.2+i*2.7,.25)
 c0=CFG['ch'][0];tend=D-2.1
@@ -87,6 +98,7 @@ if F in('factory','panama','surtsey'):
 elif F=='pier':
     for i,m in enumerate((67,66,65,59)):put(mus,tone(m,'cla'),D-1.45+i*.22,.3)
     put(mus,tone(43,'bas'),D-.55,.5)
+elif F in('flam','zoo'):pass
 elif F=='mascot':
     for i,m in enumerate((79,76,72,67)):put(mus,pulse(m,.2),D-1.75+i*.16,.16)
     put(mus,tone(48,'cel'),D-1.1,.35);put(mus,tone(64,'cel'),D-1.1,.2)
@@ -186,5 +198,8 @@ mm=np.abs(mus).max(1)>.004;mus*=.055/rms(mus.mean(1),mm)
 ir=np.exp(-np.arange(int(.9*SR))/SR/.22)*rng.standard_normal(int(.9*SR))*.02;from scipy.signal import fftconvolve as fc
 def rev(b):return b+np.stack([fc(b[:,1-c],np.roll(ir,c*311))[:n] for c in(0,1)],1)*.6
 fx*=.5
-mix=rev(mus)*(1-.5*env)+rev(fx)*(1-.35*env)+vv[:,None];mix=mix[:int(D*SR)];mix[-int(.4*SR):]*=np.linspace(1,0,int(.4*SR))[:,None]
+mix=rev(mus)*(1-.5*env)+rev(fx)*(1-.35*env)+vv[:,None];
+if F in('flam','zoo'):# loop: what rings on after the end is laid over the start
+    q=int(round(D*SR));tail=mix[q:].copy();mix=mix[:q];mix[:len(tail)]+=tail*np.linspace(1,0,len(tail))[:,None]
+else:mix=mix[:int(D*SR)];mix[-int(.4*SR):]*=np.linspace(1,0,int(.4*SR))[:,None]
 mix=np.tanh(mix*1.1);sf.write(B+'/mix.wav',mix*.9/max(1e-6,np.abs(mix).max()),SR);print(F,'ok',round(D,2))

@@ -29,3 +29,13 @@
 **pier**
 - Order of work (sheet piles, underwater concrete seal, pump out, build the pier, flood, take the sheets out): https://www.slideshare.net/slideshow/lesson4-15752340/15752340 and https://www.scribd.com/document/448381388/cofferdam-pdf (seen through search results). Sheets below the structure are often cut off and left in place.
 - The drawing is simplified and not to scale: real cofferdams have braces inside and much more reinforcement.
+
+**flam** (Short "Nobody filmed this video")
+- Dead flamingos support body weight on one leg "without any muscle activity", but could not be held stably on two: Chang & Ting, Biology Letters, 2017: https://pmc.ncbi.nlm.nih.gov/articles/PMC5454233 , https://www.npr.org/sections/thetwo-way/2017/05/25/530046238/scientists-pinpoint-how-a-flamingo-balances-on-one-leg . Only two cadavers were tested, and the foot must be under the body.
+- Word times on screen are the real times from `timing.json`. The scores 34, 35 and 41 come from `hookscore.py`. "More than twelve hundred frames" = 41.4 s x 30 = 1,242.
+- The windows are drawings, not a real program. The topic was picked for the film; the owner's real request was longer than one sentence.
+
+**zoo** (Short "Nothing happens in this video")
+- "Me at the zoo": 23 April 2005, 19 s, two elephants, San Diego Zoo, more than 450 million views (as of December 2026), pinned San Diego Zoo comment with 4.8 million likes (as of 1 November 2026), acquired by the Victoria and Albert Museum in London in February 2026: https://en.wikipedia.org/wiki/Me_at_the_zoo (one source; recheck the counts on the day of upload)
+- "It should be dead in three seconds" and "people come to say: I was here" are opinions. The retention graph is a joke and says "my guess". The small comment bubbles are invented examples; only the zoo's comment is a quote.
+- No footage, screenshots or likeness: the scene is redrawn and the visitor is seen from behind.

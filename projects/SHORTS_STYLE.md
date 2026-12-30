@@ -63,3 +63,13 @@ The owner's reference is the "Легенда" / «Легенды» channel (http
 - Hero: our own worker, red helmet, orange vest (`projects/lemo-tests/pier/hero3d.js`).
 - Captions: one word at a time, white rounded bold letters with a dark outline, key words yellow. Short headlines in the same letters.
 - Example: `projects/lemo-tests/pier/` (three.js, rendered with the lemo-opuscar library).
+
+## Third type: screencast Shorts (test, December 2026)
+
+Topics without maps: how something digital works, or a viral video taken apart. Examples: `projects/lemo-tests/flam/` (how AI makes a video) and `projects/lemo-tests/zoo/` (the first YouTube video).
+
+- 40-45 s. The picture changes every 2-3 s, each part has its own background colour.
+- The hook is a contradiction in the first sentence ("Nothing happens in this video. And it has 450 million views.").
+- Exact loop: the last scene moves into frame 0 (a chat video opens, a magnifier grows), the last sentence runs into the first, and the music has a whole number of bars.
+- Smooth vector drawings, soft gradients, app windows, big stamps, one-word captions. The purple pixel clapperboard is our worker.
+- Never show other people's footage or faces: redraw the scene.
