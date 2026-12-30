@@ -1,10 +1,10 @@
-# Dubai developer demo (30 s, 1080x1920)
+# Dubai developer demo (30 s, 1080x1920 and 1920x1080)
 
 Sales demo for property developers: satellite dive, 3D Business Bay, a fictional tower, driving distances, the view floor by floor. No voice, so there is no voice licence to clear.
 
 Files: `fetch.py` (Overture Maps 2026-12-16.0 for the area), `prep.py` (routes, buildings, roads -> `city.json`), `sat.py` (Sentinel-2 median of 2026-06-21, 2026-05-17, 2026-10-09), `web/` (three.js scene and texts), `render.js` (stills, segments), `music.py` (own synthesised score).
 
-Build, in one work directory: run `fetch.py`, `prep.py`, `sat.py`, `music.py`; put `three.module.min.js` (three 0.170), `Archivo.ttf`, `city.json` and `sat.jpg` (resized to 4096x3285) in `web/`; serve `web/` on port 8123; `node render.js seg <from> <to>`; join the segments with `music.wav`.
+Build, in one work directory: run `fetch.py`, `prep.py`, `sat.py`, `music.py`; put `three.module.min.js` (three 0.170), `Archivo.ttf`, `city.json` and `sat.jpg` (resized to 4096x3285) in `web/`; serve `web/` on port 8123; `node render.js seg <from> <to>`; join the segments with `music.wav`. `WIDE=1` renders the 1920x1080 version (own camera path and text layout) into `segw/`; create `seg/`, `segw/`, `still/`, `stillw/` first.
 
 ## Facts and limits
 

@@ -1,6 +1,6 @@
 import * as T from './three.module.min.js';
 const D=await (await fetch('city.json')).json();await document.fonts.load('800 40px A');await document.fonts.load('600 40px A');
-const W=1080,H=1920,cv=document.getElementById('c'),R=new T.WebGLRenderer({canvas:cv,antialias:false,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(W,H,false);R.autoClear=false;
+const HZ=location.search.includes('wide'),Z=(a,b)=>HZ?a:b,W=Z(1920,1080),H=Z(1080,1920),cv=document.getElementById('c'),_=document.body.classList.toggle('wide',HZ),R=new T.WebGLRenderer({canvas:cv,antialias:false,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(W,H,false);R.autoClear=false;
 const sc=new T.Scene(),cam=new T.PerspectiveCamera(38,W/H,5,2e5);
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},lerp=(a,b,k)=>a+(b-a)*k,eo=x=>1-Math.pow(1-cl(x),3);
 const U={t:{value:0},grow:{value:0},night:{value:0},px:{value:.001},fogD:{value:9000},prog:{value:new Float32Array(5)},floors:{value:0},cp:{value:new T.Vector3()},refl:{value:null},res:{value:new T.Vector2(W,H)},clip:{value:0},view:{value:0}};
@@ -73,29 +73,31 @@ float h2(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}void
 const rt=(w,h,o={})=>new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,...o}),A=rt(W,H,{samples:4}),RF=rt(W/2,H/2),B1=rt(W/4,H/4),B2=rt(W/4,H/4);U.refl.value=RF.texture;
 const qs=new T.Scene(),qc=new T.OrthographicCamera(-1,1,1,-1,0,1),qm=new T.Mesh(new T.PlaneGeometry(2,2));qm.frustumCulled=false;qs.add(qm);
 const V=`varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}`,pm=(f,u)=>new T.ShaderMaterial({vertexShader:V,fragmentShader:'varying vec2 u;'+f,uniforms:u,depthTest:false});
-const bright=pm(`uniform sampler2D a;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++)c+=texture2D(a,u+vec2(float(i%2)-.5,float(i/2)-.5)*vec2(2./1080.,2./1920.)).rgb*.25;gl_FragColor=vec4(max(c-.55,0.),1.);}`,{a:{value:A.texture}});
+const bright=pm(`uniform sampler2D a;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++)c+=texture2D(a,u+vec2(float(i%2)-.5,float(i/2)-.5)*vec2(${2/W},${2/H})).rgb*.25;gl_FragColor=vec4(max(c-.55,0.),1.);}`,{a:{value:A.texture}});
 const blur=pm(`uniform sampler2D a;uniform vec2 d;void main(){vec3 c=vec3(0.);float s=0.;for(int i=-9;i<=9;i++){float w=exp(-float(i*i)/32.);c+=texture2D(a,u+d*float(i)).rgb*w;s+=w;}gl_FragColor=vec4(c/s,1.);}`,{a:{value:null},d:{value:new T.Vector2()}});
 const fin=pm(`uniform sampler2D a,b;uniform float t,night,fl;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2))+t)*43758.5);}void main(){vec3 c=texture2D(a,u).rgb+texture2D(b,u).rgb*.85*night;c=mix(c,1.-exp(-c*1.55),night);c=pow(max(c,0.),vec3(mix(1.,.86,night)));vec2 v=u-.5;c*=1.-dot(v,v)*.55;c+=(h(gl_FragCoord.xy)-.5)*.018;c+=fl;gl_FragColor=vec4(c,1.);}`,{a:{value:A.texture},b:{value:B1.texture},t:U.t,night:U.night,fl:{value:0}});
 const pass=(m,o)=>{qm.material=m;R.setRenderTarget(o);R.render(qs,qc)};
 // camera path: t, target east, north, up, log distance, pitch from vertical, bearing
 const DV=18,EN=24,to=k=>D.routes[k].to.map(v=>v/2);
 const m_=(t,k,d,p,b,dx=0,dy=0)=>[t,to(k)[0]+dx,to(k)[1]+dy,0,d,p,b];
-const K=[[0,-5200,-1500,0,47000,0,-6],[.7,-5000,-1300,0,45000,1,-6],[3.5,0,300,0,5200,42,-30],[4.7,0,120,90,1500,62,-30],[6.6,0,40,175,980,70,-16],[8.5,-40,80,150,1300,62,-4],
+const KV=[[0,-5200,-1500,0,47000,0,-6],[.7,-5000,-1300,0,45000,1,-6],[3.5,0,300,0,5200,42,-30],[4.7,0,120,90,1500,62,-30],[6.6,0,40,175,980,70,-16],[8.5,-40,80,150,1300,62,-4],
 m_(10,'metro',3300,48,-8),m_(11.8,'mall',4300,47,4),m_(13.6,'difc',8800,42,8),m_(15.4,'beach',11800,38,0),m_(17.3,'dxb',30500,30,14,300,-1500),m_(18.1,'dxb',31000,30,13,300,-1500)];
-const E2=[[EN-.1,20,40,215,1000,75,-30],[27,10,60,235,1150,74,-10],[30.2,0,90,250,1300,73,6]];
+const KW=[[0,-3800,-800,0,31500,0,-6],[.7,-3600,-700,0,30000,1,-6],[3.5,0,200,0,3700,42,-30],[4.7,0,100,60,1050,62,-30],[6.6,0,20,125,690,70,-16],[8.5,-40,50,110,860,62,-4],
+m_(10,'metro',2500,48,-8,-230,60),m_(11.8,'mall',2800,47,4),m_(13.6,'difc',5600,42,8),m_(15.4,'beach',7600,38,0),m_(17.3,'dxb',19500,30,14),m_(18.1,'dxb',19900,30,13)],K=Z(KW,KV);
+const E2=Z([[EN-.1,10,20,135,700,73,4],[27,5,30,140,790,73,14],[30.2,0,40,150,880,73,24]],[[EN-.1,20,40,215,1000,75,-30],[27,10,60,235,1150,74,-10],[30.2,0,90,250,1300,73,6]]);
 function path(K,t){const n=K.length;let i=0;while(i<n-2&&t>K[i+1][0])i++;const f=(k,c)=>c===4?Math.log(K[k][4]):K[k][c],s=(k,c)=>(f(k+1,c)-f(k,c))/(K[k+1][0]-K[k][0]),tan=(k,c)=>{if(k===0)return s(0,c);if(k===n-1)return s(n-2,c);const a=s(k-1,c),b=s(k,c);return a*b<=0?0:2*a*b/(a+b)};
 const a=K[i][0],h=K[i+1][0]-a,x=cl((t-a)/h);return[1,2,3,4,5,6].map(c=>{const p=f(i,c),q=f(i+1,c),m=tan(i,c)*h,o=tan(i+1,c)*h,x2=x*x,x3=x2*x,v=(2*x3-3*x2+1)*p+(x3-2*x2+x)*m+(3*x2-2*x3)*q+(x3-x2)*o;return c===4?Math.exp(v):v})}
 function place(q){const [e,n,h,d,p,b]=q,P=p*Math.PI/180,B=b*Math.PI/180,g=new T.Vector3(e,h,-n);cam.up.set(Math.sin(B),1e-4+Math.sin(P),-Math.cos(B)).normalize();cam.position.set(e-Math.sin(B)*Math.sin(P)*d,h+Math.cos(P)*d,-(n-Math.cos(B)*Math.sin(P)*d));cam.lookAt(g);return d}
 const ST=[9,10.8,12.6,14.4,16.2],NAME=['Business Bay Metro','Dubai Mall','DIFC','Jumeirah Beach','DXB Terminal 3'],LAST=1.15;
 const ui=document.getElementById('ui');const prj=(e,n,h)=>{const v=new T.Vector3(e,h,-n).project(cam);return[(v.x+1)/2*W,(1-v.y)/2*H,v.z<1]};
 const txt=(s,x,y,size,a,b,t,o={})=>{const i=eo((t-a)/.45),q=1-ss(b-.3,b,t);if(t<a||t>b)return'';return`<div class="t ${o.c||'big'}" style="left:${x}px;top:${y}px;font-size:${size}px;color:${o.col||'#fff'};opacity:${i*q};transform:translateY(${(1-i)*46}px);${o.s||''}">${s}</div>`};
-const pin=(e,n,h,s,o,g='')=>{const[x,y,k]=prj(e,n,h);if(!k||o<=0)return'';const L=90*o,X=cl(x,190,W-190);return`<div class=pin style="left:${x}px;top:${y}px;height:${L}px;opacity:${o}"></div><div class="lab ${g}" style="left:${X}px;top:${y-L}px;opacity:${o}">${s}</div>`};
-const shade=(y,h,d,o)=>`<div class=shade style="top:${y}px;height:${h}px;background:linear-gradient(${d},rgba(4,8,18,${.86*o}),rgba(4,8,18,0))"></div>`;
+const pin=(e,n,h,s,o,g='')=>{const[x,y,k]=prj(e,n,h);if(HZ&&!g)o*=ss(890,970,x);if(!k||o<=0)return'';const L=90*o,X=cl(x,190,W-190);return`<div class=pin style="left:${x}px;top:${y}px;height:${L}px;opacity:${o}"></div><div class="lab ${g}" style="left:${X}px;top:${y-L}px;opacity:${o}">${s}</div>`};
+const shade=(y,h,d,o)=>HZ?`<div class=shade style="top:0;height:1080px;width:1150px;background:linear-gradient(90deg,rgba(4,8,18,${.9*o}) 20%,rgba(4,8,18,0))"></div>`:`<div class=shade style="top:${y}px;height:${h}px;background:linear-gradient(${d},rgba(4,8,18,${.86*o}),rgba(4,8,18,0))"></div>`;
 window.seek=t=>{U.t.value=t;const v=t>=DV&&t<EN,e=t>=EN;let d,far=false;U.view.value=v?1:0;
 const fl=v?lerp(4,66,ss(DV+.35,EN-.7,t)):0;
 if(v){const y=8+fl*FH,k=(t-DV)/(EN-DV);cam.up.set(0,1,0);cam.fov=46;cam.position.set(9,y,-24);const az=lerp(6,14,ss(0,1,k))*Math.PI/180;cam.lookAt(9+Math.sin(az)*1300,lerp(430,425,k),-24-Math.cos(az)*1300);d=1400}
 else{cam.fov=38;d=place(path(e?E2:K,t))}
-cam.near=v?4:Math.max(4,d*.03);cam.far=v?1e5:d*4+60000;cam.updateProjectionMatrix();cam.updateMatrixWorld();U.px.value=2*Math.tan(cam.fov*Math.PI/360)/H;U.cp.value.copy(cam.position);
+cam.near=v?4:Math.max(4,d*.03);cam.far=v?1e5:d*4+60000;if(HZ)cam.setViewOffset(W,H,-(v||e?330:330*ss(3.4,4.8,t)),0,W,H);cam.updateProjectionMatrix();cam.updateMatrixWorld();U.px.value=2*Math.tan(cam.fov*Math.PI/360)/H;U.cp.value.copy(cam.position);
 U.night.value=v||e?1:ss(1.3,3.3,t);U.grow.value=v||e?2:lerp(0,2,ss(2.5,5.6,t));U.floors.value=e?200:v?0:t<4.8?0:lerp(0,FL+12,ss(4.8,7.3,t));if(U.floors.value>FL+9)U.floors.value=200;
 U.fogD.value=v||e?7500:Math.max(9000,d*3.2);U.beam.value=v?0:e?.35:ss(5,5.8,t)*lerp(.35,.9,ss(9,12,t));KEY.forEach((k,i)=>U.prog.value[i]=v?0:e?0:ss(0,1,(t-ST[i])/LAST));
 cam.layers.enable(0);v?cam.layers.disable(1):cam.layers.enable(1);
@@ -107,14 +109,14 @@ R.setRenderTarget(A);R.setClearColor(0x050a14,1);R.clear();R.render(sc,cam);
 pass(bright,B1);blur.uniforms.a.value=B1.texture;blur.uniforms.d.value.set(4/W*1.3,0);pass(blur,B2);blur.uniforms.a.value=B2.texture;blur.uniforms.d.value.set(0,4/H*1.3);pass(blur,B1);
 fin.uniforms.fl.value=Math.max(0,.55*(1-Math.abs(t-DV)/.14),.55*(1-Math.abs(t-EN)/.14));pass(fin,null);
 let h=`<div class=shade style="bottom:0;height:230px;background:linear-gradient(0deg,rgba(4,8,18,.8),rgba(4,8,18,0))"></div>`;
-if(t<4.4){h+=shade(0,900,'180deg',1-ss(3.9,4.4,t));h+=txt('Your buyer has<br>one question:',84,300,92,-1,3.9,t,{s:'line-height:1.02'})+txt('Where is it?',84,520,146,.75,3.9,t,{col:'#f3b557'})}
-if(t>5&&t<8.9){const o=1-ss(8.5,8.9,t);h+=shade(0,760,'180deg',ss(5.2,5.8,t)*o);h+=txt('Your tower',84,290,150,5.4,8.7,t,{col:'#f3b557'})+txt('Business Bay, Dubai',88,450,64,6,8.7,t,{s:'font-weight:600;letter-spacing:0;font-stretch:100%'})}
-if(t>8.5&&t<DV){const o=ss(8.5,8.9,t),cnt=ST.reduce((x,a)=>x+eo((t-a)/.4),0),y0=1762-cnt*92;h+=shade(0,620,'180deg',o)+`<div class=shade style="bottom:0;height:${2050-y0}px;background:linear-gradient(0deg,rgba(4,8,18,${.94*o}) 62%,rgba(4,8,18,0))"></div>`;h+=txt('How far is it?',84,290,112,8.8,DV+1,t);
+if(t<4.4){h+=shade(0,900,'180deg',1-ss(3.9,4.4,t));h+=txt('Your buyer has<br>one question:',Z(110,84),Z(330,300),Z(84,92),-1,3.9,t,{s:'line-height:1.02'})+txt('Where is it?',Z(110,84),Z(525,520),Z(136,146),.75,3.9,t,{col:'#f3b557'})}
+if(t>5&&t<8.9){const o=1-ss(8.5,8.9,t);h+=shade(0,760,'180deg',ss(5.2,5.8,t)*o);h+=txt('Your tower',Z(110,84),Z(420,290),Z(128,150),5.4,8.7,t,{col:'#f3b557'})+txt('Business Bay, Dubai',Z(114,88),Z(562,450),Z(54,64),6,8.7,t,{s:'font-weight:600;letter-spacing:0;font-stretch:100%'})}
+if(t>8.5&&t<DV){const o=ss(8.5,8.9,t),cnt=ST.reduce((x,a)=>x+eo((t-a)/.4),0),y0=Z(355,1762-cnt*92);h+=shade(0,620,'180deg',o)+`<div class=shade style="bottom:0;height:${Z(0,2050-y0)}px;background:linear-gradient(0deg,rgba(4,8,18,${.94*o}) 62%,rgba(4,8,18,0))"></div>`;h+=txt('How far is it?',Z(110,84),Z(190,290),Z(96,112),8.8,DV+1,t);
 h+=pin(0,0,275,'Your tower',ss(9,9.3,t),'g');
 KEY.forEach((k,i)=>{const a=ST[i],p=cl((t-a)/LAST);if(t<a)return;const q=D.routes[k],op=ss(.18,.42,t-a),end=q.pts[q.pts.length-1],nx=ST[i+1]||99;h+=pin(end[0],end[1],0,NAME[i],ss(a+LAST-.4,a+LAST-.1,t)*(1-ss(nx+.1,nx+.4,t)));
 h+=`<div class=row style="top:${y0+i*92}px;opacity:${op}"><b>${(q.km*ss(0,1,p)).toFixed(1)}<i>km</i></b><span>${NAME[i]}</span></div>`});
-h+=`<div class=t style="left:84px;top:1772px;font-size:26px;font-weight:500;opacity:${.75*ss(9,9.4,t)}">Driving distance by road</div>`}
-if(v){h+=shade(0,700,'180deg',.9);h+=txt('The view',84,290,112,DV+.1,EN+1,t);h+=`<div class="t big" style="left:84px;top:410px;font-size:190px;color:#f3b557;font-variant-numeric:tabular-nums"><span style="font-size:70px;color:#fff;margin-right:24px;letter-spacing:0">Floor</span>${Math.round(fl)}</div>`;h+=pin(...D.burj,835,'Burj Khalifa',ss(DV+3.1,DV+3.5,t)*(1-ss(EN-.4,EN-.1,t)))}
-if(e){h+=shade(0,1000,'180deg',ss(EN,EN+.5,t));h+=txt('Your project.',84,290,132,EN+.25,40,t)+txt('On this map.',84,424,132,EN+.8,40,t,{col:'#f3b557'})+txt('Location film for developers.<br>Vertical, widescreen, any language.',88,600,46,EN+1.5,40,t,{s:'font-weight:600;letter-spacing:0;font-stretch:100%;line-height:1.3'})}
+h+=`<div class=t style="left:${Z(110,84)}px;top:${Z(y0+cnt*92+14,1772)}px;font-size:26px;font-weight:500;opacity:${.75*ss(9,9.4,t)}">Driving distance by road</div>`}
+if(v){h+=shade(0,700,'180deg',.9);h+=txt('The view',Z(110,84),Z(330,290),Z(104,112),DV+.1,EN+1,t);h+=`<div class="t big" style="left:${Z(110,84)}px;top:${Z(448,410)}px;font-size:190px;color:#f3b557;font-variant-numeric:tabular-nums"><span style="font-size:70px;color:#fff;margin-right:24px;letter-spacing:0">Floor</span>${Math.round(fl)}</div>`;h+=pin(...D.burj,835,'Burj Khalifa',ss(DV+3.1,DV+3.5,t)*(1-ss(EN-.4,EN-.1,t)))}
+if(e){h+=shade(0,1000,'180deg',ss(EN,EN+.5,t));h+=txt('Your project.',Z(110,84),Z(310,290),Z(112,132),EN+.25,40,t)+txt('On this map.',Z(110,84),Z(424,424),Z(112,132),EN+.8,40,t,{col:'#f3b557'})+txt('Location film for developers.<br>Vertical, widescreen, any language.',Z(114,88),Z(580,600),Z(38,46),EN+1.5,40,t,{s:'font-weight:600;letter-spacing:0;font-stretch:100%;line-height:1.3'})}
 ui.innerHTML=h;R.getContext().finish()};
 window.ready=1;
