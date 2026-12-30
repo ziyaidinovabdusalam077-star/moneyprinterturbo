@@ -28,7 +28,8 @@ def geo(g,tol=.05,mina=0,box=None):
     from shapely import make_valid
     if box:g=make_valid(g).intersection(B(*box))
     g=g.simplify(tol);o=[];d=3 if tol<.02 else 2
-    for p in getattr(g,'geoms',[g]):
+    flat=lambda q:[y for x in q.geoms for y in flat(x)] if hasattr(q,'geoms') else [q]
+    for p in flat(g):
         if p.geom_type!='Polygon' or p.area<mina:continue
         for r in [p.exterior,*p.interiors]:o.append('M'+'L'.join(f'{mx(x):.{d}f} {my(y):.{d}f}' for x,y in r.coords)+'Z')
     return ''.join(o)

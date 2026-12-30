@@ -1,12 +1,12 @@
 TITLE='The island behind a lake'
-KEY='hide island soviet army anthrax aral fourth largest lonely rebirth germs plague smallpox 1988 hundred tons perfect water cotton smaller bigger 2001 mouse in out 2002 american destroyed faster secret lake'
+KEY='hide island soviet army anthrax aral fourth largest lonely rebirth germs plague smallpox 1988 hundred tons perfect water cotton smaller bigger 2001 mouse 2002 american destroyed faster secret lake'
 import numpy as np
 from shapely.geometry import shape,Polygon,box as Bx
 from shapely.ops import unary_union
 from shapely import make_valid,affinity
 from rasterio import features as rf
 from rasterio.transform import from_origin
-BOX=(35,30,90,60);C10=[f for f in feats('ne_10m_admin_0_countries_ukr') if f['geometry'] and shape(f['geometry']).intersects(Bx(*BOX))]
+BOX=(20,10,120,75);C10=[f for f in feats('ne_10m_admin_0_countries_ukr') if f['geometry'] and shape(f['geometry']).intersects(Bx(*BOX))]
 G={f['properties']['ADMIN']:make_valid(shape(f['geometry'])) for f in C10}
 land=lambda n:geo(G[n],.02,.01,BOX)
 oth=''.join(land(n) for n in G if n not in('Kazakhstan','Uzbekistan'))
@@ -21,7 +21,7 @@ def sea(th):
 S=[H.difference(isl),sea(2),sea(15),sea(30),sea(45)]
 riv=lambda *n:''.join('M'+'L'.join(f'{mx(x):.2f} {my(y):.2f}' for x,y in l.coords) for f in feats('ne_10m_rivers_lake_centerlines') if f['geometry'] and f['properties'].get('name') in n for g in [shape(f['geometry'])] for l in getattr(g,'geoms',[g]))
 casp=''.join(geo(make_valid(shape(f['geometry'])),.03) for f in feats('ne_10m_lakes') if f['geometry'] and 'Caspian' in str(f['properties'].get('name')))
-RV=riv('Amu Darya','Syr Darya','Amudarya','Syrdarya','Amu','Syr','Naryn','Vakhsh','Pyandzh','Panj');assert len(RV)>200
+RV=riv('Amu  Darya','Syr  Darya','Amudarya','Syrdarya','Amu','Syr','Naryn','Vakhsh','Pyandzh','Panj','Syr Darya (Syrdarya)','Amu Darya (Amudarya)');assert len(RV)>200
 k,u=land('Kazakhstan'),land('Uzbekistan')
 LAYERS=shade(oth+k+u)+layer(oth,'#f7efda')+layer(k,'#ecd59b')+layer(u,'#e3b97b')+(layer(casp,'#2f7f86') if casp else '')+f'<path d="{RV}" fill="none" stroke="#2f7f86" stroke-width="8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'+layer(geo(H.union(isl),.01),'#fbf0cf','#c9a563',3,'floor')+''.join(layer(geo(s,.004),'#2f7f86','#1f5f66',3,f'sea{i}') for i,s in enumerate(S))+layer(geo(isl,.004),'#d3321d','#7d1d10',3,'isl')
 officer='<path d="M96 104C92 78 210 78 206 104Z" fill="#23211d"/><path d="M78 72C96 36 206 36 224 72L206 96H96Z" fill="#5d6843"/><path d="M96 88H206V102H96Z" fill="#d3321d"/><circle cx="151" cy="94" r="10" fill="#eaa92b"/>'
@@ -37,7 +37,7 @@ SYM=sym()+man('off','#5d6843','#434c2f','#505a39','#6b4423','#23211d',officer,'#
 wave=lambda y,c:f'<path d="M-200 {y}'+''.join('q50 -40 100 0t100 0' for _ in range(8))+f'V1920H-200Z" fill="{c}"/>'
 def seaset(i):return bg('<circle cx="800" cy="540" r="180" fill="#fbf0cf"/><circle cx="800" cy="540" r="180" fill="url(#dots)" opacity=".35"/><path d="M0 900H1080V1920H0Z" fill="#3c979c"/>')+cut(f'islet{i}','islet',60,890,900,420)+cut(f'drum{i}','drum',300,700,300,400)+cut(f'off{i}','off',600,560,270,576)
 BODY=(scene('hk','0',"a('s2')+.15",'#c9d8a4',seaset(1)+f'<div id="wv1">{bg(wave(1230,"#2f7f86")+wave(1420,"#26696f"))}</div>',2)
-+head('h1','0',"w('s1','soviet')-.15",[('Best hiding','' ),('place ever','r')],180)+head('h1b',"w('s1','anthrax')-.1","a('s2')+.1",[('Anthrax!','r')],220)
++head('h1','0',"w('s1','soviet')-.15",[('Hide it here','')],180)+head('h1b',"w('s1','anthrax')-.1","a('s2')+.1",[('Anthrax!','r')],220)
 +world("a('s2')-.35","a('s7')+.3",LAYERS,dict(pse=('ARAL SEA','#1b2730'),pis=('ISLAND','#d3321d'),pye=('1960','#fbf5e6'),pye2=('2001','#d3321d')),'#6fb0b3',2,''.join(cut(f'ct{i}','cotton',0,0,120,144) for i in range(9)))
 +head('h2',"w('s2','fourth')-.1","w('s2','middle')-.1",[('4th largest','')],200)
 +scene('lab',"a('s3')-.2","a('s4')+.3",'#6a5f86',bg('<g fill="#5d5378">'+''.join(f'<rect x="{x}" width="60" height="1920"/>' for x in range(0,1080,120))+'</g><path d="M0 1070H1080V1130H0Z" fill="#7b5230"/><path d="M0 1130H1080V1920H0Z" fill="#53304a"/>')+''.join(cut(f'jr{i}','jar',x,760,230,318)+cut(f'gm{i}','germ',x+45,925,140,140) for i,x in enumerate((110,385,660))),6)
@@ -46,7 +46,7 @@ BODY=(scene('hk','0',"a('s2')+.15",'#c9d8a4',seaset(1)+f'<div id="wv1">{bg(wave(
 +head('h4',"w('s4','1988')-.1","w('s4','hundred')-.35",[('1988','')],230)+head('h4b',"w('s4','hundred')-.1","w('s4','wall')-.1",[('100+ tons','r')],210)+head('h4c',"w('s4','water')-.1","a('s5')+.05",[('Water wall','')],210)
 +head('h5',"w('s5','bigger')-.1","a('s6')+.05",[('Uh-oh','r')],220)
 +scene('wk',"w('s6','now')-.2","a('s7')+.3",'#f0c26a',bg('<circle cx="250" cy="560" r="150" fill="#e9783c"/><path d="M0 1060C260 1010 520 1090 760 1040S1000 1030 1080 1040V1920H0Z" fill="#e7cf9a"/><path d="M0 1290C260 1250 520 1320 1080 1280V1920H0Z" fill="#cda763"/><g stroke="#b08a48" stroke-width="6" fill="none"><path d="M80 1380L240 1350 340 1410 520 1370M340 1410L370 1530M700 1400L860 1440 1010 1400"/></g>')+cut('dk','drum',600,730,270,360)+cut('dk2','drum',420,800,220,293)+cut('ms1','mouse',150,985,280,160),7)
-+head('h6',"w('s6','in')-.1","w('s6','and')-.05",[('Come in!','')],210)+head('h6b',"w('s6','out')-.1","a('s7')+.1",[('Oh no','r')],230)
++head('h6',"w('s6','in',1)-.1","w('s6','and',1)-.05",[('Come in!','')],210)+head('h6b',"w('s6','out')-.1","a('s7')+.1",[('Oh no','r')],230)
 +scene('us',"a('s7')-.2","a('s8')+.3",'#3b6f8f',bg('<path d="M0 1010C260 970 700 1040 1080 990V1920H0Z" fill="#e7cf9a"/><path d="M0 1240C260 1200 520 1270 1080 1230V1920H0Z" fill="#cda763"/>')+''.join(cut(f'de{i}','drum',x,730,210,280)+f'<svg id="x{i}" width="230" height="230" style="position:absolute;left:{x-10}px;top:760px"><path d="M20 20L210 210M210 20L20 210" stroke="#d3321d" stroke-width="34" stroke-linecap="round" fill="none"/></svg>' for i,x in enumerate((420,640,840)))+''.join(cut(f'hz{i}','haz',x,y,280,597) for i,(x,y) in enumerate(((60,760),(-60,900)))),8)
 +head('h7',"w('s7','2002')-.1","w('s7','destroyed')-.1",[('2002','')],230)+head('h7b',"w('s7','destroyed')-.05","w('s7','people')-.15",[('Destroyed','r')],210)+head('h7c',"w('s7','people')-.1","a('s8')+.05",[('People 1','' ),('Sea 0','r')],190)
 +scene('en',"a('s8')-.2","DUR",'#f0c26a',bg('<circle cx="800" cy="540" r="180" fill="#fbf0cf"/><circle cx="800" cy="540" r="180" fill="url(#dots)" opacity=".35"/><path d="M0 900C300 860 700 920 1080 890V1920H0Z" fill="#e7cf9a"/><path d="M0 1260C300 1220 700 1290 1080 1240V1920H0Z" fill="#cda763"/>')+cut('islet2','islet',60,890,900,420)+cut('drum2','drum',300,700,300,400)+cut('off2','off',600,560,270,576)+cut('ms2','mouse',330,575,240,137)+cut('fsh','ship',90,1190,330,157),9)
@@ -56,7 +56,7 @@ FX=[fx('stamp',.02,.4),fx('river',.05,.25,a('s2')),fx('gulls',.3,.15,2.2),fx('st
  fx('whoosh',a('s3')-.2,.35),fx('bell',w('s3','rebirth'),.3),fx('clank',w('s3','anthrax',0),.4),fx('clank',w('s3','plague'),.4),fx('clank',w('s3','smallpox'),.4),fx('hiss',w('s3','they'),.12,a('s4')),
  fx('whoosh',a('s4')-.2,.35),fx('stamp',w('s4','1988'),.4),*[fx('clank',w('s4','buried')+i*.14,.22) for i in range(8)],fx('stamp',w('s4','hundred'),.5),fx('river',w('s4','wall'),.35,a('s5')),fx('stamp',w('s4','water'),.45),
  fx('whoosh',a('s5')-.25,.3),*[fx('ping2',w('s5','cotton')+i*.09,.14) for i in range(6)],fx('fall',w('s5','sea'),.3),fx('rise',w('s5','island'),.25),fx('stamp',w('s5','bigger'),.45),
- fx('ping',w('s6','2001'),.4),fx('boom',w('s6','touched'),.4),fx('whoosh',w('s6','now')-.2,.3),fx('stamp',w('s6','in'),.3),fx('stamp',w('s6','out'),.45),fx('wind',w('s6','now'),.25,a('s7')),
+ fx('ping',w('s6','2001'),.4),fx('boom',w('s6','touched'),.4),fx('whoosh',w('s6','now')-.2,.3),fx('stamp',w('s6','in',1),.3),fx('stamp',w('s6','out'),.45),fx('wind',w('s6','now'),.25,a('s7')),
  fx('whoosh',a('s7')-.2,.35),fx('stamp',w('s7','2002'),.4),fx('engine',w('s7','american'),.2,w('s7','destroyed')),*[fx('stamp',w('s7','destroyed')+i*.16,.45) for i in range(3)],fx('bell',w('s7','faster'),.3),
  fx('whoosh',a('s8')-.2,.35),fx('wind',a('s8'),.2,DUR),fx('stamp',w('s8','don'),.45),fx('boom',w('s8','behind'),.35)]
 MUSIC=[[.02,'wonder',2],[a('s2'),'travel',2],[a('s3'),'dark',2],[a('s4'),'tense',2],[a('s5'),'sad',2],[a('s6'),'tense',3],[a('s7'),'hope',3],[a('s8'),'warm',2]]

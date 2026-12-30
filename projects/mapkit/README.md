@@ -23,6 +23,16 @@ The Iceland, Indonesia, Chile and Mongolia films had too little map: only 16-26 
 - Photos and clips stay (25-35 per film), but as inserts of 2-4 seconds between map scenes or as frames on top of the map. Use flat illustrations only for what a map cannot show.
 - Length may go beyond 7-8 minutes when the story needs it. Do not cut map scenes to save time.
 
+## Look of the long films (owner's request, 2026-12-30)
+
+The reference for the map is `projects/far-east-map-video` (the first film): the owner wants long films to be of high quality and to look more like a cartoon.
+
+- A real round globe with a glowing edge and warm sand-coloured relief on dark teal sea. Start and end chapters on it; no flat, dark green map as the main look.
+- The country of the film is cut out in a bright outline while the rest goes dark. Lines, rivers, routes, dots and bars draw themselves on the terrain, with large clean numbers beside them.
+- Explain what a map cannot show with drawn animated scenes in the same palette (like the house on permafrost), and put small drawn characters and objects on the map.
+- Photos and clips are short inserts, never the main look.
+- Before the full render, compare a contact sheet with the Far East film.
+
 ## Big words and numbers
 
 `projects/darien-map-video/web/illus.js` has `slam` (words that hit the screen one after another) and `odo` (rolling digits); its `scenes.js` wraps them as `SL(...)` and `N_(...)` in the `texts` list. The voice sometimes joins a year to the word before it ("in1976"), so check every cue before rendering.

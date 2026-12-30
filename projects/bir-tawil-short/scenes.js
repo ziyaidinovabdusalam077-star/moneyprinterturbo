@@ -6,7 +6,7 @@ tl.to('#m1',{x:60,duration:.4,ease:'back.out(1.5)'},w('s1','fight')-.05).to('#m2
 tl.to('#plot1',{rotation:3,duration:.1,yoyo:true,repeat:9},w('s1','fight'));
 hop('#plot1',w('s1','this')+.05,40);tl.to('#h1 .slab',{y:-420,rotation:-12,duration:.18,ease:'power3.in'},w('s1','nobody')-.3);slam('#h1b',w('s1','nobody'));
 tl.to('#m1',{x:-420,rotation:-10,duration:.5,ease:'power3.in'},w('s1','nobody')).to('#m2',{x:460,rotation:10,duration:.5,ease:'power3.in'},w('s1','nobody')+.06);
-off('#hk_',A.s2-.3,{y:-1920});
+off('#hk_',A.s2-.3,{y:-2100});
 // 2-5: the map
 KEYS=[[A.s2-.35,33,24,14,0],[w('s2','tawil')+.3,33.75,21.75,330,0],[w('s2','no')+.4,33.75,21.8,360,0],[A.s3-.1,33.75,21.9,330,0],[w('s3','ruler')+.1,34.3,22.05,150,0],[A.s4,34.3,22.05,156,0],[w('s4','with'),34.4,22.2,185,0],[A.s5,34.6,22.3,175,0],[w('s5','sudan',0),34.4,22.2,130,0],[w('s5','triangle')+.1,35.2,22.45,215,0],[w('s5','and',0)+.3,35.6,22.6,260,0],[A.s6+.3,35.7,22.6,270,0]];
 pin('#peg',32.6,23.3,-90,-40,w('s5','egypt'),w('s5','triangle')-.3);pin('#psu',33.2,21.0,-90,-40,w('s5','sudan'),w('s5','triangle')-.3,3);
