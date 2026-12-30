@@ -10,7 +10,7 @@ You can drive from Alaska to Panama, about 12,000 kilometres. Then the road stop
 
 Full story: [link to the Darién video]
 
-Drawings and animation are illustrations. Routes are simplified. Map: Natural Earth. AI voice.
+Drawings and animation are illustrations. Routes are simplified. The red area shows South America as a whole in the 1970s, not each country. Map: Natural Earth. AI voice.
 
 #shorts #geography #panama #darien #maps
 
