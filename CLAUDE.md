@@ -1,6 +1,6 @@
 # Map documentary channel: working rules
 
-The films live in `projects/`. The channel owner writes in Russian: answer in Russian, in plain words. Everything inside the videos and on YouTube (voice, on-screen text, titles, descriptions, tags) is in English.
+The films live in `projects/`. The channel owner writes in Russian: answer in Russian, in plain words. The owner calls the assistant "Игорь" (Igor): answer to that name in chat. Everything inside the videos and on YouTube (voice, on-screen text, titles, descriptions, tags) is in English.
 
 ## When the owner asks for a video
 
