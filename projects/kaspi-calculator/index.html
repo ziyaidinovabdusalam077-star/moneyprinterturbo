@@ -67,7 +67,7 @@ footer{margin-top:36px;padding-top:28px;padding-bottom:48px}footer p,footer li{m
   </fieldset>
   <fieldset><legend>Налог</legend>
     <label class="wide">Режим и город<select id="tax"></select></label>
-    <label>Ставка, %<input id="rate" type="number" min="0" max="100" step="any" inputmode="decimal" value="4"></label>
+    <label>Ставка, %<input id="rate" type="number" min="0" max="100" step="any" inputmode="decimal" value="3"></label>
   </fieldset>
   <fieldset><legend>За месяц</legend>
     <label>Продаж, штук<input id="units" type="number" min="0" inputmode="numeric" value="50"></label>
@@ -92,7 +92,7 @@ footer{margin-top:36px;padding-top:28px;padding-bottom:48px}footer p,footer li{m
   <h2>Как считается</h2>
   <ul>
     <li>Упрощёнка: налог берётся со всей цены продажи. Закупка и комиссия его не уменьшают. ОУР: 10% с прибыли, без учёта НДС с ваших продаж.</li>
-    <li>Ставки для Алматы, Астаны и Шымкента приняты на 2026 год. На 2027 год проверьте их: если решение маслихата было только на 2026 год, ставка вернётся к 4%.</li>
+    <li>По умолчанию стоит Алматы, 3%. Ставки для Алматы, Астаны и Шымкента, по данным СМИ, действуют и в 2027 году. В других городах сверьте ставку в налоговой: сниженная могла быть только на 2026 год.</li>
     <li>Доставка: тарифы Kaspi с 1 января 2026 года плюс НДС 16%. До 31 января 2027 года Express для заказов дешевле 5 000 ₸ бесплатный по акции. Здесь это не учтено, можно выбрать «Своя цена» и поставить 0.</li>
     <li>В постоянные расходы внесите аренду, зарплату, сервисы и взносы ИП за себя.</li>
     <li>Комиссия внутри категории может отличаться. Сверьте её по выданному заказу в кабинете и поправьте процент.</li>
@@ -160,6 +160,7 @@ const tenge = n => (Math.round(n) || 0).toLocaleString('ru-RU').replace('-', '�
 const percent = n => n.toLocaleString('ru-RU', {maximumFractionDigits: 1}).replace('-', '−') + '%';
 $('cat').innerHTML = CATS.map((c, i) => `<option value="${i}">${c[0]}</option>`).join('');
 $('tax').innerHTML = TAXES.map((t, i) => `<option value="${i}">${t[0]}: ${t[1]}%</option>`).join('');
+$('tax').value = 1; // по умолчанию Алматы, ставка в поле «Ставка» выше
 
 function read() {
   const s = {};
