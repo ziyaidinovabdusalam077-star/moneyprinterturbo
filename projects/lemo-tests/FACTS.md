@@ -57,3 +57,13 @@
 - The five steps are how this film was made (script, sources, voice with word times, scenes in code, fixes). It uses our own canvas kit, not HyperFrames; the description says so. The word times on screen are the real ones from `timing.json`. The code on screen, the notes and the save bar are simplified drawings.
 - HyperFrames: Apache 2.0, works with Claude Code, Codex and others, needs Node.js 22.19+ and FFmpeg: https://github.com/heygen-com/hyperframes (README opened 31 December 2026). `npx skills add heygen-com/hyperframes --list` found the 10 skills. The prompt in the description was NOT run from start to end.
 - Cats: the owner's reaction can teach a cat to knock things over: https://www.catster.com/cat-behavior/why-do-cats-push-things-off-tables ; it can stimulate play or hunting: https://www.rover.com/blog/why-do-cats-knock-things-over (search results). "Cats plan it every Monday" is a joke: the example of a fact without a link.
+
+**plugin** (lesson 2, Claude Code plugins)
+- Both commands and the uninstall were really run on 31 December 2026 (Claude Code 2.1.358, empty config folder): marketplace "lemolab" added, plugin installed, removed. Same steps in the docs: https://code.claude.com/docs/en/plugins/install . The film itself ("Make a film about a potato") was NOT made with the plugin.
+- A new session is needed after a shell install; "can execute arbitrary code on your machine with your user privileges", advice to read hooks/hooks.json, .mcp.json and bin/: https://code.claude.com/docs/en/plugins/security
+- lemo-opuscar: author Lemomo, 1 skill, no hooks.json, .mcp.json or bin/ in the repository (it does have a set-up script that the skill runs). License in plugin.json: MIT and CC BY-NC 4.0. Neon Tubes and Blueprint are among its 99 styles.
+- The nine looks are our drawings; "shop" = marketplace. The real terminal text is a little longer.
+
+**repo** (lesson 3, a GitHub project without a programmer)
+- No license: default copyright applies, others may not reproduce or share: https://choosealicense.com/no-permission/ ; GitHub's terms still allow viewing and forking (seen through search).
+- "Code > Download ZIP" is from general knowledge of GitHub, not checked that day. The project "cactus-texter", its page, answers and errors are invented. The prompts in the description were not run as a set.
