@@ -3,7 +3,7 @@
 <style>html,body{margin:0;background:#000;overflow:hidden}#a,#b{position:absolute;left:0;top:0}</style>
 <div id=a></div><canvas id=b width=1920 height=1080></canvas>
 <script type=module>
-const f=new URLSearchParams(location.search).get('film');if(['pier','flam','zoo'].includes(f)){const b=document.getElementById('b');b.width=1080;b.height=1920}
+const f=new URLSearchParams(location.search).get('film');if(['pier','flam','zoo','qr'].includes(f)){const b=document.getElementById('b');b.width=1080;b.height=1920}
 const F=[['BSD','BigShoulders'],['ARC','Archivo'],['XSans','Archivo'],['Jost','Jost'],['Quicksand','Quicksand'],['Josefin','JosefinSans'],['Inter','Inter'],['JBM','JetBrainsMono'],['Nunito','Nunito']];
 for(const [n,s] of F){const q=new FontFace(n,`url(fonts/${s}.ttf)`,{weight:'100 1000'});await q.load();document.fonts.add(q);}
 const T=await (await fetch(f+'/timing.json')).json();

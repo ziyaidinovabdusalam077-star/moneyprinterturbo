@@ -39,3 +39,10 @@
 - "Me at the zoo": 23 April 2005, 19 s, two elephants, San Diego Zoo, more than 450 million views (as of December 2026), pinned San Diego Zoo comment with 4.8 million likes (as of 1 November 2026), acquired by the Victoria and Albert Museum in London in February 2026: https://en.wikipedia.org/wiki/Me_at_the_zoo (one source; recheck the counts on the day of upload)
 - "It should be dead in three seconds" and "people come to say: I was here" are opinions. The retention graph is a joke and says "my guess". The short comments and the grid of coloured uploads are invented examples; only the zoo's comment is a quote.
 - No footage, screenshots or likeness: the scene is redrawn and the visitor is seen from behind.
+
+**qr** (Short "He ate the QR code")
+- The code on screen is real: version 2, level H, 44 codewords in one block, 16 of them message (with length and end marks) and 28 backup; up to 14 wrong codewords can be repaired. Clawd eats codewords 0-13 (31.8% of the data) and the small alignment square. `qr/check.py`: the bitten code is read by ZXing and two OpenCV readers; with 16 codewords gone, or with one corner square gone, none of them reads it. Frames of the finished film were read the same way. Not tested with a real phone. Some scanners may still manage with one corner missing.
+- "Almost a third" is about data, not area, and only for level H (Denso: L 7, M 15, Q 25, H 30% of codewords): https://www.keyence.com/ss/products/auto_id/codereader/basic_2d/qr.jsp , https://maketecheasier.com/how-qr-codes-survive-damage/
+- 1994, Denso, labels for car parts: https://en.wikipedia.org/wiki/QR_code . Resistant to dirt and damage because manufacturing sites are "vulnerable to oil or other dirt": https://www.denso-wave.com/en/technology/vol1.html (these pages were seen through search results, not opened).
+- The sum 3 + 5 + 2 = 10 shows the idea only; the real method is Reed-Solomon. The chat, the menu and the stains are invented.
+- Clawd is Anthropic's character, redrawn from the terminal logo at the owner's request.
