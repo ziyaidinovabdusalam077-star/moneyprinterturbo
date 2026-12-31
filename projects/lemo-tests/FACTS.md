@@ -46,3 +46,9 @@
 - 1994, Denso, labels for car parts: https://en.wikipedia.org/wiki/QR_code . Resistant to dirt and damage because manufacturing sites are "vulnerable to oil or other dirt": https://www.denso-wave.com/en/technology/vol1.html (these pages were seen through search results, not opened).
 - The sum 3 + 5 + 2 = 10 shows the idea only; the real method is Reed-Solomon. The chat, the menu and the stains are invented.
 - Clawd is Anthropic's character, redrawn from the terminal logo at the owner's request.
+
+**qrmake** (Short "How a QR code is made")
+- The code is real: "SEND PIZZA", version 1 (21 x 21), level Q, byte mode, 26 codewords, half of them backup. `qrmake/check.py` compares our raw bits with the segno library for all 8 masks and reads all 8 codes with ZXing and OpenCV. Finished frames were read by ZXing. Not tested with a real phone.
+- Order of steps, zigzag path, 8 masks, lowest penalty wins: https://www.thonky.com/qr-code-tutorial/introduction , https://www.thonky.com/qr-code-tutorial/data-masking , https://www.nayuki.io/page/creating-a-qr-code-step-by-step (seen through search results).
+- Mess scores on screen are our count by the four penalty rules. Programs count them a little differently: the `qrcode` library also picks pattern 4, segno picks 5, Nayuki picks 0. All of them scan.
+- Simplified: the grey cells are the mode, length and end marks; the format cells next to the corners (level and pattern number) are not explained; "eight ones and zeros per letter" is byte mode (capital letters can also be packed tighter); the scanner undoes the flip, so "1 = black" holds before flipping.
