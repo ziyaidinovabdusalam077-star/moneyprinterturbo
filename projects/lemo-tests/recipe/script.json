@@ -1,0 +1,10 @@
+{"voice":"en-US-AndrewMultilingualNeural","segments":[
+{"id": "r1", "text": "I made this video without a camera, and without an editing app. Here's the recipe.", "gap": 0.3},
+{"id": "r2", "text": "One. Don't ask for a video. Ask for a script, and five first lines. Pick the best.", "gap": 0.3},
+{"id": "r3", "text": "Two. Ask for a link to every fact. No link? It's gone.", "gap": 0.45},
+{"id": "r4", "text": "Three. Turn it into a voice, and save the time of every word.", "gap": 0.3},
+{"id": "r5", "text": "Four. Ask for code that draws the scene. So when the voice says glass...", "gap": 1.15},
+{"id": "r6", "text": "Five. Watch it, and complain. The cat's too small.", "gap": 0.75},
+{"id": "r7", "text": "Too big.", "gap": 0.75},
+{"id": "r8", "text": "Then save the file. Done.", "gap": 0.35},
+{"id": "r9", "text": "The full prompt is in the description. And if anyone asks which camera you used, just say,", "gap": 0.12}]}

@@ -75,3 +75,12 @@ Topics without maps: how something digital works, or a viral video taken apart. 
 - Once per film something breaks out of the window (a neck, a trunk) and the camera follows it.
 - The hook is a contradiction in the first sentence. Exact loop: the cursor clicks replay and the picture is frame 0 again, the last sentence runs into the first, the music has a whole number of bars.
 - Never show other people's footage or faces: redraw the scene.
+
+### How-to series (from 31 December 2026)
+
+The owner wants these Shorts to teach: making videos with AI, services, GitHub repositories, plugins, connectors. The viewer must be able to repeat it.
+
+- One skill per Short, numbered steps, one tab per step. Show the real command or prompt; the full text to copy goes into the description with everything the viewer needs to install.
+- Check commands in the official docs on the day. Say which plan or programs are needed.
+- One funny running example carries the lesson (the cat and the glass in `projects/lemo-tests/recipe/`).
+- Hero: Clawd, the Claude Code mascot; the pink clapperboard is a guest. Credit line in the description: fan-made, not affiliated.
