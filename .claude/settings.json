@@ -5,9 +5,16 @@
         "source": "github",
         "repo": "lemomo-ai/lemo-opuscar"
       }
+    },
+    "claude-video-vision": {
+      "source": {
+        "source": "github",
+        "repo": "jordanrendric/claude-video-vision"
+      }
     }
   },
   "enabledPlugins": {
-    "lemo-opuscar@lemolab": true
+    "lemo-opuscar@lemolab": true,
+    "claude-video-vision@claude-video-vision": true
   }
 }
