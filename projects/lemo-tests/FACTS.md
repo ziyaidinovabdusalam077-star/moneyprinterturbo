@@ -71,3 +71,7 @@
 **connect** (lesson 4, connectors)
 - Read on 1 January 2027: https://claude.com/docs/connectors/google/drive , https://claude.com/docs/connectors/overview , https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities . Path Customize > Connectors; Drive on every plan (Team/Enterprise: an Owner adds it first); "Claude can reach only the files that account can open"; searching and reading need no approval by default, change-making tools "start at Needs approval"; Disconnect signs Claude out of Google; Claude may be unable to move or trash files it did not create.
 - The windows are simplified drawings with our own icons; names and button texts can differ on phones. The steps were not clicked through by us. The receipts, 104 pizzas (two a week for 52 weeks) and the family are invented.
+
+**three** (lesson 5, skill / connector / plugin)
+- "Plugins are installable packages; one plugin can hold skills, MCP connectors, commands and agents; a skill or a connector can be added on its own": https://claude.com/docs/extend/overview (seen through search, 1 January 2027). A skill is a folder with a SKILL.md of instructions that Claude loads when it is relevant: same search.
+- The kitchen is our comparison. Grandma's soup and "2 g salt" are invented.
