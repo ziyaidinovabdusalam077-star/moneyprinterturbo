@@ -1,0 +1,14 @@
+{
+  // Сервер проверки эссе на Cloudflare Workers. Ключ ИИ хранится там как секрет ANTHROPIC_API_KEY, в файлы его не писать.
+  "name": "essay-check",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "ALLOWED_ORIGIN": "https://ziyaidinovabdusalam077-star.github.io",
+    "PER_PERSON": "3", // проверок в день с одного адреса
+    "PER_DAY": "50"    // проверок в день всего: защита от лишних расходов
+  },
+  "durable_objects": {"bindings": [{"name": "QUOTA", "class_name": "Quota"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["Quota"]}]
+}

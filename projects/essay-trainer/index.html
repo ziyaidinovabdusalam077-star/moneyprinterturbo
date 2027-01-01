@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Разбор эссе</title>
-<meta name="claude:search" content="Prototype essay trainer for IELTS Writing Task 2, in Russian and Kazakh. The student picks a topic, writes an essay against a 40-minute timer, gets simple automatic checks, sees a sample marked-up essay with estimated band scores, and compares a free plan with a planned subscription. Blue header, white exam paper, red pen marks.">
+<meta name="claude:search" content="Prototype essay trainer for IELTS Writing Task 2, in Russian and Kazakh. The student picks a topic, writes an essay against a 40-minute timer, gets simple automatic checks, asks Claude for a full review with estimated band scores and marked-up mistakes, sees a sample review, and compares a free plan with a planned subscription. Blue header, white exam paper, red pen marks.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Literata:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10152b);--ink:light-dark(#151a33,#eceefb);--soft:light-dark(#565d7c,#a9b0d2);--line:light-dark(#cfd4e8,#343c63);--blue:light-dark(#2340c4,#2a45bd);--link:light-dark(#2340c4,#a5b5ff);--red:light-dark(#c8102e,#ff8091);--mark:light-dark(#ffe3e6,#4a1f33);--tint:light-dark(#edf0ff,#1a2146)}
@@ -40,7 +40,8 @@ textarea{display:block;width:100%;min-height:330px;border:0;outline:0;background
 .acts{display:flex;gap:10px;flex-wrap:wrap}
 .main{background:var(--blue);border-color:var(--blue);color:#fff}
 #own{border-top:3px solid var(--link);padding-top:16px;display:grid;gap:10px}#own[hidden]{display:none}
-#own li{margin-top:6px}#own ul{padding-left:20px}
+#review{display:grid;gap:26px;margin-top:12px}#review:empty,#aiState:empty{display:none}#aiState{font-weight:600}
+#own li{margin-top:6px}#own ul,#review ol.todo{padding-left:20px}
 .note{color:var(--soft);font-size:15px;max-width:75ch}
 .res{display:grid;gap:26px}
 .score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 44px;align-items:center}
@@ -53,10 +54,10 @@ textarea{display:block;width:100%;min-height:330px;border:0;outline:0;background
 .essay{font:17px/1.85 Literata,Georgia,serif;display:grid;gap:14px;margin-top:14px}
 mark{background:var(--mark);color:inherit;border-bottom:2px solid var(--red);padding:1px 2px}
 mark a{color:var(--red);font:700 13px 'Golos Text',sans-serif;text-decoration:none;padding:4px 3px;vertical-align:super;line-height:1}
-#fixes{padding:0;list-style:none;margin-top:14px}
-#fixes li{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:28px minmax(0,1fr);scroll-margin-top:20px}
-#fixes li>b{color:var(--red)}#fixes li:target{background:var(--mark)}
-#fixes s{color:var(--soft)}#fixes span{font-family:Literata,Georgia,serif}#fixes p{font-size:15px;color:var(--soft)}
+.fixes{padding:0;list-style:none;margin-top:14px}
+.fixes li{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:28px minmax(0,1fr);scroll-margin-top:20px}
+.fixes li>b{color:var(--red)}.fixes li:target{background:var(--mark)}
+.fixes s{color:var(--soft)}.fixes span{font-family:Literata,Georgia,serif}.fixes p{font-size:15px;color:var(--soft)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px 48px}
 .pair p{font:17px/1.75 Literata,Georgia,serif;margin-top:8px}
 .next{background:var(--tint)}
@@ -90,17 +91,19 @@ mark a{color:var(--red);font:700 13px 'Golos Text',sans-serif;text-decoration:no
   <div class="acts"><button class="main" id="check" type="button" data-kk="Эссені тексеру">Проверить эссе</button><button id="clear" type="button" data-kk="Қайта бастау">Начать заново</button></div>
   <div id="own" hidden aria-live="polite">
     <h2 data-kk="Сіздің мәтініңіз">Ваш текст</h2><ul id="ownList"></ul>
-    <p class="note" data-kk="Бұл нұсқада тек қарапайым тексеру бар. Балл мен қателерді талдау толық нұсқада болады. Оның қандай болатынын төмендегі мысалдан көріңіз.">В пробной версии есть только простая проверка. Балл и разбор ошибок появятся в полной версии. Как это будет выглядеть, показано ниже на примере чужого эссе.</p>
+    <p id="aiState" role="status"></p>
+    <div id="review"></div>
+    <p class="note" id="noAi" data-kk="Бұл нұсқада тек қарапайым тексеру бар. Балл мен қателерді талдау толық нұсқада болады. Оның қандай болатынын төмендегі мысалдан көріңіз.">В пробной версии есть только простая проверка. Балл и разбор ошибок появятся в полной версии. Как это будет выглядеть, показано ниже на примере чужого эссе.</p>
   </div>
 </div></section>
 
 <section class="band" id="sample"><div class="in res">
-  <div><h2 data-kk="Талдау осындай болады">Так будет выглядеть разбор</h2>
+  <div><h2 data-kk="Талдау үлгісі">Пример разбора</h2>
   <p class="note" style="margin-top:8px" data-kk="Бұл алдын ала дайындалған мысал, сіздің эссеңіздің бағасы емес. Балл шамамен берілген, оны емтихан алушы қоймаған.">Это заранее подготовленный пример, а не оценка вашего эссе. Балл примерный, его ставил не экзаменатор.</p></div>
   <div class="score"><div><div class="big">5.5</div><span data-kk="Шамамен балл, 9-дан">Примерный балл из 9</span></div><div class="crit" id="crit"></div></div>
   <div class="cols">
     <div><h3 data-kk="Белгіленген эссе">Эссе с пометками</h3><div class="essay" id="marked" lang="en"></div></div>
-    <div><h3 data-kk="Нені түзету керек">Что исправить</h3><ol id="fixes"></ol></div>
+    <div><h3 data-kk="Нені түзету керек">Что исправить</h3><ol class="fixes" id="fixes"></ol></div>
   </div>
   <div><h3 data-kk="Бір абзацты қалай жақсартуға болады">Как улучшить один абзац</h3>
   <div class="pair" style="margin-top:12px">
@@ -119,7 +122,7 @@ mark a{color:var(--red);font:700 13px 'Golos Text',sans-serif;text-decoration:no
       <button id="buy" type="button" data-kk="Жазылымды рәсімдеу">Оформить подписку</button>
       <p id="buyNote" role="status" hidden data-kk="Төлем әлі қосылмаған, ақша алынған жоқ. Жазылым толық нұсқамен бірге ашылады.">Оплата ещё не подключена, деньги не списаны. Подписка откроется вместе с полной версией.</p></div>
   </div>
-  <p class="note" data-kk="Толық талдау мен жазылым әзірленіп жатыр. Бағасы алдын ала көрсетілген, өзгеруі мүмкін.">Полный разбор и подписка ещё в разработке. Цена предварительная и может измениться.</p>
+  <p class="note" data-kk="Жазылым әзірленіп жатыр. Бағасы алдын ала көрсетілген, өзгеруі мүмкін.">Подписка ещё в разработке. Цена предварительная и может измениться.</p>
 </div></section>
 
 <footer class="band next"><div class="in">
@@ -129,11 +132,14 @@ mark a{color:var(--red);font:700 13px 'Golos Text',sans-serif;text-decoration:no
     <li data-kk="Кіріспедегі пікіріңізді қорытындыда өзгертпеңіз.">Не меняйте в заключении мнение, которое высказали во вступлении.</li>
     <li data-kk="Соңғы 5 минутта етістіктердің жалғауын, a, an, the артикльдерін және көпше түрді тексеріңіз.">Последние 5 минут проверяйте окончания глаголов, артикли a, an, the и множественное число.</li>
   </ol>
-  <p class="note" style="margin-top:18px" data-kk="Бұл тәуелсіз жоба, ол IELTS ұйымдастырушыларымен байланысты емес. Мәтініңіз тек осы браузерде сақталады.">Это независимый проект, он не связан с организаторами IELTS. Ваш текст хранится только в этом браузере.</p>
+  <p class="note" style="margin-top:18px" data-kk="Бұл тәуелсіз жоба, ол IELTS ұйымдастырушыларымен байланысты емес. Мәтініңіз осы браузерде сақталады. Толық талдау кезінде ол Claude жасанды интеллектіне жіберіледі.">Это независимый проект, он не связан с организаторами IELTS. Ваш текст хранится в этом браузере. При полном разборе он отправляется ИИ Claude.</p>
 </div></footer>
 
-<script>
+<script type="module">
+import {CRITERIA, MIN_WORDS, MAX_CHARS, buildPrompt, cleanReview, countWords, overall} from './prompt.js';
 {
+// Адрес сервера проверки (папка server). Пока пусто, открытый сайт делает только простую проверку.
+const SERVER = '';
 const $ = id => document.getElementById(id);
 // Темы: [название, по-казахски, задание, тип]. Новые добавляйте в конец: номер темы хранится в браузере ученика.
 const TYPES = {a:['Согласны или нет','Келісесіз бе'],d:['Два мнения','Екі көзқарас'],p:['Плюсы и минусы','Артықшылығы мен кемшілігі'],c:['Причины, проблемы, решения','Себептер, мәселелер, шешімдер']};
@@ -192,19 +198,26 @@ const T = {
   ru:{start:'Запустить таймер',pause:'Пауза',resume:'Продолжить',empty:'Сначала напишите или вставьте текст.',
     words:n=>n<250?`Слов: ${n}. До минимума не хватает ${250-n}, за короткое эссе снижают балл.`:`Слов: ${n}. Минимум 250 набран.`,
     paras:n=>n<4?`Абзацев: ${n}. Обычно нужны четыре: вступление, две главные мысли, заключение.`:`Абзацев: ${n}. ${n>6?'Это много, объедините короткие.':'Хорошее число.'}`,
+    wait:n=>`Claude читает ваше эссе… ${n} с. Обычно это занимает до двух минут.`,stop:'Остановить',check:'Проверить эссе',
+    score:'Примерный балл из 9',marked:'Ваше эссе с пометками',fix:'Что исправить',none:'Явных ошибок не нашлось.',para:'Как улучшить один абзац',was:'Было',now:'Стало',todo:'Что сделать в следующем эссе',honest:'Балл поставил ИИ. Он примерный и может отличаться от оценки экзаменатора.',old:'Вы изменили текст после этой проверки. Нажмите «Проверить эссе», чтобы получить новый разбор.',
+    err:{short:`Для полного разбора нужно хотя бы ${MIN_WORDS} слов.`,too_long:`Текст слишком длинный: для разбора нужно не больше ${MAX_CHARS} знаков.`,not_granted:'Вы не разрешили странице обращаться к Claude. Обновите страницу и нажмите «Разрешить».',rate_limited:'Слишком много проверок подряд или закончился лимит Claude. Попробуйте позже.',limit_person:'На сегодня ваши проверки закончились. Приходите завтра.',limit_day:'На сегодня проверки на сайте закончились. Приходите завтра.',refused:'ИИ отказался проверять этот текст. Измените его и попробуйте снова.',session_expired:'Войдите в Claude заново и повторите проверку.',other:'Разбор не получился. Ваш текст сохранён, попробуйте ещё раз.'},
     rep:w=>`Часто повторяются: ${w}. Часть из них замените синонимами.`,
     short:w=>`Сокращения: ${w}. В эссе пишите полностью, например do not вместо don't.`},
   kk:{start:'Таймерді қосу',pause:'Кідірту',resume:'Жалғастыру',empty:'Алдымен мәтін жазыңыз немесе қойыңыз.',
     words:n=>n<250?`Сөз саны: ${n}. Минимумға ${250-n} сөз жетпейді, қысқа эссенің балы төмендейді.`:`Сөз саны: ${n}. 250 сөздік минимум орындалды.`,
     paras:n=>n<4?`Абзац саны: ${n}. Әдетте төртеу керек: кіріспе, екі негізгі ой, қорытынды.`:`Абзац саны: ${n}. ${n>6?'Бұл көп, қысқаларын біріктіріңіз.':'Жақсы.'}`,
+    wait:n=>`Claude эссеңізді оқып жатыр… ${n} с. Әдетте екі минутқа дейін созылады.`,stop:'Тоқтату',check:'Эссені тексеру',
+    score:'Шамамен балл, 9-дан',marked:'Белгіленген эссеңіз',fix:'Нені түзету керек',none:'Айқын қателер табылмады.',para:'Бір абзацты қалай жақсартуға болады',was:'Болды',now:'Болатын нұсқа',todo:'Келесі эсседе не істеу керек',honest:'Баллды жасанды интеллект қойды. Ол шамамен алынған, емтихан алушының бағасынан өзгеше болуы мүмкін.',old:'Осы тексеруден кейін мәтінді өзгерттіңіз. Жаңа талдау алу үшін «Эссені тексеру» түймесін басыңыз.',
+    err:{short:`Толық талдау үшін кемінде ${MIN_WORDS} сөз керек.`,too_long:`Мәтін тым ұзын: талдау үшін ${MAX_CHARS} таңбадан аспауы керек.`,not_granted:'Сіз бетке Claude-ды пайдалануға рұқсат бермедіңіз. Бетті жаңартып, рұқсат беріңіз.',rate_limited:'Тексеру тым жиі немесе Claude лимиті бітті. Кейінірек көріңіз.',limit_person:'Бүгінгі тексерулеріңіз бітті. Ертең келіңіз.',limit_day:'Сайттағы бүгінгі тексерулер бітті. Ертең келіңіз.',refused:'Жасанды интеллект бұл мәтінді тексеруден бас тартты. Мәтінді өзгертіп, қайта көріңіз.',session_expired:'Claude-ға қайта кіріп, тексеруді қайталаңыз.',other:'Талдау шықпады. Мәтініңіз сақталды, қайтадан көріңіз.'},
     rep:w=>`Жиі қайталанады: ${w}. Кейбірін синоніммен ауыстырыңыз.`,
     short:w=>`Қысқартулар: ${w}. Эсседе толық жазыңыз, мысалы don't емес, do not.`},
 };
 const FULL = 40*60000, KEY = 'essay-trainer';
-let s = {lang:'ru',topic:0,text:'',left:FULL,end:0,checked:false};
+let s = {lang:'ru',topic:0,text:'',left:FULL,end:0,checked:false,review:null};
 const load = d => { if (d && typeof d === 'object') s = {...s,...d}; if (!T[s.lang]) s.lang='ru'; if (!TOPICS[s.topic]) s.topic=0; };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
 const words = t => t.match(/[A-Za-z0-9]+(?:['’\-][A-Za-z0-9]+)*/g) || [];
+const esc = x => String(x).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const left = () => s.end ? Math.max(0, s.end - Date.now()) : s.left;
 const kkNodes = [...document.querySelectorAll('[data-kk]')];
 for (const n of kkNodes) n.dataset.ru = n.textContent;
@@ -227,6 +240,56 @@ function check() {
   }
   $('ownList').replaceChildren(...out.map(x => Object.assign(document.createElement('li'), {textContent:x})));
   $('own').hidden = false;
+  drawReview();
+}
+
+// НАСТОЯЩИЙ РАЗБОР. На claude.ai страница спрашивает Claude от имени читателя, на открытом сайте через SERVER.
+let sample = null, busy = null, state = '';
+const hasAi = () => Boolean(sample || SERVER);
+async function ask(input, signal) {
+  if (sample) return sample.json(buildPrompt(input), {signal, cache:false});
+  const d = await (await fetch(SERVER, {method:'POST', signal, headers:{'Content-Type':'application/json'}, body:JSON.stringify(input)})).json();
+  if (d.error) throw {code:d.error};
+  return d.review;
+}
+async function analyse() {
+  if (busy) { busy.abort(); return; }
+  const problem = countWords(s.text) < MIN_WORDS ? 'short' : s.text.length > MAX_CHARS ? 'too_long' : '';
+  if (problem) { state = problem; drawReview(); return; }
+  const ctl = busy = new AbortController(), input = {task:TOPICS[s.topic][2], essay:s.text, lang:s.lang}, t0 = Date.now();
+  const show = () => { $('aiState').textContent = T[s.lang].wait(Math.round((Date.now()-t0)/1000)); };
+  state = ''; drawReview(); show(); const timer = setInterval(show, 1000);
+  try { s.review = {...cleanReview(await ask(input, ctl.signal)), text:input.essay, topic:s.topic}; }
+  catch (e) { state = ctl.signal.aborted ? '' : e?.code || 'other'; }
+  clearInterval(timer); busy = null; save(); drawReview();
+  if (s.review && !state) $('review').scrollIntoView({block:'start'});
+}
+function markUp(text, errors) {
+  const hits = [];
+  errors.forEach((e, i) => {
+    for (let at = text.indexOf(e.quote); at >= 0; at = text.indexOf(e.quote, at + 1)) {
+      const end = at + e.quote.length, whole = !/[A-Za-z]/.test(text[at-1] || '') && !/[A-Za-z]/.test(text[end] || '');
+      if (whole && !hits.some(h => at < h.end && end > h.at)) { hits.push({at, end, n:i+1}); break; }
+    }
+  });
+  let out = '', pos = 0;
+  for (const h of hits.sort((a,b) => a.at - b.at)) { out += esc(text.slice(pos, h.at)) + `<mark>${esc(text.slice(h.at, h.end))}<a href="#own-${h.n}">${h.n}</a></mark>`; pos = h.end; }
+  return (out + esc(text.slice(pos))).split(/\n+/).filter(x => x.trim()).map(x => `<p>${x}</p>`).join('');
+}
+const critHtml = (name, en, score, note) => `<div><span><b>${name}</b> <small lang="en">${en}</small></span><b>${score}</b><i style="--w:${score/9*100}%"></i><p>${esc(note)}</p></div>`;
+function drawReview() {
+  const t = T[s.lang], k = s.lang === 'kk', r = s.review;
+  $('noAi').hidden = hasAi();
+  $('check').textContent = busy ? t.stop : t.check;
+  if (!busy) $('aiState').textContent = state ? t.err[state] || t.err.other : r && (r.text !== s.text || r.topic !== s.topic) ? t.old : '';
+  if (!r || busy) { $('review').replaceChildren(); return; }
+  const p = r.paragraph;
+  $('review').innerHTML = `<div class="score"><div><div class="big">${overall(r.scores).toFixed(1)}</div><span>${t.score}</span></div><div class="crit">${CRIT.map((c,i) => critHtml(c[k?1:0], c[2], r.scores[CRITERIA[i]], r.comments[CRITERIA[i]])).join('')}</div></div>
+    <p class="note">${t.honest}</p>
+    <div class="cols"><div><h3>${t.marked}</h3><div class="essay" lang="en">${markUp(r.text, r.errors)}</div></div>
+    <div><h3>${t.fix}</h3>${r.errors.length ? `<ol class="fixes">${r.errors.map((e,i) => `<li id="own-${i+1}"><b>${i+1}</b><div><span lang="en"><s>${esc(e.quote)}</s> → ${esc(e.fix)}</span><p>${esc(e.why)}</p></div></li>`).join('')}</ol>` : `<p>${t.none}</p>`}</div></div>
+    ${p.before && p.after ? `<div><h3>${t.para}</h3><div class="pair" style="margin-top:12px"><div><b>${t.was}</b><p lang="en">${esc(p.before)}</p></div><div><b>${t.now}</b><p lang="en">${esc(p.after)}</p></div></div><p class="note" style="margin-top:12px">${esc(p.why)}</p></div>` : ''}
+    ${r.next.length ? `<div><h3>${t.todo}</h3><ol class="todo">${r.next.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}`;
 }
 function draw() {
   const k = s.lang === 'kk';
@@ -238,7 +301,7 @@ function draw() {
   $('price').textContent = PLAN.price.toLocaleString('ru-RU') + ' ₸';
   $('planChecks').textContent = k ? `Айына ${PLAN.checks} эссені толық талдау` : `Полный разбор эссе: ${PLAN.checks} в месяц`;
   $('freeChecks').textContent = k ? `Толық талдау: ${PLAN.free} эссе` : `Полный разбор: ${PLAN.free} эссе`;
-  $('crit').innerHTML = CRIT.map(c => `<div><span><b>${c[k?1:0]}</b> <small lang="en">${c[2]}</small></span><b>${c[3]}</b><i style="--w:${c[3]/9*100}%"></i><p>${c[k?5:4]}</p></div>`).join('');
+  $('crit').innerHTML = CRIT.map(c => critHtml(c[k?1:0], c[2], c[3], c[k?5:4])).join('');
   $('fixes').innerHTML = FIXES.map((f,i) => `<li id="fix-${i+1}"><b>${i+1}</b><div><span lang="en"><s>${f[0]}</s> → ${f[1]}</span><p>${f[k?3:2]}</p></div></li>`).join('');
   if (s.checked) check(); else $('own').hidden = true;
   $('count').textContent = words(s.text).length; tick();
@@ -250,11 +313,12 @@ $('rand').onclick = () => { let n; do n = Math.floor(Math.random()*TOPICS.length
 $('buy').onclick = () => { $('buyNote').hidden = false; };
 $('essay').oninput = e => { s.text = e.target.value; $('count').textContent = words(s.text).length; save(); };
 $('go').onclick = () => { if (s.end) { s.left = left(); s.end = 0; } else s.end = Date.now() + s.left; tick(); save(); };
-$('check').onclick = () => { s.checked = true; if (s.end) { s.left = left(); s.end = 0; } draw(); save(); $('own').scrollIntoView({block:'nearest'}); };
+$('check').onclick = () => { s.checked = true; if (s.end) { s.left = left(); s.end = 0; } draw(); save(); $('own').scrollIntoView({block:'nearest'}); if (hasAi()) analyse(); };
 // «Начать заново» можно отменить: второй клик возвращает текст
 let undo = null;
 $('clear').onclick = () => {
-  if (undo) { s = {...undo, lang:s.lang}; undo = null; } else { undo = {...s, left:left(), end:0}; s = {...s, text:'', left:FULL, end:0, checked:false}; }
+  if (undo) { s = {...undo, lang:s.lang}; undo = null; } else { undo = {...s, left:left(), end:0}; s = {...s, text:'', left:FULL, end:0, checked:false, review:null}; }
+  busy?.abort(); state = '';
   $('essay').value = s.text; draw(); label(); save();
 };
 const label = () => { $('clear').textContent = undo ? (s.lang==='kk'?'Мәтінді қайтару':'Вернуть текст') : $('clear').dataset[s.lang]; };
@@ -265,6 +329,7 @@ const start = d => { load(d); $('essay').value = s.text; draw(); };
 start();
 window.claude?.hot?.snapshot?.(() => s); window.claude?.hot?.ready?.(d => { if (d && 'text' in d) start(d); });
 setInterval(tick, 500);
+window.claude?.use?.('sample').then(f => { sample = f; drawReview(); }).catch(() => {});
 }
 </script>
 </body>
