@@ -4,6 +4,15 @@ Reference: `projects/cuba-skis-short/` ("They Packed Skis for Cuba in 1962"). Th
 
 Keep the style, change the content: a new object, new scenes, a new palette accent and a new kind of ending each time. Shorts that look like copies of one template bore viewers and can cost monetization.
 
+## Loop: every Short, both types
+
+The owner's rule: the end of a Short must join its beginning, so that it plays round without a visible seam.
+
+- Words: the last line leads straight into the first line, as if the voice never stopped.
+- Picture: the last frame matches the first one (same place, camera, hero pose, light), or the last movement continues in the first frame.
+- Sound: no fade-out and no final chord; the music runs on into the start.
+- Check before sending: play the last 2 seconds and the first 2 seconds back to back.
+
 ## Story
 
 - One strange true fact with one object the viewer can picture (skis for Cuba). One story, no side facts.
@@ -43,3 +52,26 @@ Keep the style, change the content: a new object, new scenes, a new palette acce
 ## Building
 
 New Shorts use the shared kit in `projects/shortkit/` (read its README). Thumbnail prompts: vary the place and style of the text, see `CLAUDE.md`.
+
+## Second type: 3D construction Shorts (test, December 2026)
+
+The owner's reference is the "Легенда" / «Легенды» channel (https://youtube.com/channel/UC6nkz7V4KVvnQYznKkrHTYA). Take its level of picture and pace. Do not copy its dummy hero, logo or plots.
+
+- 30-40 s at most, vertical. A 3D hero walks through a 3D world and shows how something is built. Same voice, a joke at the end.
+- The owner rejected: low-poly faceted shapes ("cheap"), a flat 2D hero, toy colours, torn paper captions.
+- Wanted: smooth shapes, dark turquoise water with lace foam, rusty corrugated steel, black hoses, metal grating, yellow railings, machines and small workers for scale, calm colours.
+- Hero: our own worker, red helmet, orange vest (`projects/lemo-tests/pier/hero3d.js`).
+- Captions: one word at a time, white rounded bold letters with a dark outline, key words yellow. Short headlines in the same letters.
+- Example: `projects/lemo-tests/pier/` (three.js, rendered with the lemo-opuscar library).
+
+## Third type: screen-recording Shorts (December 2026)
+
+Topics without maps: how something digital works, or a viral video taken apart. Examples: `projects/lemo-tests/flam/` (how AI makes a video) and `projects/lemo-tests/zoo/` (the first YouTube video). Shared kit: `projects/lemo-tests/desk/desk.js`.
+
+- The owner compared two versions and chose the calm screen recording (like the test film `mascot`). Rejected: a new coloured background for every scene, big stamps, one-word captions.
+- One app window ("Video desk") for the whole film: paper-white panes, Inter font, tabs that turn green, pixel wipe between tabs, a dark pill with the whole phrase as caption.
+- The pink pixel clapperboard is the hero. It stands only on real edges and does the work itself: jumps on cards, flattens boring lines, runs along the progress bar.
+- 40-45 s, something changes every 2-3 s: a jump, a click, a camera move, a new tab.
+- Once per film something breaks out of the window (a neck, a trunk) and the camera follows it.
+- The hook is a contradiction in the first sentence. Exact loop: the cursor clicks replay and the picture is frame 0 again, the last sentence runs into the first, the music has a whole number of bars.
+- Never show other people's footage or faces: redraw the scene.
