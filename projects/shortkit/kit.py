@@ -13,7 +13,7 @@ for s_ in SEG.values():
         p=x.split();L=len(x);c=0
         for q in p:n.append([q,round(b+(e-b)*c/L,3),round(b+(e-b)*(c+len(q))/L,3)]);c+=len(q)+1
     s_['w']=n
-nz=lambda w:re.sub(r'[^a-z0-9-]','',w.lower());DUR=round(T['dur']+.6,2)
+nz=lambda w:re.sub(r'[^a-z0-9-]','',w.lower());DUR=round(T['dur'],4) if os.environ.get('LOOP') else round(T['dur']+.6,2)  # LOOP=1: the film ends where timing.json ends and starts again
 def w(s,x,n=0):
     h=[a for a in SEG[s]['w'] if nz(a[0]).startswith(x)];assert len(h)>n,(s,x,[a[0] for a in SEG[s]['w']]);return h[n][1]
 a=lambda s:SEG[s]['t0']

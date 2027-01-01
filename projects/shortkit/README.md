@@ -8,6 +8,8 @@ Shared parts for paper-collage Shorts (1080x1920, HyperFrames). Examples: `bir-t
 | `base.html` | Styles, paper filter, animation helpers, map camera |
 | `symbols.svg` | Reusable cut-outs (person, palm, ship, duck, ...) |
 
+`LOOP=1` (also for `mapkit/audio.py`): the film ends exactly at `dur` of `timing.json` and the music runs on into the start. Example with a running hero: `mongolia-runaway-capital-short`.
+
 Each Short has `script.json` (voice), `film.py` (map layers, scenes, sounds, music) and `scenes.js` (animation).
 
 - Times come from the voice: `a('s3')` is the start of a segment, `w('s3','word')` a word (matches the start of a word; a third argument picks a later occurrence).
