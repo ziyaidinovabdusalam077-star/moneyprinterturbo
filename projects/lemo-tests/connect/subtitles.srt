@@ -1,0 +1,83 @@
+1
+00:00:00,089 --> 00:00:02,259
+Your AI is a genius.
+
+2
+00:00:02,259 --> 00:00:03,977
+And it can't find your pizza receipt.
+
+3
+00:00:04,319 --> 00:00:05,788
+Because it's locked outside.
+
+4
+00:00:05,788 --> 00:00:07,120
+Your files are in here.
+
+5
+00:00:07,120 --> 00:00:08,412
+The AI is out there.
+
+6
+00:00:08,750 --> 00:00:10,414
+A connector is a door.
+
+7
+00:00:10,414 --> 00:00:11,389
+And you hold the key.
+
+8
+00:00:12,225 --> 00:00:14,846
+Open Customize, then Connectors.
+
+9
+00:00:14,846 --> 00:00:15,948
+Pick Google Drive.
+
+10
+00:00:15,948 --> 00:00:17,626
+Connect, and sign in.
+
+11
+00:00:17,626 --> 00:00:19,058
+It sees only what you can open.
+
+12
+00:00:19,395 --> 00:00:22,314
+Now ask: how much did I spend on pizza last year?
+
+13
+00:00:22,811 --> 00:00:24,403
+It opens your files, adds it up,
+
+14
+00:00:24,403 --> 00:00:25,724
+and... oh.
+
+15
+00:00:26,607 --> 00:00:28,185
+A hundred and four pizzas.
+
+16
+00:00:28,185 --> 00:00:29,060
+That's two a week.
+
+17
+00:00:29,723 --> 00:00:32,432
+Three rules. Connect only what you need.
+
+18
+00:00:32,432 --> 00:00:34,523
+Let it ask before it changes anything.
+
+19
+00:00:34,523 --> 00:00:36,492
+And when you're done, lock the door.
+
+20
+00:00:36,885 --> 00:00:39,820
+Oh, and never let your family ask it about pizza.
+
+21
+00:00:39,820 --> 00:00:41,273
+If they do, just tell them:

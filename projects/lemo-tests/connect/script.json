@@ -1,0 +1,10 @@
+{"voice":"en-US-AndrewMultilingualNeural","segments":[
+{"id": "c1", "text": "Your AI is a genius. And it can't find your pizza receipt.", "gap": 0.35},
+{"id": "c2", "text": "Because it's locked outside. Your files are in here. The AI is out there.", "gap": 0.35},
+{"id": "c3", "text": "A connector is a door. And you hold the key.", "gap": 0.85},
+{"id": "c4", "text": "Open Customize, then Connectors. Pick Google Drive. Connect, and sign in. It sees only what you can open.", "gap": 0.35},
+{"id": "c5", "text": "Now ask: how much did I spend on pizza last year?", "gap": 0.5},
+{"id": "c6", "text": "It opens your files, adds it up, and... oh.", "gap": 0.9},
+{"id": "c6b", "text": "A hundred and four pizzas. That's two a week.", "gap": 0.6},
+{"id": "c7", "text": "Three rules. Connect only what you need. Let it ask before it changes anything. And when you're done, lock the door.", "gap": 0.4},
+{"id": "c8", "text": "Oh, and never let your family ask it about pizza. If they do, just tell them:", "gap": 0.14}]}

@@ -67,3 +67,7 @@
 **repo** (lesson 3, a GitHub project without a programmer)
 - No license: default copyright applies, others may not reproduce or share: https://choosealicense.com/no-permission/ ; GitHub's terms still allow viewing and forking (seen through search).
 - "Code > Download ZIP" is from general knowledge of GitHub, not checked that day. The project "cactus-texter", its page, answers and errors are invented. The prompts in the description were not run as a set.
+
+**connect** (lesson 4, connectors)
+- Read on 1 January 2027: https://claude.com/docs/connectors/google/drive , https://claude.com/docs/connectors/overview , https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities . Path Customize > Connectors; Drive on every plan (Team/Enterprise: an Owner adds it first); "Claude can reach only the files that account can open"; searching and reading need no approval by default, change-making tools "start at Needs approval"; Disconnect signs Claude out of Google; Claude may be unable to move or trash files it did not create.
+- The windows are simplified drawings with our own icons; names and button texts can differ on phones. The steps were not clicked through by us. The receipts, 104 pizzas (two a week for 52 weeks) and the family are invented.
