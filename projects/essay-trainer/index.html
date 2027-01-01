@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Разбор эссе</title>
-<meta name="claude:search" content="Prototype essay trainer for IELTS Writing Task 2, in Russian and Kazakh. The student picks a topic, writes an essay against a 40-minute timer, gets simple automatic checks, and sees a sample marked-up essay with estimated band scores and corrections. Blue header, white exam paper, red pen marks.">
+<meta name="claude:search" content="Prototype essay trainer for IELTS Writing Task 2, in Russian and Kazakh. The student picks a topic, writes an essay against a 40-minute timer, gets simple automatic checks, sees a sample marked-up essay with estimated band scores, and compares a free plan with a planned subscription. Blue header, white exam paper, red pen marks.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Literata:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10152b);--ink:light-dark(#151a33,#eceefb);--soft:light-dark(#565d7c,#a9b0d2);--line:light-dark(#cfd4e8,#343c63);--blue:light-dark(#2340c4,#2a45bd);--link:light-dark(#2340c4,#a5b5ff);--red:light-dark(#c8102e,#ff8091);--mark:light-dark(#ffe3e6,#4a1f33);--tint:light-dark(#edf0ff,#1a2146)}
@@ -61,7 +61,13 @@ mark a{color:var(--red);font:700 13px 'Golos Text',sans-serif;text-decoration:no
 .pair p{font:17px/1.75 Literata,Georgia,serif;margin-top:8px}
 .next{background:var(--tint)}
 .next ol{padding-left:22px;margin-top:14px;max-width:70ch}.next li{margin-bottom:8px}
-@media(max-width:760px){.cols,.pair,.score{grid-template-columns:minmax(0,1fr)}.status button{margin-left:0}.acts button{flex:1 1 auto}}
+.plans{background:var(--blue);color:#fff}.plans .note{color:#fff}
+.two{display:grid;grid-template-columns:1fr 1.3fr;gap:28px 56px;margin:22px 0}
+.two ul{padding-left:20px;margin:12px 0 18px}.two li{margin-bottom:6px}
+.sum{font-size:clamp(36px,6vw,56px);font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}.sum small{font-size:17px;font-weight:400}
+#buy{background:#fff;color:#1c33a0;border-color:#fff}#buyNote{margin-top:12px;font-weight:600}
+.plans :focus-visible{outline-color:#fff}
+@media(max-width:760px){.cols,.pair,.score,.two{grid-template-columns:minmax(0,1fr)}.status button{margin-left:0}.acts button{flex:1 1 auto}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
@@ -75,6 +81,7 @@ mark a{color:var(--red);font:700 13px 'Golos Text',sans-serif;text-decoration:no
 
 <section class="band desk"><div class="in">
   <label><span data-kk="Тақырып">Тема</span><select id="topic"></select></label>
+  <div class="acts"><button id="rand" type="button" data-kk="Кездейсоқ тақырып">Случайная тема</button></div>
   <p class="task" id="task" lang="en"></p>
   <div class="paper">
     <div class="status"><span><b id="clock">40:00</b></span><span><b id="count">0</b> / 250 <span data-kk="сөз">слов</span></span><button id="go" type="button"></button></div>
@@ -102,6 +109,19 @@ mark a{color:var(--red);font:700 13px 'Golos Text',sans-serif;text-decoration:no
   </div><p class="note" style="margin-top:12px" data-kk="Жалпы сөздің орнына нақты мысал, себеп және салдар пайда болды.">Вместо общих слов появились конкретный пример, причина и следствие.</p></div>
 </div></section>
 
+<section class="band plans" id="plans"><div class="in">
+  <h2 data-kk="Тегін немесе жазылым">Бесплатно или по подписке</h2>
+  <div class="two">
+    <div><h3 data-kk="Тегін">Бесплатно</h3><div class="sum">0 ₸</div>
+      <ul><li data-kk="Барлық тақырып және таймер">Все темы и таймер</li><li data-kk="Сөз, абзац және қайталауды тексеру">Проверка слов, абзацев и повторов</li><li id="freeChecks"></li></ul></div>
+    <div class="paid"><h3 data-kk="Жазылым">Подписка</h3><div class="sum"><span id="price"></span> <small data-kk="айына">в месяц</small></div>
+      <ul><li id="planChecks"></li><li data-kk="Төрт критерий бойынша шамамен балл">Примерный балл по четырём критериям</li><li data-kk="Қателерді орысша немесе қазақша түсіндіру">Объяснение ошибок на русском или казахском</li><li data-kk="Бұрынғы эсселер және балдың өзгеруі">Прошлые эссе и рост балла</li></ul>
+      <button id="buy" type="button" data-kk="Жазылымды рәсімдеу">Оформить подписку</button>
+      <p id="buyNote" role="status" hidden data-kk="Төлем әлі қосылмаған, ақша алынған жоқ. Жазылым толық нұсқамен бірге ашылады.">Оплата ещё не подключена, деньги не списаны. Подписка откроется вместе с полной версией.</p></div>
+  </div>
+  <p class="note" data-kk="Толық талдау мен жазылым әзірленіп жатыр. Бағасы алдын ала көрсетілген, өзгеруі мүмкін.">Полный разбор и подписка ещё в разработке. Цена предварительная и может измениться.</p>
+</div></section>
+
 <footer class="band next"><div class="in">
   <h2 data-kk="Келесі эссені осылай жазыңыз">Как написать следующее эссе лучше</h2>
   <ol>
@@ -115,13 +135,34 @@ mark a{color:var(--red);font:700 13px 'Golos Text',sans-serif;text-decoration:no
 <script>
 {
 const $ = id => document.getElementById(id);
+// Темы: [название, по-казахски, задание, тип]. Новые добавляйте в конец: номер темы хранится в браузере ученика.
+const TYPES = {a:['Согласны или нет','Келісесіз бе'],d:['Два мнения','Екі көзқарас'],p:['Плюсы и минусы','Артықшылығы мен кемшілігі'],c:['Причины, проблемы, решения','Себептер, мәселелер, шешімдер']};
 const TOPICS = [
-  ['Покупки онлайн','Онлайн сатып алу','In many cities, people increasingly order goods online instead of visiting local shops. Do the advantages of this trend outweigh the disadvantages?'],
-  ['Удалённая работа','Қашықтан жұмыс істеу','Some employers want their staff to return to the office every day, while many employees would rather work from home. Discuss both views and give your own opinion.'],
-  ['Телефоны в школе','Мектептегі телефондар','Schools should not allow pupils to use mobile phones at any time during the school day. To what extent do you agree or disagree?'],
-  ['Жизнь в большом городе','Үлкен қаладағы өмір','Many young people leave small towns to live in large cities. Why does this happen, and what problems does it cause for the towns they leave?'],
-  ['Бесплатный транспорт','Тегін көлік','Some people think that public transport should be free for everyone. Others believe passengers should pay for it. Discuss both views and give your own opinion.'],
+  ['Покупки онлайн','Онлайн сатып алу','In many cities, people increasingly order goods online instead of visiting local shops. Do the advantages of this trend outweigh the disadvantages?','p'],
+  ['Удалённая работа','Қашықтан жұмыс істеу','Some employers want their staff to return to the office every day, while many employees would rather work from home. Discuss both views and give your own opinion.','d'],
+  ['Телефоны в школе','Мектептегі телефондар','Schools should not allow pupils to use mobile phones at any time during the school day. To what extent do you agree or disagree?','a'],
+  ['Жизнь в большом городе','Үлкен қаладағы өмір','Many young people leave small towns to live in large cities. Why does this happen, and what problems does it cause for the towns they leave?','c'],
+  ['Бесплатный транспорт','Тегін көлік','Some people think that public transport should be free for everyone. Others believe passengers should pay for it. Discuss both views and give your own opinion.','d'],
+  ['ИИ в учёбе','Оқудағы жасанды интеллект','Students should be allowed to use artificial intelligence tools when they do their homework. To what extent do you agree or disagree?','a'],
+  ['Спорт в школе','Мектептегі спорт','Physical education should take up as much school time as mathematics. To what extent do you agree or disagree?','a'],
+  ['Налог на сладкое','Тәтті тағамға салық','Governments should put a higher tax on sugary food and drinks to improve public health. To what extent do you agree or disagree?','a'],
+  ['Машины в центре города','Қала орталығындағы көліктер','Private cars should be banned from the centres of large cities. To what extent do you agree or disagree?','a'],
+  ['Высшее образование','Жоғары білім','A university degree is no longer necessary for a successful career. To what extent do you agree or disagree?','a'],
+  ['Деньги на искусство','Өнерге бөлінетін қаржы','Some people believe that governments should spend money on museums and theatres. Others think this money is needed more for hospitals and schools. Discuss both views and give your own opinion.','d'],
+  ['Домашние задания','Үй тапсырмасы','Some parents think that young children need homework every day, while others feel that children should be free to play after school. Discuss both views and give your own opinion.','d'],
+  ['Стабильность или перемены','Тұрақтылық па, өзгеріс пе','Some people prefer to stay with one employer for many years. Others change jobs often. Discuss both views and give your own opinion.','d'],
+  ['Год перерыва после школы','Мектептен кейінгі үзіліс жылы','Some school leavers take a year off to work or travel before they go to university. Do the advantages of this outweigh the disadvantages?','p'],
+  ['Туризм в маленьких местах','Шағын жерлердегі туризм','Small towns and villages are receiving a growing number of tourists. Do the advantages of this development outweigh the disadvantages?','p'],
+  ['Онлайн-обучение','Онлайн оқу','More and more adults learn new skills through online courses rather than in a classroom. What are the advantages and disadvantages of this?','p'],
+  ['Жизнь с родителями','Ата-анамен бірге тұру','In some countries, many adults continue to live with their parents after they start working. Do the advantages of this outweigh the disadvantages?','p'],
+  ['Мусор в городах','Қаладағы қоқыс','Households in many cities produce more rubbish every year. What are the causes of this, and what can be done to reduce it?','c'],
+  ['Дети мало читают','Балалар аз оқиды','Many children today rarely read books for pleasure. Why is this the case, and how can they be encouraged to read more?','c'],
+  ['Стресс на работе','Жұмыстағы күйзеліс','A growing number of people say that their work makes them feel stressed. What are the reasons for this, and what can employers do about it?','c'],
+  ['Пробки','Жол кептелісі','Traffic jams are getting worse in many large cities. What are the main causes, and what solutions can you suggest?','c'],
+  ['Исчезающие языки','Жойылып бара жатқан тілдер','Some languages are spoken by fewer people every year. Why does this happen, and what can be done to protect these languages?','c'],
 ];
+// Подписка. Цена и число проверок предварительные: меняйте здесь.
+const PLAN = {price:2990, checks:30, free:1};
 // Пример: {номер пометки|текст с ошибкой}
 const SAMPLE = [
   'Nowadays, more and more people {1|prefers} to buy goods online instead of going to local shops. I think that this trend has more advantages than disadvantages, because it is cheap and fast.',
@@ -192,8 +233,11 @@ function draw() {
   document.documentElement.lang = s.lang;
   for (const n of kkNodes) n.textContent = k ? n.dataset.kk : n.dataset.ru;
   for (const l of ['ru','kk']) $('l-'+l).setAttribute('aria-pressed', l === s.lang);
-  $('topic').innerHTML = TOPICS.map((t,i) => `<option value="${i}">${t[k?1:0]}</option>`).join(''); $('topic').value = s.topic;
+  $('topic').innerHTML = Object.entries(TYPES).map(([y,n]) => `<optgroup label="${n[k?1:0]}">${TOPICS.map((t,i) => t[3]===y ? `<option value="${i}">${t[k?1:0]}</option>` : '').join('')}</optgroup>`).join(''); $('topic').value = s.topic;
   $('task').textContent = TOPICS[s.topic][2];
+  $('price').textContent = PLAN.price.toLocaleString('ru-RU') + ' ₸';
+  $('planChecks').textContent = k ? `Айына ${PLAN.checks} эссені толық талдау` : `Полный разбор эссе: ${PLAN.checks} в месяц`;
+  $('freeChecks').textContent = k ? `Толық талдау: ${PLAN.free} эссе` : `Полный разбор: ${PLAN.free} эссе`;
   $('crit').innerHTML = CRIT.map(c => `<div><span><b>${c[k?1:0]}</b> <small lang="en">${c[2]}</small></span><b>${c[3]}</b><i style="--w:${c[3]/9*100}%"></i><p>${c[k?5:4]}</p></div>`).join('');
   $('fixes').innerHTML = FIXES.map((f,i) => `<li id="fix-${i+1}"><b>${i+1}</b><div><span lang="en"><s>${f[0]}</s> → ${f[1]}</span><p>${f[k?3:2]}</p></div></li>`).join('');
   if (s.checked) check(); else $('own').hidden = true;
@@ -202,6 +246,8 @@ function draw() {
 $('marked').innerHTML = SAMPLE.map(p => `<p>${p.replace(/\{(\d+)\|([^}]+)\}/g, '<mark>$2<a href="#fix-$1">$1</a></mark>')}</p>`).join('');
 for (const l of ['ru','kk']) $('l-'+l).onclick = () => { s.lang = l; draw(); save(); };
 $('topic').onchange = e => { s.topic = Number(e.target.value); draw(); save(); };
+$('rand').onclick = () => { let n; do n = Math.floor(Math.random()*TOPICS.length); while (n === s.topic); s.topic = n; draw(); label(); save(); };
+$('buy').onclick = () => { $('buyNote').hidden = false; };
 $('essay').oninput = e => { s.text = e.target.value; $('count').textContent = words(s.text).length; save(); };
 $('go').onclick = () => { if (s.end) { s.left = left(); s.end = 0; } else s.end = Date.now() + s.left; tick(); save(); };
 $('check').onclick = () => { s.checked = true; if (s.end) { s.left = left(); s.end = 0; } draw(); save(); $('own').scrollIntoView({block:'nearest'}); };
