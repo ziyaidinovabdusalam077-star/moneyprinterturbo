@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Разбор эссе</title>
+<meta name="claude:search" content="Prototype essay trainer for IELTS Writing Task 2, in Russian and Kazakh. The student picks a topic, writes an essay against a 40-minute timer, gets simple automatic checks, sees a sample marked-up essay with estimated band scores, and compares a free plan with a planned subscription. Blue header, white exam paper, red pen marks.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Literata:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10152b);--ink:light-dark(#151a33,#eceefb);--soft:light-dark(#565d7c,#a9b0d2);--line:light-dark(#cfd4e8,#343c63);--blue:light-dark(#2340c4,#2a45bd);--link:light-dark(#2340c4,#a5b5ff);--red:light-dark(#c8102e,#ff8091);--mark:light-dark(#ffe3e6,#4a1f33);--tint:light-dark(#edf0ff,#1a2146)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Golos Text',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.in{max-width:1120px;margin:auto}
+h1,h2,h3,p,ol,ul{margin:0}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(25px,3.4vw,34px);line-height:1.12;text-wrap:balance}
+h3{font-size:18px;line-height:1.3}
+button,select,textarea{font:inherit;color:inherit}
+button,select{min-height:44px;border-radius:8px;cursor:pointer}
+button{border:1px solid var(--line);background:none;padding:8px 16px;font-weight:600}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.top{background:var(--blue);color:#fff}
+.top .in{display:grid;gap:14px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lang{display:flex;gap:6px}
+.lang button{border-color:#ffffff80}.lang button[aria-pressed=true]{background:#fff;color:#1c33a0}
+.top p{max-width:62ch}
+.desk{background:var(--tint)}
+.desk .in{display:grid;gap:16px}
+label{font-weight:600}
+select{width:100%;border:1px solid var(--line);background:var(--bg);padding:8px 12px;margin-top:6px}
+.task{font:600 20px/1.45 Literata,Georgia,serif;max-width:68ch}
+.paper{background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.paper:focus-within{border-color:var(--link)}
+.status{display:flex;gap:8px 22px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line)}
+.status b{font-size:21px;font-variant-numeric:tabular-nums}.status button{margin-left:auto}
+textarea{display:block;width:100%;min-height:330px;border:0;outline:0;background:none;padding:16px;font:17px/1.75 Literata,Georgia,serif;resize:vertical}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.main{background:var(--blue);border-color:var(--blue);color:#fff}
+#own{border-top:3px solid var(--link);padding-top:16px;display:grid;gap:10px}#own[hidden]{display:none}
+#own li{margin-top:6px}#own ul{padding-left:20px}
+.note{color:var(--soft);font-size:15px;max-width:75ch}
+.res{display:grid;gap:26px}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 44px;align-items:center}
+.big{font-size:clamp(76px,13vw,136px);font-weight:700;line-height:.9;color:var(--red);font-variant-numeric:tabular-nums}
+.crit{display:grid;gap:14px}
+.crit div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px}
+.crit i{grid-column:1/-1;height:8px;border-radius:4px;background:linear-gradient(var(--link),var(--link)) 0/var(--w) 100% no-repeat var(--line)}
+.crit p{grid-column:1/-1;color:var(--soft);font-size:15px}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 48px;align-items:start}
+.essay{font:17px/1.85 Literata,Georgia,serif;display:grid;gap:14px;margin-top:14px}
+mark{background:var(--mark);color:inherit;border-bottom:2px solid var(--red);padding:1px 2px}
+mark a{color:var(--red);font:700 13px 'Golos Text',sans-serif;text-decoration:none;padding:4px 3px;vertical-align:super;line-height:1}
+#fixes{padding:0;list-style:none;margin-top:14px}
+#fixes li{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:28px minmax(0,1fr);scroll-margin-top:20px}
+#fixes li>b{color:var(--red)}#fixes li:target{background:var(--mark)}
+#fixes s{color:var(--soft)}#fixes span{font-family:Literata,Georgia,serif}#fixes p{font-size:15px;color:var(--soft)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px 48px}
+.pair p{font:17px/1.75 Literata,Georgia,serif;margin-top:8px}
+.next{background:var(--tint)}
+.next ol{padding-left:22px;margin-top:14px;max-width:70ch}.next li{margin-bottom:8px}
+.plans{background:var(--blue);color:#fff}.plans .note{color:#fff}
+.two{display:grid;grid-template-columns:1fr 1.3fr;gap:28px 56px;margin:22px 0}
+.two ul{padding-left:20px;margin:12px 0 18px}.two li{margin-bottom:6px}
+.sum{font-size:clamp(36px,6vw,56px);font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}.sum small{font-size:17px;font-weight:400}
+#buy{background:#fff;color:#1c33a0;border-color:#fff}#buyNote{margin-top:12px;font-weight:600}
+.plans :focus-visible{outline-color:#fff}
+@media(max-width:760px){.cols,.pair,.score,.two{grid-template-columns:minmax(0,1fr)}.status button{margin-left:0}.acts button{flex:1 1 auto}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+  <div class="bar"><span data-kk="Сынақ нұсқасы">Пробная версия</span>
+    <div class="lang"><button id="l-ru" type="button" lang="ru">Русский</button><button id="l-kk" type="button" lang="kk">Қазақша</button></div></div>
+  <h1 data-kk="Ағылшынша эссе жазыңыз, қатеңізді көріңіз">Напишите эссе на английском и увидьте свои ошибки</h1>
+  <p data-kk="IELTS Writing Task 2 дайындығы. Емтихандағыдай: 40 минут, кемінде 250 сөз.">Подготовка к IELTS Writing Task 2. Как на экзамене: 40 минут и минимум 250 слов.</p>
+</div></header>
+
+<section class="band desk"><div class="in">
+  <label><span data-kk="Тақырып">Тема</span><select id="topic"></select></label>
+  <div class="acts"><button id="rand" type="button" data-kk="Кездейсоқ тақырып">Случайная тема</button></div>
+  <p class="task" id="task" lang="en"></p>
+  <div class="paper">
+    <div class="status"><span><b id="clock">40:00</b></span><span><b id="count">0</b> / 250 <span data-kk="сөз">слов</span></span><button id="go" type="button"></button></div>
+    <textarea id="essay" lang="en" spellcheck="false" autocapitalize="sentences" aria-label="Essay"></textarea>
+  </div>
+  <div class="acts"><button class="main" id="check" type="button" data-kk="Эссені тексеру">Проверить эссе</button><button id="clear" type="button" data-kk="Қайта бастау">Начать заново</button></div>
+  <div id="own" hidden aria-live="polite">
+    <h2 data-kk="Сіздің мәтініңіз">Ваш текст</h2><ul id="ownList"></ul>
+    <p class="note" data-kk="Бұл нұсқада тек қарапайым тексеру бар. Балл мен қателерді талдау толық нұсқада болады. Оның қандай болатынын төмендегі мысалдан көріңіз.">В пробной версии есть только простая проверка. Балл и разбор ошибок появятся в полной версии. Как это будет выглядеть, показано ниже на примере чужого эссе.</p>
+  </div>
+</div></section>
+
+<section class="band" id="sample"><div class="in res">
+  <div><h2 data-kk="Талдау осындай болады">Так будет выглядеть разбор</h2>
+  <p class="note" style="margin-top:8px" data-kk="Бұл алдын ала дайындалған мысал, сіздің эссеңіздің бағасы емес. Балл шамамен берілген, оны емтихан алушы қоймаған.">Это заранее подготовленный пример, а не оценка вашего эссе. Балл примерный, его ставил не экзаменатор.</p></div>
+  <div class="score"><div><div class="big">5.5</div><span data-kk="Шамамен балл, 9-дан">Примерный балл из 9</span></div><div class="crit" id="crit"></div></div>
+  <div class="cols">
+    <div><h3 data-kk="Белгіленген эссе">Эссе с пометками</h3><div class="essay" id="marked" lang="en"></div></div>
+    <div><h3 data-kk="Нені түзету керек">Что исправить</h3><ol id="fixes"></ol></div>
+  </div>
+  <div><h3 data-kk="Бір абзацты қалай жақсартуға болады">Как улучшить один абзац</h3>
+  <div class="pair" style="margin-top:12px">
+    <div><b data-kk="Болды">Было</b><p lang="en">The main disadvantage is that local shops lose customers. In my city many shops was closed and people lost their work. This is a big problem.</p></div>
+    <div><b data-kk="Болатын нұсқа">Стало</b><p lang="en">The main disadvantage is that local shops lose customers. In my city, several small bookshops have closed because they could not match online prices. As a result, their staff had to look for other work.</p></div>
+  </div><p class="note" style="margin-top:12px" data-kk="Жалпы сөздің орнына нақты мысал, себеп және салдар пайда болды.">Вместо общих слов появились конкретный пример, причина и следствие.</p></div>
+</div></section>
+
+<section class="band plans" id="plans"><div class="in">
+  <h2 data-kk="Тегін немесе жазылым">Бесплатно или по подписке</h2>
+  <div class="two">
+    <div><h3 data-kk="Тегін">Бесплатно</h3><div class="sum">0 ₸</div>
+      <ul><li data-kk="Барлық тақырып және таймер">Все темы и таймер</li><li data-kk="Сөз, абзац және қайталауды тексеру">Проверка слов, абзацев и повторов</li><li id="freeChecks"></li></ul></div>
+    <div class="paid"><h3 data-kk="Жазылым">Подписка</h3><div class="sum"><span id="price"></span> <small data-kk="айына">в месяц</small></div>
+      <ul><li id="planChecks"></li><li data-kk="Төрт критерий бойынша шамамен балл">Примерный балл по четырём критериям</li><li data-kk="Қателерді орысша немесе қазақша түсіндіру">Объяснение ошибок на русском или казахском</li><li data-kk="Бұрынғы эсселер және балдың өзгеруі">Прошлые эссе и рост балла</li></ul>
+      <button id="buy" type="button" data-kk="Жазылымды рәсімдеу">Оформить подписку</button>
+      <p id="buyNote" role="status" hidden data-kk="Төлем әлі қосылмаған, ақша алынған жоқ. Жазылым толық нұсқамен бірге ашылады.">Оплата ещё не подключена, деньги не списаны. Подписка откроется вместе с полной версией.</p></div>
+  </div>
+  <p class="note" data-kk="Толық талдау мен жазылым әзірленіп жатыр. Бағасы алдын ала көрсетілген, өзгеруі мүмкін.">Полный разбор и подписка ещё в разработке. Цена предварительная и может измениться.</p>
+</div></section>
+
+<footer class="band next"><div class="in">
+  <h2 data-kk="Келесі эссені осылай жазыңыз">Как написать следующее эссе лучше</h2>
+  <ol>
+    <li data-kk="Алғашқы 5 минутта жоспар жасаңыз: пікіріңіз, екі негізгі ой, әрқайсысына бір мысал.">Первые 5 минут потратьте на план: ваше мнение, две главные мысли и по примеру к каждой.</li>
+    <li data-kk="Кіріспедегі пікіріңізді қорытындыда өзгертпеңіз.">Не меняйте в заключении мнение, которое высказали во вступлении.</li>
+    <li data-kk="Соңғы 5 минутта етістіктердің жалғауын, a, an, the артикльдерін және көпше түрді тексеріңіз.">Последние 5 минут проверяйте окончания глаголов, артикли a, an, the и множественное число.</li>
+  </ol>
+  <p class="note" style="margin-top:18px" data-kk="Бұл тәуелсіз жоба, ол IELTS ұйымдастырушыларымен байланысты емес. Мәтініңіз тек осы браузерде сақталады.">Это независимый проект, он не связан с организаторами IELTS. Ваш текст хранится только в этом браузере.</p>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+// Темы: [название, по-казахски, задание, тип]. Новые добавляйте в конец: номер темы хранится в браузере ученика.
+const TYPES = {a:['Согласны или нет','Келісесіз бе'],d:['Два мнения','Екі көзқарас'],p:['Плюсы и минусы','Артықшылығы мен кемшілігі'],c:['Причины, проблемы, решения','Себептер, мәселелер, шешімдер']};
+const TOPICS = [
+  ['Покупки онлайн','Онлайн сатып алу','In many cities, people increasingly order goods online instead of visiting local shops. Do the advantages of this trend outweigh the disadvantages?','p'],
+  ['Удалённая работа','Қашықтан жұмыс істеу','Some employers want their staff to return to the office every day, while many employees would rather work from home. Discuss both views and give your own opinion.','d'],
+  ['Телефоны в школе','Мектептегі телефондар','Schools should not allow pupils to use mobile phones at any time during the school day. To what extent do you agree or disagree?','a'],
+  ['Жизнь в большом городе','Үлкен қаладағы өмір','Many young people leave small towns to live in large cities. Why does this happen, and what problems does it cause for the towns they leave?','c'],
+  ['Бесплатный транспорт','Тегін көлік','Some people think that public transport should be free for everyone. Others believe passengers should pay for it. Discuss both views and give your own opinion.','d'],
+  ['ИИ в учёбе','Оқудағы жасанды интеллект','Students should be allowed to use artificial intelligence tools when they do their homework. To what extent do you agree or disagree?','a'],
+  ['Спорт в школе','Мектептегі спорт','Physical education should take up as much school time as mathematics. To what extent do you agree or disagree?','a'],
+  ['Налог на сладкое','Тәтті тағамға салық','Governments should put a higher tax on sugary food and drinks to improve public health. To what extent do you agree or disagree?','a'],
+  ['Машины в центре города','Қала орталығындағы көліктер','Private cars should be banned from the centres of large cities. To what extent do you agree or disagree?','a'],
+  ['Высшее образование','Жоғары білім','A university degree is no longer necessary for a successful career. To what extent do you agree or disagree?','a'],
+  ['Деньги на искусство','Өнерге бөлінетін қаржы','Some people believe that governments should spend money on museums and theatres. Others think this money is needed more for hospitals and schools. Discuss both views and give your own opinion.','d'],
+  ['Домашние задания','Үй тапсырмасы','Some parents think that young children need homework every day, while others feel that children should be free to play after school. Discuss both views and give your own opinion.','d'],
+  ['Стабильность или перемены','Тұрақтылық па, өзгеріс пе','Some people prefer to stay with one employer for many years. Others change jobs often. Discuss both views and give your own opinion.','d'],
+  ['Год перерыва после школы','Мектептен кейінгі үзіліс жылы','Some school leavers take a year off to work or travel before they go to university. Do the advantages of this outweigh the disadvantages?','p'],
+  ['Туризм в маленьких местах','Шағын жерлердегі туризм','Small towns and villages are receiving a growing number of tourists. Do the advantages of this development outweigh the disadvantages?','p'],
+  ['Онлайн-обучение','Онлайн оқу','More and more adults learn new skills through online courses rather than in a classroom. What are the advantages and disadvantages of this?','p'],
+  ['Жизнь с родителями','Ата-анамен бірге тұру','In some countries, many adults continue to live with their parents after they start working. Do the advantages of this outweigh the disadvantages?','p'],
+  ['Мусор в городах','Қаладағы қоқыс','Households in many cities produce more rubbish every year. What are the causes of this, and what can be done to reduce it?','c'],
+  ['Дети мало читают','Балалар аз оқиды','Many children today rarely read books for pleasure. Why is this the case, and how can they be encouraged to read more?','c'],
+  ['Стресс на работе','Жұмыстағы күйзеліс','A growing number of people say that their work makes them feel stressed. What are the reasons for this, and what can employers do about it?','c'],
+  ['Пробки','Жол кептелісі','Traffic jams are getting worse in many large cities. What are the main causes, and what solutions can you suggest?','c'],
+  ['Исчезающие языки','Жойылып бара жатқан тілдер','Some languages are spoken by fewer people every year. Why does this happen, and what can be done to protect these languages?','c'],
+];
+// Подписка. Цена и число проверок предварительные: меняйте здесь.
+const PLAN = {price:2990, checks:30, free:1};
+// Пример: {номер пометки|текст с ошибкой}
+const SAMPLE = [
+  'Nowadays, more and more people {1|prefers} to buy goods online instead of going to local shops. I think that this trend has more advantages than disadvantages, because it is cheap and fast.',
+  'First of all, online shopping is very convenient. People do not need to travel to the shop and wait in a long queue, so it {2|save} a lot of time. Customers can find {3|many informations} about a product and read reviews of other people. {4|Also} online shops are open all day and night. {4|Also} the prices are often cheaper {5|then} in normal shops, because the company does not pay rent for a big building. For example, last year my friend bought {6|phone} {7|in internet} and it was much cheaper than in the shopping centre near his house.',
+  'On the other hand, there are some disadvantages. The main disadvantage is that local shops lose customers. In my city many shops {8|was closed} and people lost their work. {9|This is a big problem.} Another problem is that customers cannot touch or try the product before they buy it. Sometimes clothes have the wrong size or the colour is different from the photo, and people have to send the order back and wait for their money. Also, delivery makes a lot of packaging, and most of this plastic and paper goes to the rubbish.',
+  'In conclusion, online shopping has good and bad sides. It helps people to save time and money, but it is bad for small shops and for nature. {10|I think it depends on the person} what is better for them.',
+];
+const FIXES = [
+  ['prefers','prefer','People — множественное число, окончание -s не нужно.','People — көпше түр, сондықтан -s жалғауы керек емес.'],
+  ['it save','it saves','После he, she, it в Present Simple у глагола окончание -s.','Present Simple шағында he, she, it сөздерінен кейін етістікке -s жалғанады.'],
+  ['many informations','a lot of information','Information не имеет множественного числа.','Information сөзінің көпше түрі болмайды.'],
+  ['Also … Also …','In addition, … Moreover, …','Одна и та же связка повторяется. Чередуйте связки или соедините предложения.','Бір жалғаулық сөз қайталана береді. Әртүрлісін қолданыңыз немесе сөйлемдерді біріктіріңіз.'],
+  ['cheaper then','lower than','Then — «затем», а в сравнении нужно than. И цены бывают low, а не cheap.','Then — «содан кейін», ал салыстыруда than керек. Бағаға cheap емес, low сөзі қолданылады.'],
+  ['bought phone','bought a phone','Предмет в единственном числе упомянут впервые, нужен артикль a.','Жекеше түрдегі зат алғаш рет аталып тұр, сондықтан a артиклі керек.'],
+  ['in internet','on the internet','Устойчивое сочетание: on the internet.','Тұрақты тіркес: on the internet.'],
+  ['was closed','have closed','Shops — множественное число, а результат виден сейчас, поэтому Present Perfect.','Shops — көпше түр, ал нәтижесі қазір көрініп тұр, сондықтан Present Perfect керек.'],
+  ['This is a big problem.','As a result, their staff had to look for other work.','Общая фраза ничего не добавляет. Покажите, к чему это привело.','Жалпы сөйлем жаңа ой қоспайды. Оның неге әкелгенін көрсетіңіз.'],
+  ['I think it depends on the person','Overall, I believe the benefits are greater','Во вступлении вы сказали, что плюсов больше, а здесь ушли от ответа. Мнение должно совпадать.','Кіріспеде артықшылығы көп дедіңіз, ал мұнда нақты жауап жоқ. Пікіріңіз бірдей болуы керек.'],
+];
+const CRIT = [
+  ['Ответ на вопрос','Сұраққа жауап','Task response',6,'Тема раскрыта, но вывод противоречит вступлению.','Тақырып ашылған, бірақ қорытынды кіріспеге қайшы.'],
+  ['Логика и связность','Логика және байланыс','Coherence and cohesion',6,'Абзацы понятные, но связка also повторяется.','Абзацтар түсінікті, бірақ also сөзі қайталанады.'],
+  ['Словарный запас','Сөздік қор','Lexical resource',5,'Много простых и повторяющихся слов, есть ошибки в сочетаниях.','Қарапайым әрі қайталанатын сөз көп, тіркестерде қате бар.'],
+  ['Грамматика','Грамматика','Grammatical range and accuracy',5,'Частые ошибки в глаголах и артиклях.','Етістіктер мен артикльдерде қате жиі кездеседі.'],
+];
+const T = {
+  ru:{start:'Запустить таймер',pause:'Пауза',resume:'Продолжить',empty:'Сначала напишите или вставьте текст.',
+    words:n=>n<250?`Слов: ${n}. До минимума не хватает ${250-n}, за короткое эссе снижают балл.`:`Слов: ${n}. Минимум 250 набран.`,
+    paras:n=>n<4?`Абзацев: ${n}. Обычно нужны четыре: вступление, две главные мысли, заключение.`:`Абзацев: ${n}. ${n>6?'Это много, объедините короткие.':'Хорошее число.'}`,
+    rep:w=>`Часто повторяются: ${w}. Часть из них замените синонимами.`,
+    short:w=>`Сокращения: ${w}. В эссе пишите полностью, например do not вместо don't.`},
+  kk:{start:'Таймерді қосу',pause:'Кідірту',resume:'Жалғастыру',empty:'Алдымен мәтін жазыңыз немесе қойыңыз.',
+    words:n=>n<250?`Сөз саны: ${n}. Минимумға ${250-n} сөз жетпейді, қысқа эссенің балы төмендейді.`:`Сөз саны: ${n}. 250 сөздік минимум орындалды.`,
+    paras:n=>n<4?`Абзац саны: ${n}. Әдетте төртеу керек: кіріспе, екі негізгі ой, қорытынды.`:`Абзац саны: ${n}. ${n>6?'Бұл көп, қысқаларын біріктіріңіз.':'Жақсы.'}`,
+    rep:w=>`Жиі қайталанады: ${w}. Кейбірін синоніммен ауыстырыңыз.`,
+    short:w=>`Қысқартулар: ${w}. Эсседе толық жазыңыз, мысалы don't емес, do not.`},
+};
+const FULL = 40*60000, KEY = 'essay-trainer';
+let s = {lang:'ru',topic:0,text:'',left:FULL,end:0,checked:false};
+const load = d => { if (d && typeof d === 'object') s = {...s,...d}; if (!T[s.lang]) s.lang='ru'; if (!TOPICS[s.topic]) s.topic=0; };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+const words = t => t.match(/[A-Za-z0-9]+(?:['’\-][A-Za-z0-9]+)*/g) || [];
+const left = () => s.end ? Math.max(0, s.end - Date.now()) : s.left;
+const kkNodes = [...document.querySelectorAll('[data-kk]')];
+for (const n of kkNodes) n.dataset.ru = n.textContent;
+
+function tick() {
+  const ms = left(), sec = Math.ceil(ms/1000);
+  if (s.end && !ms) { s.end = 0; s.left = 0; save(); }
+  $('clock').textContent = `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
+  $('clock').style.color = ms < 300000 ? 'var(--red)' : '';
+  const t = T[s.lang]; $('go').textContent = s.end ? t.pause : s.left < FULL ? t.resume : t.start; $('go').disabled = !ms;
+}
+function check() {
+  const t = T[s.lang], w = words(s.text), out = [];
+  if (!w.length) out.push(t.empty); else {
+    out.push(t.words(w.length), t.paras(s.text.split(/\n+/).filter(x => x.trim()).length));
+    const stop = new Set('about after also because been before being could does from have into many more most much other people should some than that their them then there these they this those very were what when which while will with would your'.split(' ')), n = new Map();
+    for (const x of w) { const k = x.toLowerCase(); if (k.length > 3 && !stop.has(k)) n.set(k, (n.get(k)||0)+1); }
+    const r = [...n].filter(x => x[1] > 3).sort((a,b) => b[1]-a[1]).slice(0,5); if (r.length) out.push(t.rep(r.map(x => `${x[0]} (${x[1]})`).join(', ')));
+    const c = [...new Set(s.text.match(/\b[A-Za-z]+(?:n['’]t|['’](?:re|ve|ll|m|d))\b/g) || [])].slice(0,6); if (c.length) out.push(t.short(c.join(', ')));
+  }
+  $('ownList').replaceChildren(...out.map(x => Object.assign(document.createElement('li'), {textContent:x})));
+  $('own').hidden = false;
+}
+function draw() {
+  const k = s.lang === 'kk';
+  document.documentElement.lang = s.lang;
+  for (const n of kkNodes) n.textContent = k ? n.dataset.kk : n.dataset.ru;
+  for (const l of ['ru','kk']) $('l-'+l).setAttribute('aria-pressed', l === s.lang);
+  $('topic').innerHTML = Object.entries(TYPES).map(([y,n]) => `<optgroup label="${n[k?1:0]}">${TOPICS.map((t,i) => t[3]===y ? `<option value="${i}">${t[k?1:0]}</option>` : '').join('')}</optgroup>`).join(''); $('topic').value = s.topic;
+  $('task').textContent = TOPICS[s.topic][2];
+  $('price').textContent = PLAN.price.toLocaleString('ru-RU') + ' ₸';
+  $('planChecks').textContent = k ? `Айына ${PLAN.checks} эссені толық талдау` : `Полный разбор эссе: ${PLAN.checks} в месяц`;
+  $('freeChecks').textContent = k ? `Толық талдау: ${PLAN.free} эссе` : `Полный разбор: ${PLAN.free} эссе`;
+  $('crit').innerHTML = CRIT.map(c => `<div><span><b>${c[k?1:0]}</b> <small lang="en">${c[2]}</small></span><b>${c[3]}</b><i style="--w:${c[3]/9*100}%"></i><p>${c[k?5:4]}</p></div>`).join('');
+  $('fixes').innerHTML = FIXES.map((f,i) => `<li id="fix-${i+1}"><b>${i+1}</b><div><span lang="en"><s>${f[0]}</s> → ${f[1]}</span><p>${f[k?3:2]}</p></div></li>`).join('');
+  if (s.checked) check(); else $('own').hidden = true;
+  $('count').textContent = words(s.text).length; tick();
+}
+$('marked').innerHTML = SAMPLE.map(p => `<p>${p.replace(/\{(\d+)\|([^}]+)\}/g, '<mark>$2<a href="#fix-$1">$1</a></mark>')}</p>`).join('');
+for (const l of ['ru','kk']) $('l-'+l).onclick = () => { s.lang = l; draw(); save(); };
+$('topic').onchange = e => { s.topic = Number(e.target.value); draw(); save(); };
+$('rand').onclick = () => { let n; do n = Math.floor(Math.random()*TOPICS.length); while (n === s.topic); s.topic = n; draw(); label(); save(); };
+$('buy').onclick = () => { $('buyNote').hidden = false; };
+$('essay').oninput = e => { s.text = e.target.value; $('count').textContent = words(s.text).length; save(); };
+$('go').onclick = () => { if (s.end) { s.left = left(); s.end = 0; } else s.end = Date.now() + s.left; tick(); save(); };
+$('check').onclick = () => { s.checked = true; if (s.end) { s.left = left(); s.end = 0; } draw(); save(); $('own').scrollIntoView({block:'nearest'}); };
+// «Начать заново» можно отменить: второй клик возвращает текст
+let undo = null;
+$('clear').onclick = () => {
+  if (undo) { s = {...undo, lang:s.lang}; undo = null; } else { undo = {...s, left:left(), end:0}; s = {...s, text:'', left:FULL, end:0, checked:false}; }
+  $('essay').value = s.text; draw(); label(); save();
+};
+const label = () => { $('clear').textContent = undo ? (s.lang==='kk'?'Мәтінді қайтару':'Вернуть текст') : $('clear').dataset[s.lang]; };
+$('essay').addEventListener('input', () => { undo = null; label(); });
+for (const l of ['ru','kk']) $('l-'+l).addEventListener('click', label);
+try { load(JSON.parse(localStorage.getItem(KEY))); } catch (e) {}
+const start = d => { load(d); $('essay').value = s.text; draw(); };
+start();
+window.claude?.hot?.snapshot?.(() => s); window.claude?.hot?.ready?.(d => { if (d && 'text' in d) start(d); });
+setInterval(tick, 500);
+}
+</script>
+</body>
+</html>
