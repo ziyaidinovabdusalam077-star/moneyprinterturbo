@@ -5,7 +5,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {clamp,lerp,seg,ss,hash,TAU} from '/core/lib.js';
 import {makePost} from '../pier/post.js';
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
-export function makeRoom(el,lap,VW=1080,VH=1920){
+export function makeRoom(el,lap,VW=1080,VH=1920,opt={}){ // opt.lw, opt.lh: size of the laptop screen (16:9 video: 1.2 x .675)
 const R=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(VW,VH);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.86;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;el.appendChild(R.domElement);
 const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,VW/VH,.05,90),post=makePost(R,sc,cam,VW,VH,{sat:1.04,bloom:.16});sc.background=new THREE.Color('#0b1226');
 const cv=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
@@ -53,7 +53,7 @@ const mug=grp(sc,-.98,TY,.42);{const m=M('#D4382F',{roughness:.3});add(cyl(.13,.
 const steam=[];for(let i=0;i<5;i++){const t=cv(64,64,(q)=>{const g=q.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,245,230,.55)');g.addColorStop(1,'rgba(255,245,230,0)');q.fillStyle=g;q.fillRect(0,0,64,64)});const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));s.userData.noAO=true;mug.add(s);steam.push(s)}
 {const p=grp(sc,.98,TY,.5);add(cyl(.25,.19,.035),M('#F4F1EA',{roughness:.3}),p,0,.018,0);for(let i=0;i<5;i++){const a=i*1.3;const c=add(cyl(.085,.085,.03,28),M('#B9793F',{roughness:.8}),p,Math.cos(a)*.1,.05+i*.012,Math.sin(a)*.09);for(let k=0;k<4;k++)add(ball(.013,8),M(['#D4382F','#3F9A5F'][k%2]),p,Math.cos(a)*.1+(hash(i*4+k)-.5)*.1,.068+i*.012,Math.sin(a)*.09+(hash(i*5+k)-.5)*.1)}}
 // ---- the laptop: screen faces -z (the hero); its picture is the canvas `lap`
-const LW=1.12,LH=.7,LT=-.3,lapG=grp(sc,-.1,TY,.12);const ltx=new THREE.CanvasTexture(lap);ltx.colorSpace=THREE.SRGBColorSpace;ltx.minFilter=THREE.LinearFilter;ltx.generateMipmaps=false;
+const LW=opt.lw||1.12,LH=opt.lh||.7,LT=-.3,lapG=grp(sc,-.1,TY,.12);const ltx=new THREE.CanvasTexture(lap);ltx.colorSpace=THREE.SRGBColorSpace;ltx.minFilter=THREE.LinearFilter;ltx.generateMipmaps=false;
 const al=M('#C9CDD3',{metalness:.55,roughness:.34}),scrM=new THREE.MeshBasicMaterial({map:ltx,toneMapped:true,color:new THREE.Color(1.05,1.05,1.05)});
 add(box(LW+.08,.045,.82,.02),al,lapG,0,.023,0);{const kt=cv(512,256,(q)=>{q.fillStyle='#B9BEC5';q.fillRect(0,0,512,256);for(let r=0;r<5;r++)for(let c=0;c<13;c++){q.fillStyle='#2A2F38';q.beginPath();q.roundRect(8+c*38.5,8+r*48,33,40,6);q.fill()}});const k=add(new THREE.PlaneGeometry(1.02,.42),M('#fff',{map:kt,roughness:.6}),lapG,0,.0475,-.02,0);k.rotation.x=-Math.PI/2;k.rotation.z=Math.PI;const tp=add(new THREE.PlaneGeometry(.38,.2),M('#AEB3BA',{roughness:.3,metalness:.3}),lapG,0,.0475,-.29,0);tp.rotation.x=-Math.PI/2}
 const lid=grp(lapG,0,.045,.4);lid.rotation.x=.34;add(box(LW+.08,LH+.1,.03,.015),al,lid,0,LH/2+.05,.018);add(box(LW+.05,LH+.07,.006,.003),M('#14171C',{roughness:.3}),lid,0,LH/2+.05,.001);const scr=add(new THREE.PlaneGeometry(LW,LH),scrM,lid,0,LH/2+.05,-.004,0);scr.rotation.y=Math.PI;scr.castShadow=false;scr.userData.noAO=true;

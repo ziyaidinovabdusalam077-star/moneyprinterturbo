@@ -9,7 +9,7 @@
 # OUT = work folder outside the repository (default ~/desk-out). MP4 files are never committed.
 set -e
 P=$(cd "$(dirname "$0")/.." && pwd); LIB=${LIB:-$HOME/lemo-opuscar}; export LIB; OUT=${OUT:-$HOME/desk-out}; mkdir -p "$OUT"
-export PATH="$HOME/ffmpeg7/bin:$HOME/ffmpeg7:$PATH"; C=$1; F=$2; B="$OUT/$F"; S=1080x1920
+export PATH="$HOME/ffmpeg7/bin:$HOME/ffmpeg7:$PATH"; C=$1; F=$2; B="$OUT/$F"; S=${S:-1080x1920} # 16:9 videos: S=1920x1080
 quiet() { grep -v "ms$\|WebGL\|GL Driver\|^$" || true; }
 case $C in
 setup) python3 -m venv "$OUT/venv"; "$OUT/venv/bin/pip" install -q edge-tts numpy soundfile;;
