@@ -2,6 +2,8 @@
 
 Reference: `projects/cuba-skis-short/` ("They Packed Skis for Cuba in 1962"). The owner reported that viewers like its voice, text and picture, and wants every Short to be like this. Start a new Short from its `template.html` and `gen.py`; watch the reference before you begin.
 
+Second reference, for geography: `projects/mongolia-runaway-capital-short/`. The place itself is a scared or funny character with legs, the map is a warm relief with a glowing border, and the chase runs across the loop. The idea of "the city runs away" comes from a viral Short the owner sent on 2027-01-01 (1.1M views with 753 subscribers): one strange verb, a place as a hero, a number in the title. Take the method, never their character or drawings.
+
 Keep the style, change the content: a new object, new scenes, a new palette accent and a new kind of ending each time. Shorts that look like copies of one template bore viewers and can cost monetization.
 
 ## Loop: every Short, both types
