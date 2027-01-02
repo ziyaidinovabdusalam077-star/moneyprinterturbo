@@ -75,3 +75,11 @@
 **three** (lesson 5, skill / connector / plugin)
 - "Plugins are installable packages; one plugin can hold skills, MCP connectors, commands and agents; a skill or a connector can be added on its own": https://claude.com/docs/extend/overview (seen through search, 1 January 2027). A skill is a folder with a SKILL.md of instructions that Claude loads when it is relevant: same search.
 - The kitchen is our comparison. Grandma's soup and "2 g salt" are invented.
+
+**money** (Short "My only coworker is a crab", 3D room + screen)
+- All seen through search on 2 January 2027 (the pages did not open from here): new applicants from 1 February 2027 need 1,000 subscribers and 8,000 qualified watch hours in 365 days or 20 million qualified Shorts views in 90 days; channels already in the programme are not affected, but must accept the new terms by 31 January 2027 and need 10 million Shorts views in 90 days for Shorts ad money: https://support.google.com/youtube/answer/12843009 , https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/ . Until then 4,000 hours or 10 million: https://support.google.com/youtube/answer/72851
+- Share 55% long, 45% Shorts (of the Creator Pool part): https://support.google.com/youtube/answer/72902 , https://support.google.com/youtube/answer/12504220
+- AI is allowed, mass-produced, generic or repetitive videos are not paid: https://support.google.com/youtubecreatorstudio/answer/1311392 . "A hundred copies" is our wording.
+- Ad income per view differs a lot by country: https://dynamoi.com/data/youtube-adsense-rpm (not official). The coin stacks and the crowds are not to scale.
+- Animation that is clearly not real does not need the AI label: https://support.google.com/youtube/answer/14328491
+- The hero is our own blocky figure, no Roblox model or logo. "He never asks for a raise" is a joke: Claude Code is a paid product.

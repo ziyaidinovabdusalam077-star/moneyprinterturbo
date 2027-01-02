@@ -84,3 +84,7 @@ The owner wants these Shorts to teach: making videos with AI, services, GitHub r
 - Check commands in the official docs on the day. Say which plan or programs are needed.
 - One funny running example carries the lesson (the cat and the glass in `projects/lemo-tests/recipe/`).
 - Hero: Clawd, the Claude Code mascot; the pink clapperboard is a guest. Credit line in the description: fan-made, not affiliated.
+
+### 3D room + laptop (from 2 January 2027)
+
+The owner asked for a Short where he tells the lesson himself: a blocky 3D figure of him (own design, no Roblox logo or model) at a table, Clawd in 3D on the table, a decorated room, the camera moves and flies into the laptop, the lesson runs on the screen in the usual style, the camera comes back and the end is the first frame. 60-90 s. See `projects/lemo-tests/money/`: `room.js` is the room (pose of the figures, camera and lights come from `film.js`), `desk({ox})` draws the same film on a wide canvas for the laptop.

@@ -45,7 +45,8 @@ function desk(d){const E=(t,type,o={})=>d.ev.push({t,type,...o}),V=d.V;
   return{x:lerp(a[1],b[1],ss(u)),y:lerp(a[2],b[2],ss(u)),air:1,held:1}}
  const camT=track(d.cam),curT=track(d.cur);
  return function draw(t){let [cx,cy,z]=camT(t);if(d.camf)[cx,cy,z]=d.camf(t,[cx,cy,z]);
-  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.save();g.translate(540,860);g.scale(z,z);g.translate(-cx,-cy);g.imageSmoothingQuality='high';g.drawImage(wp,-460,-3000,2000,5200);
+  g.setTransform(1,0,0,1,d.ox||0,0);g.globalAlpha=1;g.save();g.translate(540,860);g.scale(z,z);g.translate(-cx,-cy);g.imageSmoothingQuality='high';g.drawImage(wp,-460,-3000,2000,5200);if(d.ox)for(const x of [3080,-920]){g.save();g.translate(x,0);g.scale(-1,1);g.drawImage(wp,-460,-3000,2000,5200);g.restore()} // d.ox: a wide canvas, the film is its middle 1080 px
+  
   g.save();g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=80;g.shadowOffsetY=30;rr(WX,WY,WW,WH,30,C.pane);g.restore();
   g.save();g.beginPath();g.roundRect(WX,WY,WW,WH,30);g.clip();const m=mpos(t);let k=0;while(k<d.TT.length-1&&t>=d.TT[k+1]+.13)k++;const tab=d.at?d.at[k]:k;
   g.save();g.beginPath();g.rect(WX,PY,WW,WH-PY+WY);g.clip();d.pane(k,t,m);
