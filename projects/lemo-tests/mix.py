@@ -1,11 +1,11 @@
-"""mix.py <film> <build dir> : original score + foley from events.json, voice from the build dir -> mix.wav"""
+"""mix.py <film> <build dir> : original score + foley from events.json, voice from the build dir -> mix.wav. <film> may be a path to another folder (../chile-noodle-short)"""
 import sys,json,os,numpy as np,soundfile as sf
 sys.path.insert(0,os.environ['LIB']+'/core/audio')
 import sfx
 from sfx import lp,bp,hp,noise,compress
 F,B=sys.argv[1:3];H=os.path.dirname(os.path.abspath(__file__));SR=48000;TAU=2*np.pi
 assert sfx.SR==SR
-T=json.load(open(f'{H}/{F}/timing.json'));EV=json.load(open(f'{B}/events.json'))['ev'];D=T['dur'];n=int(D*SR)+SR
+T=json.load(open(f'{H}/{F}/timing.json'));EV=json.load(open(f'{B}/events.json'))['ev'];D=T['dur'];F=os.path.basename(F);LOOP=F in('flam','zoo','chile-noodle-short');n=int(D*SR)+SR
 mus=np.zeros((n,2));fx=np.zeros((n,2));rng=np.random.default_rng(3)
 def put(b,x,t,g=1,pan=0):
     i=int(t*SR)
@@ -36,12 +36,15 @@ CFG={'factory':lambda:dict(bpm=116,ch=[[48,55,60,64],[45,52,57,60],[41,53,57,60]
  'mascot':lambda:dict(bpm=100,ch=[[48,55,59,64],[45,52,55,60],[41,53,57,60],[43,50,57,59]],stop=[(s('m5')-.05,W('m6','checked')),(W('m10','not')-.05,W('m10','watch')-.1),(W('m11','change')+.6,99)],lead='pulse'),
  'flam':lambda:dict(bpm=18*240/D,ch=[[45,57,60,64],[41,57,60,65],[48,55,60,64],[43,55,59,62]],stop=[(W('f3','creepy')-.05,W('f3','creepy')+.75),(W('f4','two')+.1,W('f4','two')+.7),(W('f8','number')+.05,W('f8','oops')-.3),(W('f10','you')-.1,W('f10','can',1)+.25)],lead='piz'),
  'zoo':lambda:dict(bpm=18*240/D,ch=[[41,57,60,65],[38,57,60,65],[46,58,62,65],[48,55,58,64]],stop=[(W('z3','plot')-.1,W('z3','elephants')),(W('z4','no')-.1,W('z4','ending')+.45),(W('z5','dead')-.05,W('z6','still')-.1),(W('z7','first')-.35,W('z7','first'))],lead='piz'),
+ 'chile-noodle-short':lambda:dict(bpm=27*240/D,ch=[[45,57,60,64],[43,55,59,62],[41,57,60,65],[40,56,59,64]],stop=[(s('c1')-.05,s('c1')+.95),(W('s7','nobody')-.1,W('s7','cared')+.3),(W('s9','suddenly'),W('s9','everybody')-.1),(s('c2')-.1,s('s11')-.1),(s('c3')-.1,s('s12')-.1),(W('s12','bolivia')-.1,s('b3')-.1),(s('c4')+.3,W('c4','ten')-.05)],lead='piz'),
  'pier':lambda:dict(bpm=118,ch=[[43,55,59,62],[40,52,55,59],[48,55,60,64],[50,54,57,62]],stop=[(W('p5','is')-.03,W('p5','gone')+.35),(W('p8','just')-.05,99)],lead='mar')}[F]()
-bt=60/CFG['bpm'];sil=lambda t:any(a<=t<b for a,b in CFG['stop']);end=D-.02 if F in('flam','zoo') else D-2.3
+bt=60/CFG['bpm'];sil=lambda t:any(a<=t<b for a,b in CFG['stop']);end=D-.02 if LOOP else D-2.3
 def pulse(m,d=.16,duty=.25,to=0):
     t=np.arange(int(d*SR))/SR;f=hz(m)*2**(to*t/d/12);x=np.where((np.cumsum(f)/SR)%1<duty,1.,-1.)*np.exp(-t/(d*.6));return fade(lp(x-x.mean(),6000),.002,.02)*.5
+def flute(m,d):
+    t=np.arange(int((d+.12)*SR))/SR;f=hz(m);v=1+.006*np.sin(TAU*5.2*t)*np.minimum(1,t/.2);ph=TAU*np.cumsum(f*v)/SR;x=np.sin(ph)+.22*np.sin(2*ph)+.1*np.sin(3*ph)+.25*bp(rng.standard_normal(len(t)),f*.9,f*2.2)*(.4+1.6*np.exp(-t*22));return fade(x*.5,.03,.1)
 MEL=[76,None,79,83,None,81,79,None,72,None,76,79,None,76,72,None,69,None,72,77,None,76,72,None,74,None,71,74,79,None,78,None]
-k=0;t=t00=0. if F in('flam','zoo') else .1
+k=0;t=t00=0. if LOOP else .1
 while t<end:
     c=CFG['ch'][(k//8)%4];q=k%8;e=min(1,.55+t/D*.6)
     if not sil(t):
@@ -77,6 +80,16 @@ while t<end:
             if q%4==0:put(mus,sfx.thump(1,70),t,.34)
             if q%4==2:put(mus,sfx.clack(1.2),t,.17,.1)
             put(mus,sfx.click(2.3),t,.06*(1+q%2),-.3)
+        elif F=='chile-noodle-short': # Andean: charango strum, bass drum, pan flute
+            war=s('s11')<t<s('b2') or s('s12')<t<W('s12','by')
+            if q in(0,3,4,6,7):[put(mus,tone(m+12,'piz'),t+i*.011,.3*e*(1 if q in(0,4) else .6),.35) for i,m in enumerate(c[1:]+[c[1]+12])]
+            if q in(0,3,6):put(mus,tone(c[0]-(12 if c[0]>42 else 0),'bas'),t,.8*e)
+            if q in(0,3,4):put(mus,sfx.thump(1,62),t,.34 if war else .22)
+            if war:put(mus,sfx.clack(1.6),t,.13,.2);put(mus,sfx.clack(1.9),t+bt/4,.07,.2)
+            elif q%4==2:put(mus,sfx.clack(1.4),t,.12,.2)
+            put(mus,sfx.click(2.2),t,.05*(1+q%2),-.35)
+            z=[76,None,74,72,74,None,72,69, 71,None,74,None,71,67,None,None, 72,None,74,76,77,None,76,72, 71,None,68,71,76,None,None,None][k%32]
+            if z and (k//32)%2==1 or z and t<s('s2'):put(mus,flute(z,bt*.9),t,.2*e,-.25)
         elif F in('mascot','flam','zoo'):
             if q in(0,3,6):[put(mus,tone(m+12,'cel'),t,.16 if q else .24,(i-1.5)/5) for i,m in enumerate(c[1:])]
             if q in(0,3,4,7):put(mus,tone(c[0]-12+(12 if q==7 else 0),'bas'),t,.75*e)
@@ -98,7 +111,7 @@ if F in('factory','panama','surtsey'):
 elif F=='pier':
     for i,m in enumerate((67,66,65,59)):put(mus,tone(m,'cla'),D-1.45+i*.22,.3)
     put(mus,tone(43,'bas'),D-.55,.5)
-elif F in('flam','zoo'):pass
+elif LOOP:pass
 elif F=='mascot':
     for i,m in enumerate((79,76,72,67)):put(mus,pulse(m,.2),D-1.75+i*.16,.16)
     put(mus,tone(48,'cel'),D-1.1,.35);put(mus,tone(64,'cel'),D-1.1,.2)
@@ -198,8 +211,9 @@ mm=np.abs(mus).max(1)>.004;mus*=.055/rms(mus.mean(1),mm)
 ir=np.exp(-np.arange(int(.9*SR))/SR/.22)*rng.standard_normal(int(.9*SR))*.02;from scipy.signal import fftconvolve as fc
 def rev(b):return b+np.stack([fc(b[:,1-c],np.roll(ir,c*311))[:n] for c in(0,1)],1)*.6
 fx*=.5
+if F=='chile-noodle-short':mus*=.66;fx*=.72
 mix=rev(mus)*(1-.5*env)+rev(fx)*(1-.35*env)+vv[:,None];
-if F in('flam','zoo'):# loop: what rings on after the end is laid over the start
+if LOOP:# loop: what rings on after the end is laid over the start
     q=int(round(D*SR));tail=mix[q:].copy();mix=mix[:q];mix[:len(tail)]+=tail*np.linspace(1,0,len(tail))[:,None]
 else:mix=mix[:int(D*SR)];mix[-int(.4*SR):]*=np.linspace(1,0,int(.4*SR))[:,None]
 mix=np.tanh(mix*1.1);sf.write(B+'/mix.wav',mix*.9/max(1e-6,np.abs(mix).max()),SR);print(F,'ok',round(D,2))

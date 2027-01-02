@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf8><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><canvas id=c width=1080 height=1920></canvas>
+<script type=module>
+for(const [n,u,w] of [['Ale','assets/alegreya-latin-800-normal.woff2','800'],['Arc','assets/Archivo.ttf','100 900']]){const q=new FontFace(n,`url(${u})`,{weight:w});await q.load();document.fonts.add(q)}
+const J=u=>fetch(u).then(r=>r.json()),I=async u=>{const i=new Image();i.src=u;await i.decode();return createImageBitmap(i)};
+const [T,D,S,m6,m7,i6,i7]=await Promise.all([J('timing.json'),J('script.json'),J('assets/shapes.json'),J('assets/map6.json'),J('assets/map7.json'),I('assets/map6.jpg'),I('assets/map7.jpg')]);
+const o=(await import('./film.js')).default({g:document.getElementById('c').getContext('2d'),T,D,S,maps:[[i6,m6],[i7,m7]]});
+window.DUR=T.dur;window.EV=o.ev.sort((a,b)=>a.t-b.t);window.render=o.draw;o.draw(0);window.READY=true;
+</script>
