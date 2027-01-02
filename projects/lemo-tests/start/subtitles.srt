@@ -1,0 +1,575 @@
+1
+00:00:00,488 --> 00:00:02,723
+If I had to start a YouTube channel from zero today,
+
+2
+00:00:02,723 --> 00:00:04,535
+I'd need three things.
+
+3
+00:00:04,535 --> 00:00:07,481
+A laptop, an idea, and this crab.
+
+4
+00:00:07,817 --> 00:00:08,985
+His name is Clawd.
+
+5
+00:00:08,985 --> 00:00:11,184
+He works in a tool called Claude Code,
+
+6
+00:00:11,184 --> 00:00:13,172
+and he made the video you're watching right now.
+
+7
+00:00:13,510 --> 00:00:14,410
+In the next five minutes,
+
+8
+00:00:14,410 --> 00:00:17,114
+we set him up, make a first video together,
+
+9
+00:00:17,114 --> 00:00:18,465
+and open a channel.
+
+10
+00:00:18,465 --> 00:00:19,354
+All from zero.
+
+11
+00:00:19,689 --> 00:00:20,916
+You don't need a camera.
+
+12
+00:00:20,916 --> 00:00:22,220
+You don't need to write code.
+
+13
+00:00:22,220 --> 00:00:23,716
+But you do have to check his work.
+
+14
+00:00:23,716 --> 00:00:24,631
+You'll see why.
+
+15
+00:00:24,922 --> 00:00:25,778
+Come closer.
+
+16
+00:00:26,661 --> 00:00:27,995
+So, what is Claude Code?
+
+17
+00:00:27,995 --> 00:00:30,065
+A normal chatbot gives you text.
+
+18
+00:00:30,065 --> 00:00:32,597
+Claude Code works in a folder on your computer.
+
+19
+00:00:32,597 --> 00:00:35,049
+It makes files, runs programs,
+
+20
+00:00:35,049 --> 00:00:36,581
+and fixes its own mistakes.
+
+21
+00:00:36,915 --> 00:00:38,206
+That's why it can make a video.
+
+22
+00:00:38,206 --> 00:00:40,591
+Because a video is just a pile of files:
+
+23
+00:00:40,591 --> 00:00:43,264
+words, sound, and pictures.
+
+24
+00:00:43,597 --> 00:00:45,079
+One thing before we start.
+
+25
+00:00:45,079 --> 00:00:46,704
+It's not in the free plan.
+
+26
+00:00:46,704 --> 00:00:49,763
+The cheapest personal plan with Claude Code is Pro:
+
+27
+00:00:49,763 --> 00:00:51,015
+twenty dollars a month.
+
+28
+00:00:51,500 --> 00:00:52,866
+There are two ways in.
+
+29
+00:00:52,866 --> 00:00:55,743
+The easy one: download the Claude desktop app,
+
+30
+00:00:55,743 --> 00:00:58,112
+sign in, and click the tab called Code.
+
+31
+00:00:58,446 --> 00:01:00,240
+The other one is the terminal.
+
+32
+00:01:00,240 --> 00:01:01,296
+It's a single line.
+
+33
+00:01:01,296 --> 00:01:03,930
+Paste it, press Enter, then type:
+
+34
+00:01:03,930 --> 00:01:04,623
+claude.
+
+35
+00:01:05,010 --> 00:01:06,605
+Now make an empty folder.
+
+36
+00:01:06,605 --> 00:01:07,964
+Call it: my channel.
+
+37
+00:01:07,964 --> 00:01:09,413
+Open it in Claude Code.
+
+38
+00:01:09,413 --> 00:01:10,550
+This is his desk now.
+
+39
+00:01:10,888 --> 00:01:13,031
+And decide how much freedom he gets.
+
+40
+00:01:13,031 --> 00:01:17,706
+In manual mode, he asks before he changes a file or runs a command.
+
+41
+00:01:17,706 --> 00:01:18,419
+Start there.
+
+42
+00:01:18,902 --> 00:01:20,384
+Time for the first video.
+
+43
+00:01:20,384 --> 00:01:22,509
+And here's the easiest mistake to make.
+
+44
+00:01:22,509 --> 00:01:24,804
+You type: make me a viral video.
+
+45
+00:01:25,238 --> 00:01:26,354
+You'll get something.
+
+46
+00:01:26,354 --> 00:01:27,391
+You won't like it.
+
+47
+00:01:27,391 --> 00:01:28,963
+So go step by step instead.
+
+48
+00:01:29,362 --> 00:01:31,118
+Step one, the topic.
+
+49
+00:01:31,118 --> 00:01:33,957
+Look for a small question with a surprising answer.
+
+50
+00:01:33,957 --> 00:01:35,321
+The crab picked this one:
+
+51
+00:01:35,321 --> 00:01:36,920
+why does Swiss cheese have holes?
+
+52
+00:01:37,318 --> 00:01:38,861
+Step two, the script.
+
+53
+00:01:38,861 --> 00:01:40,989
+Ask for five first lines,
+
+54
+00:01:40,989 --> 00:01:42,636
+and choose one yourself.
+
+55
+00:01:42,636 --> 00:01:43,645
+We took this one.
+
+56
+00:01:43,645 --> 00:01:45,730
+Swiss cheese was losing its holes,
+
+57
+00:01:45,730 --> 00:01:46,976
+and nobody knew why.
+
+58
+00:01:47,376 --> 00:01:49,233
+Step three, the facts.
+
+59
+00:01:49,233 --> 00:01:51,184
+Ask for a link to every claim,
+
+60
+00:01:51,184 --> 00:01:52,459
+and open the links.
+
+61
+00:01:52,459 --> 00:01:54,194
+Ours leads to a Swiss lab.
+
+62
+00:01:54,194 --> 00:01:56,541
+Tiny bits of hay fall into the milk,
+
+63
+00:01:56,541 --> 00:01:58,129
+and the holes grow around them.
+
+64
+00:01:58,129 --> 00:01:59,933
+Cleaner milk, fewer holes.
+
+65
+00:02:00,309 --> 00:02:02,347
+No link? The line goes out.
+
+66
+00:02:02,347 --> 00:02:04,148
+An AI can sound very sure,
+
+67
+00:02:04,148 --> 00:02:05,305
+and still be wrong.
+
+68
+00:02:05,305 --> 00:02:06,408
+Checking is your job.
+
+69
+00:02:06,799 --> 00:02:08,427
+Step four, the voice.
+
+70
+00:02:08,427 --> 00:02:10,115
+The computer reads the script,
+
+71
+00:02:10,115 --> 00:02:12,423
+and writes down when every word starts.
+
+72
+00:02:12,776 --> 00:02:14,543
+Step five, the pictures.
+
+73
+00:02:14,543 --> 00:02:16,652
+Ask him to draw each scene with code,
+
+74
+00:02:16,652 --> 00:02:18,719
+and to move things exactly on the word.
+
+75
+00:02:18,719 --> 00:02:21,406
+So when the voice says: holes...
+
+76
+00:02:22,495 --> 00:02:24,998
+Step six. Watch it, and complain.
+
+77
+00:02:24,998 --> 00:02:26,928
+The cheese is too small.
+
+78
+00:02:26,928 --> 00:02:28,869
+Too slow. Not funny.
+
+79
+00:02:28,869 --> 00:02:31,363
+He doesn't get tired, and he doesn't get offended.
+
+80
+00:02:31,747 --> 00:02:34,025
+When it's good, he saves one file.
+
+81
+00:02:34,025 --> 00:02:35,143
+That's your first video.
+
+82
+00:02:35,681 --> 00:02:37,974
+Now the trick that saves the most time.
+
+83
+00:02:37,974 --> 00:02:39,620
+Everything you just explained to him,
+
+84
+00:02:39,620 --> 00:02:40,983
+write it down once.
+
+85
+00:02:40,983 --> 00:02:43,143
+In a file called Claude dot M D.
+
+86
+00:02:43,485 --> 00:02:45,436
+He reads it every time he starts.
+
+87
+00:02:45,436 --> 00:02:48,467
+Your style, your voice, your rules.
+
+88
+00:02:48,467 --> 00:02:51,040
+So the second video begins where the first one ended.
+
+89
+00:02:51,369 --> 00:02:54,206
+Want more? Add a skill, that's a recipe.
+
+90
+00:02:54,206 --> 00:02:56,896
+Or a plugin, that's a box of recipes.
+
+91
+00:02:56,896 --> 00:02:57,745
+Just check who made it.
+
+92
+00:02:58,620 --> 00:03:00,531
+OK. We have a video.
+
+93
+00:03:00,531 --> 00:03:03,344
+But so far, only the crab and I have seen it.
+
+94
+00:03:03,344 --> 00:03:04,101
+Let's fix that.
+
+95
+00:03:04,985 --> 00:03:06,309
+You need a Google account.
+
+96
+00:03:06,309 --> 00:03:08,470
+Sign in to YouTube on a computer.
+
+97
+00:03:08,470 --> 00:03:10,866
+Click your picture, then Settings,
+
+98
+00:03:10,866 --> 00:03:12,930
+then add or manage channels.
+
+99
+00:03:12,930 --> 00:03:13,932
+And create a channel.
+
+100
+00:03:14,315 --> 00:03:16,263
+Pick a name people can say out loud.
+
+101
+00:03:16,263 --> 00:03:18,102
+Add a handle and a picture.
+
+102
+00:03:18,102 --> 00:03:19,196
+You can change them later.
+
+103
+00:03:19,530 --> 00:03:21,230
+Then verify your phone number,
+
+104
+00:03:21,230 --> 00:03:24,164
+at youtube dot com slash verify.
+
+105
+00:03:24,164 --> 00:03:26,147
+That unlocks your own thumbnails,
+
+106
+00:03:26,147 --> 00:03:28,358
+and videos longer than fifteen minutes.
+
+107
+00:03:28,845 --> 00:03:31,584
+Now press Create, and upload the file.
+
+108
+00:03:31,584 --> 00:03:33,840
+A title can have a hundred characters.
+
+109
+00:03:33,840 --> 00:03:34,678
+You don't need them all.
+
+110
+00:03:35,014 --> 00:03:37,096
+The thumbnail: one big picture,
+
+111
+00:03:37,096 --> 00:03:40,362
+a few words. And never the same words as the title.
+
+112
+00:03:40,694 --> 00:03:43,516
+YouTube will ask if the video is made for kids.
+
+113
+00:03:43,516 --> 00:03:44,493
+Answer honestly.
+
+114
+00:03:44,831 --> 00:03:46,188
+And if something looks real,
+
+115
+00:03:46,188 --> 00:03:48,149
+but isn't, tell YouTube.
+
+116
+00:03:48,149 --> 00:03:50,465
+A cartoon cheese doesn't need that label.
+
+117
+00:03:50,803 --> 00:03:52,552
+Save it as private first.
+
+118
+00:03:52,552 --> 00:03:53,939
+Watch it once on your phone.
+
+119
+00:03:53,939 --> 00:03:54,895
+Then make it public.
+
+120
+00:03:55,490 --> 00:03:56,434
+And the money?
+
+121
+00:03:56,434 --> 00:03:57,528
+Not on day one.
+
+122
+00:03:57,528 --> 00:04:00,161
+From February first, twenty twenty-seven,
+
+123
+00:04:00,161 --> 00:04:02,766
+a new channel needs a thousand subscribers,
+
+124
+00:04:02,766 --> 00:04:05,177
+plus eight thousand watch hours in a year,
+
+125
+00:04:05,177 --> 00:04:07,794
+or twenty million Shorts views in ninety days.
+
+126
+00:04:08,178 --> 00:04:09,458
+So don't count money.
+
+127
+00:04:09,458 --> 00:04:10,761
+Count videos.
+
+128
+00:04:10,761 --> 00:04:12,739
+One good one, then a better one.
+
+129
+00:04:12,739 --> 00:04:14,693
+YouTube pays for original work,
+
+130
+00:04:14,693 --> 00:04:16,211
+not for a hundred copies.
+
+131
+00:04:16,617 --> 00:04:17,687
+Here's your first week.
+
+132
+00:04:17,687 --> 00:04:19,364
+Day one, install.
+
+133
+00:04:19,364 --> 00:04:21,245
+Day two, script and facts.
+
+134
+00:04:21,245 --> 00:04:23,965
+Day three, voice and pictures.
+
+135
+00:04:23,965 --> 00:04:25,236
+Day four, fix it.
+
+136
+00:04:25,236 --> 00:04:27,545
+Day five, open the channel.
+
+137
+00:04:27,545 --> 00:04:29,054
+Day six, upload.
+
+138
+00:04:29,054 --> 00:04:31,328
+Day seven... eat some cheese.
+
+139
+00:04:32,218 --> 00:04:33,569
+And that's the whole plan.
+
+140
+00:04:33,569 --> 00:04:36,849
+Every command and every prompt is in the description.
+
+141
+00:04:37,186 --> 00:04:39,124
+So what will your first video be about?
+
+142
+00:04:39,124 --> 00:04:40,541
+Tell us in the comments.
+
+143
+00:04:40,541 --> 00:04:42,634
+The crab will pretend he doesn't care.
+
+144
+00:04:43,071 --> 00:04:44,017
+See you in the next one.

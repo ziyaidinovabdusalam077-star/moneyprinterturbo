@@ -1,0 +1,91 @@
+1
+00:00:00,082 --> 00:00:01,273
+This isn't a picture.
+
+2
+00:00:01,273 --> 00:00:02,350
+It's a message.
+
+3
+00:00:02,350 --> 00:00:03,959
+And you can build one from scratch.
+
+4
+00:00:04,245 --> 00:00:05,803
+Start with two words.
+
+5
+00:00:05,803 --> 00:00:06,765
+Send pizza.
+
+6
+00:00:07,100 --> 00:00:09,272
+Computers don't read letters.
+
+7
+00:00:09,272 --> 00:00:12,646
+So every letter becomes eight ones and zeros.
+
+8
+00:00:12,879 --> 00:00:14,399
+One is a black square.
+
+9
+00:00:14,399 --> 00:00:15,453
+Zero is white.
+
+10
+00:00:15,791 --> 00:00:16,884
+Now the frame.
+
+11
+00:00:16,884 --> 00:00:19,584
+Three big corners, so the camera finds it.
+
+12
+00:00:19,584 --> 00:00:22,463
+And two dotted lines, to count the squares.
+
+13
+00:00:22,790 --> 00:00:24,051
+Then pour the message in.
+
+14
+00:00:24,051 --> 00:00:25,481
+Bottom right, up and down,
+
+15
+00:00:25,481 --> 00:00:26,327
+like a snake.
+
+16
+00:00:26,620 --> 00:00:28,940
+The rest is backup, in case it gets dirty.
+
+17
+00:00:29,274 --> 00:00:31,549
+But big blobs confuse the scanner.
+
+18
+00:00:31,549 --> 00:00:34,157
+So it tries eight patterns of flipped squares,
+
+19
+00:00:34,157 --> 00:00:35,864
+and keeps the cleanest one.
+
+20
+00:00:36,196 --> 00:00:36,988
+Now scan it.
+
+21
+00:00:37,738 --> 00:00:38,313
+Pizza!
+
+22
+00:00:38,707 --> 00:00:41,464
+So if anyone asks why you're drawing tiny squares,
+
+23
+00:00:41,464 --> 00:00:42,336
+just tell them,

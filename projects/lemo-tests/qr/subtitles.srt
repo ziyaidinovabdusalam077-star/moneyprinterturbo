@@ -1,0 +1,83 @@
+1
+00:00:00,084 --> 00:00:03,299
+You can destroy almost a third of the data in this code.
+
+2
+00:00:03,299 --> 00:00:04,459
+And it still works.
+
+3
+00:00:04,804 --> 00:00:05,976
+Here's the weird part.
+
+4
+00:00:05,976 --> 00:00:07,875
+He just ate almost the whole message.
+
+5
+00:00:08,210 --> 00:00:10,238
+So how do you read something that isn't there?
+
+6
+00:00:10,238 --> 00:00:12,799
+Look closer. This bit was the message.
+
+7
+00:00:12,799 --> 00:00:14,027
+And all this?
+
+8
+00:00:14,027 --> 00:00:14,620
+Backup.
+
+9
+00:00:14,956 --> 00:00:18,755
+It's math. Lose a piece, and the others work out what it was.
+
+10
+00:00:19,036 --> 00:00:22,113
+Like that one friend who remembers every text you deleted.
+
+11
+00:00:22,546 --> 00:00:23,809
+Why so careful?
+
+12
+00:00:23,809 --> 00:00:25,568
+It was made for car factories,
+
+13
+00:00:25,568 --> 00:00:27,029
+in nineteen ninety-four.
+
+14
+00:00:27,029 --> 00:00:29,678
+Oil. Dirt. Greasy hands.
+
+15
+00:00:30,022 --> 00:00:31,403
+But it has a weak spot.
+
+16
+00:00:31,403 --> 00:00:33,412
+These squares tell the scanner where to look.
+
+17
+00:00:33,643 --> 00:00:34,780
+Lose just one...
+
+18
+00:00:34,780 --> 00:00:35,489
+and nothing.
+
+19
+00:00:36,276 --> 00:00:37,656
+So chew carefully.
+
+20
+00:00:37,656 --> 00:00:39,672
+And when the waiter asks what happened to the menu,
+
+21
+00:00:39,672 --> 00:00:40,503
+just say,

@@ -1,0 +1,83 @@
+1
+00:00:00,082 --> 00:00:01,845
+I found a cool project on GitHub.
+
+2
+00:00:01,845 --> 00:00:02,446
+Now what?
+
+3
+00:00:02,729 --> 00:00:04,223
+It's a wall of files.
+
+4
+00:00:04,223 --> 00:00:05,417
+Where's the download button?
+
+5
+00:00:05,755 --> 00:00:09,201
+Relax. Copy the link, and give it to your AI agent.
+
+6
+00:00:09,577 --> 00:00:11,290
+First, ask: what is this,
+
+7
+00:00:11,290 --> 00:00:12,501
+in plain words?
+
+8
+00:00:12,501 --> 00:00:14,150
+It lets your cactus text you.
+
+9
+00:00:14,150 --> 00:00:14,914
+Nice.
+
+10
+00:00:15,248 --> 00:00:17,264
+Second: is it safe?
+
+11
+00:00:17,264 --> 00:00:19,094
+Who made it? What will it run?
+
+12
+00:00:19,094 --> 00:00:20,234
+And is there a license?
+
+13
+00:00:20,512 --> 00:00:22,507
+No license? Then you can look,
+
+14
+00:00:22,507 --> 00:00:24,212
+but it's not yours to reuse.
+
+15
+00:00:24,595 --> 00:00:27,124
+Third: run it, and fix whatever breaks.
+
+16
+00:00:28,007 --> 00:00:30,250
+It works. My cactus can text!
+
+17
+00:00:30,985 --> 00:00:31,512
+A lot.
+
+18
+00:00:32,305 --> 00:00:33,437
+So change it.
+
+19
+00:00:33,437 --> 00:00:34,985
+Ask for one text a day.
+
+20
+00:00:34,985 --> 00:00:35,542
+Done.
+
+21
+00:00:36,027 --> 00:00:38,279
+And next week, a friend sends you this:

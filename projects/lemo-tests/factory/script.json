@@ -1,0 +1,45 @@
+{
+ "voice": "en-US-AndrewMultilingualNeural",
+ "segments": [
+  {
+   "id": "a1",
+   "text": "Can a factory of AI tools make money on YouTube? Yes. But there's one door it can't cheat.",
+   "gap": 0.35
+  },
+  {
+   "id": "a2",
+   "text": "An idea goes in. One tool helps you research. One speaks. One draws.",
+   "gap": 0.35
+  },
+  {
+   "id": "a3",
+   "text": "Then comes the inspector. A hundred copies of the same template? Rejected.",
+   "gap": 0.45
+  },
+  {
+   "id": "a4",
+   "text": "YouTube doesn't ban AI. It just won't pay for mass-produced, repetitive videos.",
+   "gap": 0.35
+  },
+  {
+   "id": "a5",
+   "text": "So add what the machines can't. Your own angle, checked facts, and a story.",
+   "gap": 0.4
+  },
+  {
+   "id": "a6",
+   "text": "Next, the toll gate. One thousand subscribers, and eight thousand watch hours in a year. That's the new rule from February, twenty twenty-seven.",
+   "gap": 0.35
+  },
+  {
+   "id": "a7",
+   "text": "Then the ads start paying. On long videos, you keep fifty-five percent.",
+   "gap": 0.4
+  },
+  {
+   "id": "a8",
+   "text": "So let the robots do the work. You still have to be the interesting one.",
+   "gap": 2.2
+  }
+ ]
+}

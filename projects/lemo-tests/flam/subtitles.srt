@@ -1,0 +1,95 @@
+1
+00:00:00,083 --> 00:00:01,862
+Nobody filmed this video.
+
+2
+00:00:01,862 --> 00:00:02,916
+Nobody drew it.
+
+3
+00:00:02,916 --> 00:00:04,168
+And this voice?
+
+4
+00:00:04,168 --> 00:00:04,998
+Not human.
+
+5
+00:00:05,284 --> 00:00:07,279
+It all started with one sentence.
+
+6
+00:00:07,279 --> 00:00:09,257
+Why do flamingos stand on one leg?
+
+7
+00:00:09,705 --> 00:00:11,761
+First, the AI reads.
+
+8
+00:00:11,761 --> 00:00:13,204
+And it finds something creepy.
+
+9
+00:00:13,484 --> 00:00:15,995
+Even a dead flamingo can stand on one leg.
+
+10
+00:00:15,995 --> 00:00:17,042
+But not on two.
+
+11
+00:00:18,033 --> 00:00:19,019
+That's the hook.
+
+12
+00:00:19,019 --> 00:00:20,461
+Boring lines get deleted.
+
+13
+00:00:20,793 --> 00:00:22,167
+Next, the voice.
+
+14
+00:00:22,167 --> 00:00:23,804
+Every word gets an exact time.
+
+15
+00:00:24,097 --> 00:00:25,916
+Because every picture is code.
+
+16
+00:00:25,916 --> 00:00:27,986
+Say leg, and the leg goes up.
+
+17
+00:00:28,423 --> 00:00:29,526
+Change one number.
+
+18
+00:00:29,526 --> 00:00:30,096
+Oops.
+
+19
+00:00:31,230 --> 00:00:33,575
+Then it draws more than twelve hundred frames,
+
+20
+00:00:33,575 --> 00:00:34,510
+one by one.
+
+21
+00:00:34,854 --> 00:00:36,794
+But it can't tell if a joke is funny.
+
+22
+00:00:36,794 --> 00:00:37,520
+You can.
+
+23
+00:00:38,261 --> 00:00:40,317
+So when a friend asks who made this,
+
+24
+00:00:40,317 --> 00:00:41,272
+tell the truth.

@@ -1,0 +1,75 @@
+1
+00:00:00,089 --> 00:00:03,458
+Two commands, and my AI learned to make films.
+
+2
+00:00:03,458 --> 00:00:04,146
+Watch.
+
+3
+00:00:04,432 --> 00:00:06,714
+Before. I ask for a film about a potato.
+
+4
+00:00:06,714 --> 00:00:08,802
+And I get... a potato.
+
+5
+00:00:09,544 --> 00:00:10,641
+So I give it a plugin.
+
+6
+00:00:10,641 --> 00:00:12,480
+That's a box of new skills.
+
+7
+00:00:12,480 --> 00:00:14,274
+This one is free on GitHub.
+
+8
+00:00:14,603 --> 00:00:16,603
+Command one adds the shop.
+
+9
+00:00:16,603 --> 00:00:18,230
+Command two takes the box home.
+
+10
+00:00:18,562 --> 00:00:20,803
+Then restart, and ask again.
+
+11
+00:00:20,803 --> 00:00:22,848
+Same AI. Same potato.
+
+12
+00:00:23,175 --> 00:00:25,391
+Neon potato. Blueprint potato.
+
+13
+00:00:25,391 --> 00:00:27,491
+Potato... in space.
+
+14
+00:00:28,080 --> 00:00:31,685
+But careful. A plugin can run code on your computer.
+
+15
+00:00:31,685 --> 00:00:33,786
+So check who made it, and look inside.
+
+16
+00:00:34,125 --> 00:00:34,983
+Don't like it?
+
+17
+00:00:34,983 --> 00:00:36,252
+One command, and it's gone.
+
+18
+00:00:36,691 --> 00:00:39,856
+And when your family asks why there are nine films about a potato,
+
+19
+00:00:39,856 --> 00:00:40,658
+just say,

@@ -1,0 +1,79 @@
+1
+00:00:00,085 --> 00:00:02,181
+I made this video without a camera,
+
+2
+00:00:02,181 --> 00:00:03,651
+and without an editing app.
+
+3
+00:00:03,651 --> 00:00:04,596
+Here's the recipe.
+
+4
+00:00:04,876 --> 00:00:06,915
+One. Don't ask for a video.
+
+5
+00:00:06,915 --> 00:00:09,680
+Ask for a script, and five first lines.
+
+6
+00:00:09,680 --> 00:00:10,528
+Pick the best.
+
+7
+00:00:10,815 --> 00:00:13,329
+Two. Ask for a link to every fact.
+
+8
+00:00:13,329 --> 00:00:14,880
+No link? It's gone.
+
+9
+00:00:15,336 --> 00:00:17,598
+Three. Turn it into a voice,
+
+10
+00:00:17,598 --> 00:00:19,881
+and save the time of every word.
+
+11
+00:00:20,231 --> 00:00:22,824
+Four. Ask for code that draws the scene.
+
+12
+00:00:22,824 --> 00:00:24,769
+So when the voice says glass...
+
+13
+00:00:25,972 --> 00:00:28,028
+Five. Watch it, and complain.
+
+14
+00:00:28,028 --> 00:00:29,195
+The cat's too small.
+
+15
+00:00:29,928 --> 00:00:30,498
+Too big.
+
+16
+00:00:31,231 --> 00:00:32,432
+Then save the file.
+
+17
+00:00:32,432 --> 00:00:32,962
+Done.
+
+18
+00:00:33,304 --> 00:00:35,347
+The full prompt is in the description.
+
+19
+00:00:35,347 --> 00:00:37,485
+And if anyone asks which camera you used,
+
+20
+00:00:37,485 --> 00:00:38,349
+just say,

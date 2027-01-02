@@ -1,0 +1,12 @@
+{"voice":"en-US-AndrewMultilingualNeural","segments":[
+{"id": "g1", "text": "I found a cool project on GitHub. Now what?", "gap": 0.3},
+{"id": "g2", "text": "It's a wall of files. Where's the download button?", "gap": 0.35},
+{"id": "g3", "text": "Relax. Copy the link, and give it to your AI agent.", "gap": 0.35},
+{"id": "g4", "text": "First, ask: what is this, in plain words? It lets your cactus text you. Nice.", "gap": 0.35},
+{"id": "g5", "text": "Second: is it safe? Who made it? What will it run? And is there a license?", "gap": 0.3},
+{"id": "g6", "text": "No license? Then you can look, but it's not yours to reuse.", "gap": 0.35},
+{"id": "g7", "text": "Third: run it, and fix whatever breaks.", "gap": 0.9},
+{"id": "g8", "text": "It works. My cactus can text!", "gap": 0.75},
+{"id": "g9", "text": "A lot.", "gap": 0.8},
+{"id": "g10", "text": "So change it. Ask for one text a day. Done.", "gap": 0.5},
+{"id": "g11", "text": "And next week, a friend sends you this:", "gap": 0.14}]}

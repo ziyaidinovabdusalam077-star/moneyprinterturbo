@@ -1,0 +1,12 @@
+{"voice":"en-US-AndrewMultilingualNeural","segments":[
+{"id": "b1", "text": "This isn't a picture. It's a message. And you can build one from scratch.", "gap": 0.3},
+{"id": "b2", "text": "Start with two words. Send pizza.", "gap": 0.35},
+{"id": "b3", "text": "Computers don't read letters. So every letter becomes eight ones and zeros.", "gap": 0.25},
+{"id": "b4", "text": "One is a black square. Zero is white.", "gap": 0.35},
+{"id": "b5", "text": "Now the frame. Three big corners, so the camera finds it. And two dotted lines, to count the squares.", "gap": 0.35},
+{"id": "b6", "text": "Then pour the message in. Bottom right, up and down, like a snake.", "gap": 0.3},
+{"id": "b7", "text": "The rest is backup, in case it gets dirty.", "gap": 0.35},
+{"id": "b8", "text": "But big blobs confuse the scanner. So it tries eight patterns of flipped squares, and keeps the cleanest one.", "gap": 0.35},
+{"id": "b9", "text": "Now scan it.", "gap": 0.75},
+{"id": "b10", "text": "Pizza!", "gap": 0.4},
+{"id": "b11", "text": "So if anyone asks why you're drawing tiny squares, just tell them,", "gap": 0.12}]}

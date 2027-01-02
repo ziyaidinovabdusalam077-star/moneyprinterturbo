@@ -1,0 +1,91 @@
+1
+00:00:00,103 --> 00:00:01,767
+Skill. Connector.
+
+2
+00:00:01,767 --> 00:00:03,553
+Plugin. They sound the same.
+
+3
+00:00:03,553 --> 00:00:04,102
+They're not.
+
+4
+00:00:04,438 --> 00:00:05,556
+Picture a kitchen.
+
+5
+00:00:05,556 --> 00:00:07,265
+Your AI is the cook.
+
+6
+00:00:07,265 --> 00:00:09,213
+But it has never made your grandma's soup.
+
+7
+00:00:09,549 --> 00:00:11,004
+So you hand it a recipe.
+
+8
+00:00:11,004 --> 00:00:12,060
+That's a skill.
+
+9
+00:00:12,060 --> 00:00:14,112
+It tells the AI how you do things.
+
+10
+00:00:14,448 --> 00:00:17,242
+Now it needs carrots, and the fridge is locked.
+
+11
+00:00:17,242 --> 00:00:19,188
+Open it. That's a connector:
+
+12
+00:00:19,188 --> 00:00:20,503
+a door to your stuff.
+
+13
+00:00:20,831 --> 00:00:22,370
+No time to write recipes?
+
+14
+00:00:22,370 --> 00:00:23,936
+Get a box from someone else.
+
+15
+00:00:23,936 --> 00:00:26,685
+Recipes, tools, even a door.
+
+16
+00:00:26,685 --> 00:00:27,431
+That's a plugin.
+
+17
+00:00:27,776 --> 00:00:29,109
+So: doesn't know how?
+
+18
+00:00:29,109 --> 00:00:30,886
+Skill. Can't reach it?
+
+19
+00:00:30,886 --> 00:00:32,737
+Connector. Want it ready-made?
+
+20
+00:00:32,737 --> 00:00:33,275
+Plugin.
+
+21
+00:00:33,657 --> 00:00:35,670
+And one tip. Never write:
+
+22
+00:00:35,670 --> 00:00:36,541
+add some salt.
+
+23
+00:00:38,026 --> 00:00:39,850
+So remember these three words:
