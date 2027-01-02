@@ -44,13 +44,14 @@ CFG={'factory':lambda:dict(bpm=116,ch=[[48,55,60,64],[45,52,57,60],[41,53,57,60]
  'connect':lambda:dict(bpm=17*240/D,ch=[[43,55,59,62],[40,55,59,64],[48,55,60,64],[50,57,60,66]],stop=[(W('c1','and')-.05,W('c1','pizza')),(W('c6','and'),W('c6','oh')+.55),(W('c7','door'),s('c8')-.05)],lead='piz'),
  'three':lambda:dict(bpm=17*240/D,ch=[[41,57,60,64],[45,57,60,64],[46,58,62,65],[48,55,58,64]],stop=[(W('k2','but')-.05,s('k3')-.05),(W('k4','locked')-.05,W('k4','open')),(W('k7','add')-.05,W('k7','salt')+.15)],lead='piz'),
  'money':lambda:dict(bpm=30*240/D,ch=[[48,55,60,64],[45,57,60,64],[41,57,60,65],[43,55,59,65]],stop=[(W('m6','hundred')-.05,W('m6','same')+.5),(W('m8','oh')-.05,W('m8','double')+.15),(W('m10','is'),s('m11')-.1)],lead='piz'),
+ 'igra':lambda:dict(bpm=round(D*112/240)*240/D,ch=[[43,55,59,62],[40,55,59,64],[48,55,60,64],[50,57,60,66]],stop=[(W('i1','а')-.05,W('i1','работает')+.1),(W('i8','ай')-.05,s('i9')-.1)],lead='piz'),
  'start':lambda:dict(bpm=92,ch=[[48,55,60,64],[45,57,60,64],[41,57,60,65],[43,55,59,62]],stop=[(W('d2','you')-.1,W('d2','so')-.1),(W('d6','no')-.05,W('d6','goes')+.5),(W('d8','holes')-.1,s('d9')-.1)],lead='piz'),
  'pier':lambda:dict(bpm=118,ch=[[43,55,59,62],[40,52,55,59],[48,55,60,64],[50,54,57,62]],stop=[(W('p5','is')-.03,W('p5','gone')+.35),(W('p8','just')-.05,99)],lead='mar')}[F]()
-bt=60/CFG['bpm'];sil=lambda t:any(a<=t<b for a,b in CFG['stop']);end=D-.02 if F in('flam','zoo','qr','qrmake','recipe','plugin','repo','connect','three','money') else D-2.3
+bt=60/CFG['bpm'];sil=lambda t:any(a<=t<b for a,b in CFG['stop']);end=D-.02 if F in('flam','zoo','qr','qrmake','recipe','plugin','repo','connect','three','money','igra') else D-2.3
 def pulse(m,d=.16,duty=.25,to=0):
     t=np.arange(int(d*SR))/SR;f=hz(m)*2**(to*t/d/12);x=np.where((np.cumsum(f)/SR)%1<duty,1.,-1.)*np.exp(-t/(d*.6));return fade(lp(x-x.mean(),6000),.002,.02)*.5
 MEL=[76,None,79,83,None,81,79,None,72,None,76,79,None,76,72,None,69,None,72,77,None,76,72,None,74,None,71,74,79,None,78,None]
-k=0;t=t00=0. if F in('flam','zoo','qr','qrmake','recipe','plugin','repo','connect','three','money') else .1
+k=0;t=t00=0. if F in('flam','zoo','qr','qrmake','recipe','plugin','repo','connect','three','money','igra') else .1
 while t<end:
     c=CFG['ch'][(k//8)%4]
     if F=='start':c=[m+[0,5,-2,3][(k//128)%4] for m in c] # long video: a new key every 16 bars
@@ -88,13 +89,13 @@ while t<end:
             if q%4==0:put(mus,sfx.thump(1,70),t,.34)
             if q%4==2:put(mus,sfx.clack(1.2),t,.17,.1)
             put(mus,sfx.click(2.3),t,.06*(1+q%2),-.3)
-        elif F in('mascot','flam','zoo','qr','qrmake','recipe','plugin','repo','connect','three','money','start'):
+        elif F in('mascot','flam','zoo','qr','qrmake','recipe','plugin','repo','connect','three','money','igra','start'):
             if q in(0,3,6):[put(mus,tone(m+12,'cel'),t,.16 if q else .24,(i-1.5)/5) for i,m in enumerate(c[1:])]
             if q in(0,3,4,7):put(mus,tone(c[0]-12+(12 if q==7 else 0),'bas'),t,.75*e)
             if q in(2,6):put(mus,sfx.clack(1.4),t,.10,.2)
             put(mus,sfx.click(2.2),t,.05*(1+q%2),-.3)
             z=MEL[k%32]
-            if z and t>s({'mascot':'m2','flam':'f2','zoo':'z2','qr':'q2','qrmake':'b2','recipe':'r2','plugin':'p2','repo':'g2','connect':'c2','three':'k2','money':'m2','start':'a1'}[F]):put(mus,pulse(z),t,.13*e,.25)
+            if z and t>s({'mascot':'m2','flam':'f2','zoo':'z2','qr':'q2','qrmake':'b2','recipe':'r2','plugin':'p2','repo':'g2','connect':'c2','three':'k2','money':'m2','igra':'i2','start':'a1'}[F]):put(mus,pulse(z),t,.13*e,.25)
         else:
             if q%2==0:put(mus,tone(c[0]+(0 if q%4==0 else 7),'piz'),t,.6*e,-.15)
             else:put(mus,tone(c[2+(q//2)%2],'piz'),t,.35*e,.2)
@@ -109,7 +110,7 @@ if F in('factory','panama','surtsey'):
 elif F=='pier':
     for i,m in enumerate((67,66,65,59)):put(mus,tone(m,'cla'),D-1.45+i*.22,.3)
     put(mus,tone(43,'bas'),D-.55,.5)
-elif F in('flam','zoo','qr','qrmake','recipe','plugin','repo','connect','three','money'):pass
+elif F in('flam','zoo','qr','qrmake','recipe','plugin','repo','connect','three','money','igra'):pass
 elif F=='mascot':
     for i,m in enumerate((79,76,72,67)):put(mus,pulse(m,.2),D-1.75+i*.16,.16)
     put(mus,tone(48,'cel'),D-1.1,.35);put(mus,tone(64,'cel'),D-1.1,.2)
@@ -210,7 +211,7 @@ ir=np.exp(-np.arange(int(.9*SR))/SR/.22)*rng.standard_normal(int(.9*SR))*.02;fro
 def rev(b):return b+np.stack([fc(b[:,1-c],np.roll(ir,c*311))[:n] for c in(0,1)],1)*.6
 fx*=.5
 mix=rev(mus)*(1-.5*env)+rev(fx)*(1-.35*env)+vv[:,None];
-if F in('flam','zoo','qr','qrmake','recipe','plugin','repo','connect','three','money'):# loop: what rings on after the end is laid over the start
+if F in('flam','zoo','qr','qrmake','recipe','plugin','repo','connect','three','money','igra'):# loop: what rings on after the end is laid over the start
     q=int(round(D*SR));tail=mix[q:].copy();mix=mix[:q];mix[:len(tail)]+=tail*np.linspace(1,0,len(tail))[:,None]
 else:mix=mix[:int(D*SR)];mix[-int(.4*SR):]*=np.linspace(1,0,int(.4*SR))[:,None]
 mix=np.tanh(mix*1.1);sf.write(B+'/mix.wav',mix*.9/max(1e-6,np.abs(mix).max()),SR);print(F,'ok',round(D,2))
