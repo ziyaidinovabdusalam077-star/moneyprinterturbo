@@ -22,5 +22,6 @@ Only when asked, or when the owner sends the data: `yt-viral`, `yt-plan`, `yt-au
 - MP4, subtitles (`.srt`) and script.
 - In the chat, in blocks ready to copy: title, description, tags, thumbnail prompt for Gemini (one big image idea, a few short words).
 - Tell the owner when a long render finishes, and name facts that are uncertain.
+- Always deliver a finished video twice: in the chat and on the owner's Google Drive (slow internet, asked on 2 January 2027). Folder "Готовые ролики (Игорь)", id `1gF48AHIW76clYiguBcDhYU-8TWv0ZRLa`. The Drive connector takes about 7 MB per file, so upload a light copy: `sh projects/lemo-tests/desk/run.sh light <in.mp4> <out.mp4>`. Never change who can see the folder.
 
 Save the sources and `YOUTUBE.md` in the film's folder in `projects/`. Do not commit the MP4 files. Never publish anything: the owner does that. When the owner asks for an upload, `projects/mapkit/upload.py` sends the video to YouTube through Upload-Post as PRIVATE (the free plan allows only 1 YouTube video every 30 days since December 2026; the last one went out on 2026-12-29, so otherwise the owner uploads by hand), and the owner makes it public in YouTube Studio.
