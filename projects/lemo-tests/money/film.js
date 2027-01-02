@@ -63,19 +63,28 @@ const KQ=[[tOut,[.5,2.2,-.6],[-.1,1.55,.5],52],[tOut+.75,[1.5,2.6,.3],[-.1,1.65,
 const mk=k=>[track(k.map(q=>[q[0],q[1]])),track(k.map(q=>[q[0],q[2]])),track(k.map(q=>[q[0],[q[3]]]))],c1=mk(KP),c2=mk(KQ),dm=new THREE.PerspectiveCamera(),sp=room.screenPose;
 function pose(t){const c=t<30?c1:c2,p=c[0](t),l=c[1](t);dm.position.set(...p);dm.lookAt(...l);const o={pos:dm.position.clone(),quat:dm.quaternion.clone(),fov:c[2](t)[0]},u=t<30?ss(seg(t,tIn-.95,tIn)):1-ss(seg(t,tOut,tOut+.95));if(u>0){o.pos.lerp(sp.pos,u);o.quat.slerp(sp.quat,u);o.fov=lerp(o.fov,sp.fov,u)}o.u=u;return o}
 const inW=t=>{for(const k in T.seg)for(const q of T.seg[k].w)if(t>q[1]-.03&&t<q[2])return .45+.55*Math.abs(Math.sin(t*17+q[1]*3));return 0};
-function room3(t){const o=pose(t),nr=(a,b)=>t>=a&&t<b,hx=-.1,hz=-1.1;const yaw=clamp(Math.atan2(o.pos.x-hx,o.pos.z-hz),-.85,.85),h={talk:inW(t),blink:((t+.9)%3.1+3.1)%3.1<.11,look:yaw*.85,nod:-.06,eye:[clamp(yaw*.3,-1,1),0],tilt:.04*Math.sin(t*1.7),turn:yaw*.12},c={ry:clamp(Math.atan2(o.pos.x-.92,o.pos.z+.1),-1.2,1.2)*.8,blink:((t+2)%3.7)<.1};
- if(nr(tVid-.3,tCo-.1)){const u=ss(seg(t,tVid-.3,tVid))*(1-ss(seg(t,tCo-.3,tCo-.1)));h.L=[lerp(-1.0,-1.5,u),0,lerp(.17,-.45,u)+.06*Math.sin(t*9)*u]}
- if(nr(tCo-.1,tWr)){const u=ss(seg(t,tCo-.1,tCo+.2))*(1-ss(seg(t,tWr-.35,tWr)));h.R=[lerp(-1.0,-1.25,u),0,lerp(-.17,.42,u)+.04*Math.sin(t*10)*u];h.look=lerp(h.look,.75,u*.6);h.wide=u>.5;h.up=u}
- if(nr(tCr-.1,tCr+1.2)){c.happy=1;c.wave=t;c.y=.09*Math.abs(Math.sin((t-tCr)*8))*(t<tCr+.8?1:0)}
- if(nr(tWr,tRa-.4)){c.walk=1;c.sq=Math.max(0,Math.sin(t*18));c.ry=-.9;c.blink=0;h.look=.5;h.eye=[.6,-.5]}if(nr(tDr,tDr+.7))c.arms=.5+.5*Math.sin(t*22);if(nr(tRa-.4,tTwo-.2)){c.arms=1.1;c.wide=1;c.y=.05*Math.abs(Math.sin(t*9));h.up=1}
- if(nr(tTwo-.1,tPl-.8)){h.happy=t<tTwo+.6;const u=ss(seg(t,tTwo-.1,tTwo+.2))*(1-ss(seg(t,tPl-1.1,tPl-.8)));h.L=[lerp(-1,-2.2,u),0,lerp(.17,-.5,u)];h.R=[lerp(-1,-2.2,u),0,lerp(-.17,.5,u)];c.happy=1;c.arms=.9*u}
- if(nr(tPl-.8,20)||nr(tOut,tOut+.7)){h.look=0;h.nod=.16;h.eye=[0,-.7];h.type=1;h.turn=0}
- if(t>tOut){h.type=1;if(nr(tSn-.1,tCc-.1)){h.look=-.3;h.happy=1}if(nr(tCc-.1,tWk-.3)){h.eye=[-.4,-.3];h.up=1}if(t>tWk-.2&&t<B12+.2){c.walk=1;c.sq=Math.max(0,Math.sin(t*18));c.ry=-.7}
-  if(t>B12+.6){const u=ss(seg(t,B12+.6,B12+1))*(1-ss(seg(t,dur-.75,dur-.25)));h.L=[lerp(-1,-1.9,u),0,lerp(.17,-.5,u)];h.R=[lerp(-1,-1.9,u),0,lerp(-.17,.5,u)];h.up=u}}
- // the loop: the last second leads into the first pose
- const vt=t>30?t-dur:t;if(t>dur-.4){h.blink=((vt+.9)%3.1+3.1)%3.1<.11;c.blink=0}h.tilt=.04*Math.sin(vt*1.7);h.type=h.type||t<tVid;
+// pose of the figures at one moment, with hard switches between the beats; smooth() below turns it into flowing movement
+function raw(t){t=((t%dur)+dur)%dur;const o=pose(t),nr=(a,b)=>t>=a&&t<b,yaw=clamp(Math.atan2(o.pos.x+.1,o.pos.z+1.1),-.7,.7),c1a=clamp(Math.atan2(o.pos.x-.92,o.pos.z+.1),-1.2,1.2)*.8;
+ const h={look:yaw*.6,nod:-.05,ex:clamp(yaw*.3,-1,1),ey:0,up:0,L:[-1,0,.17],R:[-1,0,-.17],type:0,happy:0,wide:0},c={ry:c1a,y:0,arms:0,walk:0,happy:0,wide:0};
+ if(nr(tVid-.3,tCo-.15)){h.L=[-1.5,0,-.45];h.la=1}
+ if(nr(tCo-.15,tWr-.15)){h.R=[-1.25,0,.42];h.ra=1;h.look=lerp(h.look,.62,.5);h.up=1;h.wide=1}
+ if(nr(tCr-.1,tCr+1.2))c.happy=1;
+ if(nr(tWr,tRa-.4)){c.walk=1;c.ry=-.9;h.look=lerp(yaw*.6,.45,.6);h.ex=.5;h.ey=-.4}if(nr(tRa-.4,tTwo-.2)){c.arms=1.1;c.wide=1;h.up=1}
+ if(nr(tTwo-.1,tPl-.95)){h.happy=t<tTwo+.6?1:0;h.L=[-2.1,0,-.5];h.R=[-2.1,0,.5];c.happy=1;c.arms=.9}
+ if(nr(tPl-.9,tOut+.55)){h.look=0;h.nod=.14;h.ex=0;h.ey=-.7;h.type=1}
+ if(t>tOut+.55){h.type=1;if(nr(tSn,tCc-.15))h.happy=1;if(nr(tCc-.15,tWk-.3)){h.ex=-.35;h.ey=-.3;h.up=1}if(nr(tWk-.2,B12+.2)){c.walk=1;c.ry=-.7;h.look=lerp(yaw*.6,.45,.5)}
+  if(nr(B12+.7,dur-.75)){h.L=[-1.9,0,-.5];h.R=[-1.9,0,.5];h.up=1;h.type=0}}
+ if(t<tVid-.3)h.type=1;return{h,c}}
+// weighted mean over +-R seconds (bell curve): nothing can jump, and every turn starts and stops softly
+const mean=(t,R,f)=>{let a=null,W=0;for(let i=-24;i<=24;i++){const k=Math.exp(-3.2*(i/24)**2),v=f(raw(t+i/24*R));W+=k;a=a?a.map((q,j)=>q+v[j]*k):v.map(q=>q*k)}return a.map(q=>q/W)};
+function figures(t){const now=raw(t),[look,nod,up]=mean(t,1.5,q=>[q.h.look,q.h.nod,q.h.up]),[body]=mean(t-.12,1.7,q=>[q.h.look]),[ex,ey]=mean(t+.12,.35,q=>[q.h.ex,q.h.ey]),A=mean(t,.5,q=>[...q.h.L,...q.h.R,q.h.type]),[ry,arms]=mean(t,.7,q=>[q.c.ry,q.c.arms]),ty=A[6],wg=(k,f)=>k?.05*Math.sin(t*f):0;return{now,look,nod,up,body,ex,ey,A,ry,arms,ty,wl:mean(t,.35,q=>[q.h.la||0,q.h.ra||0])}}
+function room3(t){const o=pose(t),F=figures(t),{h:hr,c:cr}=F.now,vt=t>30?t-dur:t,ph=Math.sin(vt*19)*.05*F.ty,pi=Math.sin(vt*19+2.4)*.05*F.ty;
+ const h={talk:inW(t),blink:((vt+.9)%3.1+3.1)%3.1<.11,look:F.look,turn:F.body*.28,nod:F.nod,eye:[F.ex,F.ey],up:F.up,tilt:.04*Math.sin(vt*1.7),happy:!!hr.happy,wide:!!hr.wide,L:[F.A[0]+ph,0,F.A[2]+.06*Math.sin(t*9)*F.wl[0]],R:[F.A[3]+pi,0,F.A[5]+.04*Math.sin(t*10)*F.wl[1]]};
+ const c={ry:F.ry,arms:F.arms+(t>=tDr&&t<tDr+.7?.5*Math.sin((t-tDr)/.7*Math.PI)*(1+Math.sin(t*22)):0),happy:!!cr.happy,wide:!!cr.wide,walk:!!cr.walk,blink:((vt+2)%3.7+3.7)%3.7<.1,sq:cr.walk?Math.max(0,Math.sin(t*18)):0};
+ if(t>=tCr-.1&&t<tCr+1.2){c.wave=t;const q=(t-tCr)*8;c.y=t>tCr&&q<Math.PI*2?.09*Math.abs(Math.sin(q)):0}if(t>=tRa-.4&&t<tTwo-.2)c.y=.05*Math.abs(Math.sin(t*9))*Math.sin(seg(t,tRa-.4,tTwo-.2)*Math.PI);
  wide(t<30?Math.min(t,tIn):t);g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,1080,1920);room.draw(vt,{...o,hero:h,crab:c,mask:ss(seg(o.u,.55,.85))});caption(t)}
 // ---- sounds
 E(.1,'shimmer');E(tCr,'born');for(let i=0;i<9;i++)E(tWr+i*.13,'key',{g:.6});E(tDr,'zip',{n:5});E(tRa,'pop',{n:6});E(tTwo,'match');E(tPl-.7,'whoosh');E(tIn-.5,'rise',{d:.6});E(tIn,'switch');
 E(tMo,'fill',{d:.9});E(tSo,'pop',{n:3});E(tPay,'coins',{d:.8});for(let i=0;i<10;i++)E(B4+.15+i*.045,'pop',{n:i});E(tNt,'strike');E(tNt+.3,'strike');E(tOne+.1,'good');tA.forEach((t,i)=>E(t,'station',{n:i*2}));E(tYou,'whoosh');tU.forEach((t,i)=>E(t,'station',{n:i*2+5}));E(tAl,'good');for(let i=0;i<14;i++)E(tHu-.3+i*.06,'tile',{n:i%10});E(tSa+.1,'stomp');E(tSu,'counter',{d:.7});E(tHr,'pop',{n:4});E(tTe,'pop',{n:6});E(tFe,'bonk');E(tDb,'stop');E(tDb+.1,'lift');E(tDb+.8,'hit');E(tSh,'pop',{n:2});E(tFi,'pop',{n:5});E(tLo,'pop',{n:4});E(tCu,'pop',{n:7});E(tF5,'fillup',{d:.5});E(tF5+.5,'good');E(t45,'pop',{n:3});E(tN1,'reject');E(tN2,'reject');E(tOut+.05,'whoosh');E(tCc,'pop',{n:5});for(let i=0;i<8;i++)E(tWk+i*.13,'key',{g:.6});E(dur-.5,'shimmer');
+window.__look=t=>{const F=figures(t);return[F.look,F.body*.28]};
 return{ev,draw(t){if(t>=tIn&&t<tOut){room.el.style.visibility='hidden';full(t)}else{room.el.style.visibility='visible';room3(t)}}}}
