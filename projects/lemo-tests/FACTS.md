@@ -83,3 +83,10 @@
 - Ad income per view differs a lot by country: https://dynamoi.com/data/youtube-adsense-rpm (not official). The coin stacks and the crowds are not to scale.
 - Animation that is clearly not real does not need the AI label: https://support.google.com/youtube/answer/14328491
 - The hero is our own blocky figure, no Roblox model or logo. "He never asks for a raise" is a joke: Claude Code is a paid product.
+
+**start** (16:9 lesson, five minutes: Claude Code and a channel from zero)
+- Claude Code: install commands, desktop app with the Code tab, login, modes (Manual "asks before editing files or running commands", Accept edits, Plan, Auto), CLAUDE.md "Claude reads them at the start of every session": https://code.claude.com/docs/en/quickstart.md , setup.md , desktop-quickstart.md , memory.md (opened 2 January 2027). Free plan: no Claude Code; Pro 20 dollars monthly or 17 with yearly payment, before tax: https://claude.com/pricing
+- Swiss cheese: hay particles in the milk make the holes grow, closed milking brought fewer particles and fewer holes (Agroscope and Empa): https://www.swissinfo.ch/eng/sci-tech/mystery-solved_hay-particles-responsible-for-holes-in-swiss-cheese/41457054 , Smithsonian (seen through search). The gas comes from bacteria; the film leaves that out. "Nobody knew why" is a short way to say it was long unexplained. The mice line is a made-up false fact, shown as false.
+- Channel: picture, Settings, Add or manage channels, Create a channel: https://support.google.com/youtube/answer/1646861 ; name and handle can be changed: answer/2657964 ; phone: custom thumbnails and over 15 minutes: answer/9722880 ; title up to 100 characters, made for kids question, private/public: answer/57407 ; animation that is clearly not real needs no AI label: answer/14328491 (all seen through search).
+- Money rules as in **money**.
+- The prompts in the description were not run as a set. "The Hole Story" and the thumbnail are examples.
