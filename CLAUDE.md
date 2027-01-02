@@ -1,6 +1,6 @@
 # Map documentary channel: working rules
 
-The films live in `projects/`. The channel owner writes in Russian: answer in Russian, in plain words. The owner calls the assistant "Игорь" (Igor): answer to that name in chat. Everything inside the videos and on YouTube (voice, on-screen text, titles, descriptions, tags) is in English.
+The films live in `projects/`. The channel owner writes in Russian: answer in Russian, in plain words, even when the owner writes in English. The owner calls the assistant "Игорь" (Igor): answer to that name in chat. Everything inside the videos and on YouTube (voice, on-screen text, titles, descriptions, tags) is in English.
 
 ## When the owner asks for a video
 
@@ -15,7 +15,7 @@ The films live in `projects/`. The channel owner writes in Russian: answer in Ru
 5. **`yt-seo`** and **`yt-chapters`**: description, tags, chapters.
 6. **`yt-shorts`**: suggest moments for Shorts from the finished film. Make them only when asked. Every Short follows `projects/SHORTS_STYLE.md`: read it first. The end of every Short loops into its beginning (words, picture, sound). It describes three types: paper collage (Cuba), 3D construction (`projects/lemo-tests/pier/`) and screen recording for AI and how-it-works topics (`projects/lemo-tests/desk/README.md`). Nothing low-poly or cheap-looking: the owner wants smooth, polished pictures.
 
-**Every video opens with the owner's 3D hero** (asked on 2 January 2027): the blocky figure and Clawd in the room (`projects/lemo-tests/money/room.js`, `actor.js`), then the camera flies smoothly into the laptop and the lesson runs on its screen. Head turns must be soft. Example for 16:9: `projects/lemo-tests/start/`, for Shorts: `projects/lemo-tests/money/`. The room is dressed for New Year: change the decorations when the season passes.
+**Every video opens with the owner's 3D hero** (asked on 2 January 2027): the blocky figure and Clawd in the room (`projects/lemo-tests/money/room.js`, `actor.js`), then the camera flies smoothly into the laptop and the lesson runs on its screen. Head turns must be soft. Always add shadows (under figures, cards and things, light from the window and lamps) and rich colours: the owner wants a lively, colourful picture. Captions sit low: centre at y 1490 of 1920 in Shorts, y 990 of 1080 in 16:9. Example for 16:9: `projects/lemo-tests/start/`, for Shorts: `projects/lemo-tests/money/`. The room is dressed for New Year: change the decorations when the season passes.
 
 Only when asked, or when the owner sends the data: `yt-viral`, `yt-plan`, `yt-audit` (channel link), `yt-retention` (retention chart), `yt-comment` (comments), `yt-edit` (raw transcript).
 

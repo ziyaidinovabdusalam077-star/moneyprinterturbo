@@ -15,4 +15,4 @@ The owner chose this style on 30 December 2026. Read `projects/SHORTS_STYLE.md` 
 
 **Hero**: `kit(g,sub,'clawd')` gives Clawd, the orange Claude Code mascot (first used in `../qr/`; the owner asked for it there). Without the third argument it is the pink clapperboard. Clawd is 16 cells wide: about 160 px at `p:9`.
 
-**Layout**: window x 50-1030, pane y 340-1640, content above y 1330 because the caption sits at y 1400. Zoom above 1.15 cuts text at the sides.
+**Layout**: window x 50-1030, pane y 340-1640, content above y 1400 because the caption sits at y 1490 (the owner asked for lower captions on 2 January 2027; lower still and YouTube's own title covers them). Zoom above 1.15 cuts text at the sides.
